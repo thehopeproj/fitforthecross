@@ -13,10 +13,10 @@
   gtag('config', 'AW-16954441745');
 </script>
 <title>POCKET FUEL | Fit for the Cross</title>
-<meta name="description" content="God’s Word on lock. A new scripture lock screen every month. Three colorways: Ink, Orange, Chalk." />
+<meta name="description" content="God’s Word on lock. A new scripture lock screen every month. Three versions: Arena, Ink, Orange." />
 <meta property="og:title" content="POCKET FUEL · God’s Word on lock" />
 <meta property="og:description" content="Spiritual nutrition, right in your pocket. A new scripture lock screen every month." />
-<meta property="og:image" content="/wallpapers/2026-11/ink-thumb.jpg" />
+<meta property="og:image" content="/wallpapers/2026-12/arena-thumb.jpg" />
 <link rel="icon" type="image/png" href="/images/icons/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,6 +59,9 @@
   .verse__ref{margin-top:.6rem;font-family:var(--head);font-weight:600;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim)}
 
   .variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem}
+  /* current month: the first version is featured, centered and larger */
+  .variants.lead{grid-template-columns:minmax(0,1fr) minmax(0,1.32fr) minmax(0,1fr);align-items:center}
+  .variants.lead .feat{order:2}.variants.lead > div:nth-child(2){order:1}.variants.lead > div:nth-child(3){order:3}
   .phone{position:relative;border-radius:14% / 6.5%;padding:5px;background:#0b0b0a;box-shadow:0 0 0 1.5px #3a3734,0 30px 60px -20px rgba(0,0,0,.6)}
   .phone img{display:block;width:100%;aspect-ratio:1290/2796;object-fit:cover;border-radius:12.5% / 5.8%}
   .variant__name{margin-top:1rem;text-align:center;font-family:var(--body);font-weight:700;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
@@ -153,7 +156,7 @@
 
 <section class="howto-band">
   <div class="container howto">
-    <div><h3><span>01</span>Pick one</h3><p>Ink, Orange, or Chalk. Same verse, three moods. Grab more than one and switch it up mid-month.</p></div>
+    <div><h3><span>01</span>Pick one</h3><p><span id="vlist">Arena, Ink, or Orange</span>. Same verse, three moods. Grab more than one and switch it up mid-month.</p></div>
     <div><h3><span>02</span>Save it</h3><p><b>iPhone:</b> tap iPhone and the full-size image opens. Press and hold it, then choose <b>Save to Photos</b>. <b>Android:</b> tap Android and it downloads.</p></div>
     <div><h3><span>03</span>Set it</h3><p>Open the photo, tap share, and choose <b>Use as Wallpaper</b>. It's built to sit just under your clock, so keep it full-size, no cropping needed.</p></div>
   </div>
@@ -273,17 +276,17 @@
 
 <script>
 // Built by wallpapers.py — oldest → newest. "line" = that month's rotating POCKET FUEL line (Trey's wording; see social/0_SYSTEM/README.md "Series names").
-const MONTHS = [{"slug": "2026-11", "month": "November", "year": 2026, "focus": "Grace", "word": "SUFFICIENT", "verse": "My *grace* is sufficient for you, for my power is made perfect in weakness.", "ref": "2 Corinthians 12:9", "line": "Spiritual nutrition, right in your pocket."}];
-const VARIANTS = [["ink","Ink"],["orange","Orange"],["chalk","Chalk"]];
+const MONTHS = [{"slug": "2026-11", "month": "November", "year": 2026, "focus": "Grace", "word": "SUFFICIENT", "verse": "My *grace* is sufficient for you, for my power is made perfect in weakness.", "ref": "2 Corinthians 12:9", "line": "Spiritual nutrition, right in your pocket.", "variants": [["ink","Ink"],["orange","Orange"],["chalk","Chalk"]]}, {"slug": "2026-12", "month": "December", "year": 2026, "focus": "Hope", "word": "ANCHOR", "verse": "We have this *hope* as an anchor for the soul, firm and secure.", "ref": "Hebrews 6:19", "line": "Spiritual nutrition, right in your pocket.", "variants": [["arena","Arena"],["ink","Ink"],["orange","Orange"]]}];
+// Each month lists its own versions; the first is the featured one (larger, centered in the hero).
 const MARK = "/images/fftc-mark-white.png";   // FFTC kettlebell mark (white)
 
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const verseHTML = v => esc(v).replace(/\*(.+?)\*/g, "<em>$1</em>");
 const latest = MONTHS[MONTHS.length - 1];
 
-const phones = m => VARIANTS.map(([k, label], i) => {
+const phones = m => m.variants.map(([k, label], i) => {
   const base = `/wallpapers/${m.slug}/`;
-  return `<div>
+  return `<div class="${i ? "" : "feat"}">
     <div class="phone"><img src="${base}${k}-thumb.jpg" alt="${m.month} ${m.year} lock screen, ${label}: ${esc(m.word)}" loading="${i ? "lazy" : "eager"}"></div>
     <div class="variant__name"><b>0${i + 1}</b>${label}</div>
     <div class="dl">
@@ -304,8 +307,9 @@ document.getElementById("hero").innerHTML = `<div class="hero__inner">
       <p>“${verseHTML(latest.verse)}”</p>
       <div class="verse__ref">${esc(latest.ref)}</div>
     </div>
-  <div class="variants">${phones(latest)}</div>
+  <div class="variants lead">${phones(latest)}</div>
 </div>`;
+{ const n = latest.variants.map(v => v[1]); document.getElementById("vlist").textContent = n.slice(0, -1).join(", ") + ", or " + n[n.length - 1]; }
 
 // past months: each earlier month keeps its own row of downloads
 const past = MONTHS.slice(0, -1).reverse();
