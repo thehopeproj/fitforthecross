@@ -28,6 +28,10 @@
       "macro": "word",
       "minutes": 8,
       "prompt": "Memorize Romans 15:13 up to here: “May the God of hope fill you with all joy and peace as you trust in him,” (New this week: “as you trust in him.”)",
+      "memo": {
+        "directions": "Spend your time today with the phrase below in orange. Don’t just commit it to memory, saturate your soul with it.",
+        "upto": 72
+      },
       "passage": {
         "reference": "Romans 15:5–13",
         "translation": "NIV",

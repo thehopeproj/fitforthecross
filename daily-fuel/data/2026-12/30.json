@@ -28,6 +28,10 @@
       "macro": "word",
       "minutes": 12,
       "prompt": "The whole verse now: “May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit.” Recite it from memory and carry it into the new year.",
+      "memo": {
+        "directions": "Spend your time today with the phrase below in orange. Don’t just commit it to memory, saturate your soul with it.",
+        "upto": 140
+      },
       "passage": {
         "reference": "Romans 15:5–13",
         "translation": "NIV",

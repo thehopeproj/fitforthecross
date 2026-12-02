@@ -139,7 +139,7 @@ function load(d) {
       const m = x.minutes || CFG.actMinutes;
       return { t: 'action', label: CFG.actName, descriptor: x.descriptor, instruction: x.instruction, min: m, total: m * 60 };
     }
-    return { t: 'nutrient', nutrient: x.nutrient, label: x.name_as_written || x.nutrient, word: x.macro === 'word', prompt: x.prompt, passage: x.passage || null, min: x.minutes, total: x.minutes * 60 };
+    return { t: 'nutrient', nutrient: x.nutrient, label: x.name_as_written || x.nutrient, word: x.macro === 'word', prompt: x.prompt, passage: x.passage || null, memo: x.memo || null, min: x.minutes, total: x.minutes * 60 };
   });
   WRAP = S.findIndex(s => s.t === 'video' && s.role === 'wrapup');
   const w = S.find(s => s.role === 'warmup'), r = S.find(s => s.role === 'wrapup');
@@ -159,6 +159,16 @@ function passageHTML(p) {
   const paras = [], starts = p.paragraphs || [];
   p.verses.forEach(v => { if (!paras.length || starts.includes(v[0])) paras.push([]); paras[paras.length - 1].push('<sup>' + v[0] + '</sup>' + esc(v[1])); });
   return paras.map((x, i) => '<span class="ppara">' + (i ? '' : '“') + x.join(' ') + (i === paras.length - 1 ? '”' : '') + '</span>').join('') + '<cite>' + esc(p.reference + ' ' + (p.translation || 'NIV')) + '</cite>';
+}
+// Memorization screen (Trey approved SOCIAL MEDIA's mock-up, Dec 2): directions, the whole verse with this week's part in orange,
+// then the optional challenge passage after a short faint rule.
+function memoHTML(s) {
+  const v = DAY.verse.text, n = s.memo.upto;
+  return '<p class="mdir">' + esc(s.memo.directions) + '</p>' +
+    '<blockquote class="mverse"><span class="mon">' + esc(v.slice(0, n)) + '</span><span class="moff">' + esc(v.slice(n)) + '</span>' +
+    '<cite>' + esc(DAY.verse.reference + ' ' + (DAY.verse.translation || 'NIV')) + '</cite></blockquote>' +
+    (s.passage ? '<hr class="mrule">' + (s.passage.label ? '<div class="plabel">' + esc(s.passage.label) + '</div>' : '') +
+      '<blockquote class="nverse npass">' + passageHTML(s.passage) + '</blockquote>' : '');
 }
 function homeHTML() {
   const [y, m, d] = DAY.date.split('-').map(Number), dt = new Date(y, m - 1, d), mo = MON[m - 1];
@@ -195,7 +205,8 @@ function content(k) {
   if (s.t === 'action') return '<div class="kick">' + s.min + ' MINUTES OF</div><div class="nword">' + esc(s.label) + '</div>' +
     '<blockquote class="nverse">' + esc(s.instruction) + '<cite>' + esc(s.descriptor) + '</cite></blockquote><hr class="nsep"><p class="nprompt">' + CFG.actPrompt + '</p>';
   return '<div class="kick">' + s.min + ' MINUTES OF</div><div class="nword">' + esc(s.label) + '</div>' +
-    (s.passage ? (s.prompt ? '<p class="nprompt">' + esc(s.prompt) + '</p>' : '') + '<hr class="nsep">' + (s.passage.label ? '<div class="plabel">' + esc(s.passage.label) + '</div>' : '') + '<blockquote class="nverse npass">' + passageHTML(s.passage) + '</blockquote>' : // prompt first, then the passage (Trey, Nov 23)
+    (s.memo ? memoHTML(s) :
+    s.passage ? (s.prompt ? '<p class="nprompt">' + esc(s.prompt) + '</p>' : '') + '<hr class="nsep">' + (s.passage.label ? '<div class="plabel">' + esc(s.passage.label) + '</div>' : '') + '<blockquote class="nverse npass">' + passageHTML(s.passage) + '</blockquote>' : // prompt first, then the passage (Trey, Nov 23)
     (s.word ? '<blockquote class="nverse">' + verseHTML() + '</blockquote><hr class="nsep">' : '') +
     (s.prompt ? '<p class="nprompt">' + esc(s.prompt) + '</p>' : ''));
 }

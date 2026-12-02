@@ -28,6 +28,10 @@
       "macro": "word",
       "minutes": 4,
       "prompt": "Start memorizing Romans 15:13, one phrase at a time. This week, learn: “May the God of hope.”",
+      "memo": {
+        "directions": "Spend your time today with the phrase below in orange. Don’t just commit it to memory, saturate your soul with it.",
+        "upto": 19
+      },
       "passage": {
         "reference": "Romans 15:5–13",
         "translation": "NIV",
