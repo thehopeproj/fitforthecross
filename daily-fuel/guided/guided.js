@@ -195,7 +195,7 @@ function content(k) {
   if (s.t === 'action') return '<div class="kick">' + s.min + ' MINUTES OF</div><div class="nword">' + esc(s.label) + '</div>' +
     '<blockquote class="nverse">' + esc(s.instruction) + '<cite>' + esc(s.descriptor) + '</cite></blockquote><hr class="nsep"><p class="nprompt">' + CFG.actPrompt + '</p>';
   return '<div class="kick">' + s.min + ' MINUTES OF</div><div class="nword">' + esc(s.label) + '</div>' +
-    (s.passage ? (s.prompt ? '<p class="nprompt">' + esc(s.prompt) + '</p>' : '') + '<hr class="nsep">' + '<blockquote class="nverse npass">' + passageHTML(s.passage) + '</blockquote>' : // prompt first, then the passage (Trey, Nov 23)
+    (s.passage ? (s.prompt ? '<p class="nprompt">' + esc(s.prompt) + '</p>' : '') + '<hr class="nsep">' + (s.passage.label ? '<div class="plabel">' + esc(s.passage.label) + '</div>' : '') + '<blockquote class="nverse npass">' + passageHTML(s.passage) + '</blockquote>' : // prompt first, then the passage (Trey, Nov 23)
     (s.word ? '<blockquote class="nverse">' + verseHTML() + '</blockquote><hr class="nsep">' : '') +
     (s.prompt ? '<p class="nprompt">' + esc(s.prompt) + '</p>' : ''));
 }

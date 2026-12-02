@@ -488,3 +488,7 @@ html,body{overscroll-behavior:none}
 .cont .nprompt + .nsep{margin-top:20px}
 /* passage screens: 100px of room under the passage so a reading swipe doesn't land on the bottom edge (Trey, Nov 23) */
 .cont.long::after{content:'';display:block;flex:none;height:100px}
+
+/* challenge label above an optional passage (Dec 2) */
+.cont .plabel{margin-top:20px;font-weight:700;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange);text-wrap:balance}
+.cont .plabel + .nverse{margin-top:10px}

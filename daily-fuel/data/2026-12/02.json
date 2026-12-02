@@ -27,7 +27,58 @@
       "name_as_written": "Scripture Memorization",
       "macro": "word",
       "minutes": 4,
-      "prompt": "Start memorizing Romans 15:13, one phrase at a time. This week, learn: “May the God of hope.”"
+      "prompt": "Start memorizing Romans 15:13, one phrase at a time. This week, learn: “May the God of hope.”",
+      "passage": {
+        "reference": "Romans 15:5–13",
+        "translation": "NIV",
+        "verses": [
+          [
+            5,
+            "May the God who gives endurance and encouragement give you the same attitude of mind toward each other that Christ Jesus had,"
+          ],
+          [
+            6,
+            "so that with one mind and one voice you may glorify the God and Father of our Lord Jesus Christ."
+          ],
+          [
+            7,
+            "Accept one another, then, just as Christ accepted you, in order to bring praise to God."
+          ],
+          [
+            8,
+            "For I tell you that Christ has become a servant of the Jews on behalf of God’s truth, so that the promises made to the patriarchs might be confirmed"
+          ],
+          [
+            9,
+            "and, moreover, that the Gentiles might glorify God for his mercy. As it is written: ‘Therefore I will praise you among the Gentiles; I will sing the praises of your name.’"
+          ],
+          [
+            10,
+            "Again, it says, ‘Rejoice, you Gentiles, with his people.’"
+          ],
+          [
+            11,
+            "And again, ‘Praise the Lord, all you Gentiles; let all the peoples extol him.’"
+          ],
+          [
+            12,
+            "And again, Isaiah says, ‘The Root of Jesse will spring up, one who will arise to rule over the nations; in him the Gentiles will hope.’"
+          ],
+          [
+            13,
+            "May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit."
+          ]
+        ],
+        "paragraphs": [
+          5,
+          7,
+          10,
+          11,
+          12,
+          13
+        ],
+        "label": "Ready for more? Memorize Romans 15:5–13"
+      }
     },
     {
       "type": "video",
