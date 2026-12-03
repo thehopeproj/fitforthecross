@@ -49,6 +49,14 @@ try {
 } catch (e) {}
 let TEAM = false;
 try { TEAM = localStorage.getItem('fftc_team') === '1'; } catch (e) {}
+/* Team-only test videos (Trey's music-bed test, Dec 4–8). Cohort and YouTube keep the published files. Remove after the test. */
+const TEAM_VIDEO = {
+  '2026-12-04_warmup': '80e0cc6bc6b8193ef24f716e8470a2b3',
+  '2026-12-05_warmup': 'a4a548982669219fa588faea6d982189',
+  '2026-12-06_warmup': 'c1219a86c477f20e463f6f43087cf615',
+  '2026-12-07_warmup': '34c803024f0151f2c95d9739eb805328',
+  '2026-12-08_warmup': 'c994ef012b610e17263adc78fc1b39ad'
+};
 const SPEED = TEAM && Q.get('fast') ? 30 : 1;
 
 if (!TEAM) {
@@ -134,7 +142,10 @@ function streamThumb(v, t) {
 function load(d) {
   DAY = d;
   S = d.session.map(x => {
-    if (x.type === 'video') return { t: 'video', role: x.role, video: x.video, total: x.seconds };
+    if (x.type === 'video') {
+      const tv = TEAM && TEAM_VIDEO[d.date + '_' + x.role];
+      return { t: 'video', role: x.role, video: tv ? { provider: 'stream', id: tv } : x.video, total: x.seconds };
+    }
     if (x.type === 'action') {
       const m = x.minutes || CFG.actMinutes;
       return { t: 'action', label: CFG.actName, descriptor: x.descriptor, instruction: x.instruction, min: m, total: m * 60 };
