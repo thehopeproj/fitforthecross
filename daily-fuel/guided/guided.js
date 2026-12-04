@@ -30,6 +30,8 @@ const IC = {
   up: '<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',
   down: '<svg class="dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  chev: '<svg class="mchev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  redo: '<svg class="mredo" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>',
   dots: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
 };
 
@@ -700,6 +702,10 @@ function sendPrayer(f, sh) {
 }
 
 /* ---------- sheets, toast, cue ---------- */
+/* menu fix (SOCIAL MEDIA, Trey Dec 4): header line with its own X; restart asks first, verb by input */
+let RCHK = false;
+const TAPV = (matchMedia('(any-pointer: coarse)').matches || navigator.maxTouchPoints > 1) ? 'tap' : 'click';
+function shead(t) { return '<div class="shead"><span class="kick">' + t + '</span><button class="shx" data-act="x-sheet" aria-label="Close">' + IC.x + '</button></div>'; }
 function sheet(h) {
   closeSheets(true);
   const sc = document.createElement('div'); sc.className = 'scrim'; sc.onclick = () => closeSheets();
@@ -714,6 +720,7 @@ function sheet(h) {
 }
 const WIDE = matchMedia('(min-width:900px)');
 function closeSheets(now) {
+  if (RCHK) { RCHK = false; ev('guided_control', { control: 'restart_cancel' }); }
   const fbs = app.querySelector('.fbsheet'); // closing the feedback panel early still sends what was answered
   if (fbs && fbs._close) { const f = fbs._close; fbs._close = null; f(); }
   app.querySelectorAll('.scrim,.sheet').forEach(e => {
@@ -888,7 +895,7 @@ function act(a) {
     case 'menu': ev('guided_control', { control: 'menu_open' });
       { const on = soundPref !== false && !(V.classList.contains('on') && V.muted);
         const sw = (act, label, v) => '<button class="mi" data-act="' + act + '" role="switch" aria-checked="' + v + '">' + label + '<span class="tgl' + (v ? ' on' : '') + '"></span></button>';
-        sheet('<button class="shx" data-act="x-sheet" aria-label="Close">' + IC.x + '</button>' + '<button class="mi" data-act="fb-menu">Share beta feedback</button>' + sw('sound', 'Sound', on) + sw('cc', 'Captions', CC) + '<button class="mi" data-act="restart-menu">Restart session</button>'); }
+        sheet(shead('Session menu') + '<button class="mi" data-act="fb-menu">Share beta feedback' + IC.chev + '</button>' + sw('sound', 'Sound', on) + sw('cc', 'Captions', CC) + '<button class="mi mrst" data-act="restart-menu">' + IC.redo + 'Restart session</button>'); }
       break;
     case 'toggle': toggle(); break;
     case 'unmute': unmute(); break;
@@ -901,7 +908,10 @@ function act(a) {
     case 'verse': ev('guided_control', { control: 'verse_open' }); sheet('<button class="shx" data-act="x-sheet" aria-label="Close">' + IC.x + '</button>' + '<blockquote>' + verseHTML() + '</blockquote>'); app.querySelector('.sheet').classList.add('vsheet'); break;
     case 'fb-menu': closeSheets(); if (running()) toggle(); feedback(); break; // fix 7: feedback mid-step pauses; stays paused after close
     case 'fb-end': ev('guided_end_action', { action: 'feedback' }); feedback(); break;
-    case 'restart-menu': ev('guided_control', { control: 'restart' }); go(0, 'restart'); break;
+    case 'restart-menu': if (running()) toggle(); // the check pauses like feedback (fix 7); closing leaves it paused
+      sheet(shead('Restart session') + '<p class="rtxt">To restart your session, ' + TAPV + ' RESTART below. To continue, ' + TAPV + ' the close button.</p><button class="btn" data-act="restart-go">Restart</button>');
+      RCHK = true; break;
+    case 'restart-go': RCHK = false; ev('guided_control', { control: 'restart' }); go(0, 'restart'); break;
     case 'restart-end': ev('guided_end_action', { action: 'restart' }); go(0, 'restart'); break;
     case 'prayer': ev('guided_end_action', { action: 'prayer' }); if (CFG.prayer.action) prayer(); break;
     case 'copy': ev('guided_end_action', { action: 'copy_email' });
