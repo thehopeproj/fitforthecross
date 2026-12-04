@@ -67,13 +67,24 @@ function attend(what) {
   b.append('entry.1703269033', MCODE); b.append('entry.1650235063', DAY.date); b.append('entry.1293443790', what);
   try { fetch('https://docs.google.com/forms/d/e/1FAIpQLScQ1743TtUUnFbv_SptU05BoO40LZhm7oyAZONAygYjuONQJg/formResponse', { method: 'POST', mode: 'no-cors', body: b, keepalive: true }).catch(() => {}); } catch (e) {}
 }
-/* Team-only test videos (Trey's music-bed test, Dec 4–8). Cohort and YouTube keep the published files. Remove after the test. */
+/* Team-only test videos (Trey's music-bed test: warm-ups Dec 4–11, wrap-ups Dec 5–11). Cohort and YouTube keep the published files. Remove after the test. */
 const TEAM_VIDEO = {
   '2026-12-04_warmup': '80e0cc6bc6b8193ef24f716e8470a2b3',
   '2026-12-05_warmup': 'a4a548982669219fa588faea6d982189',
   '2026-12-06_warmup': 'c1219a86c477f20e463f6f43087cf615',
   '2026-12-07_warmup': '34c803024f0151f2c95d9739eb805328',
-  '2026-12-08_warmup': 'c994ef012b610e17263adc78fc1b39ad'
+  '2026-12-08_warmup': 'c994ef012b610e17263adc78fc1b39ad',
+  '2026-12-09_warmup': '30d78b31adec277d7a5a25cf6836f5ff',
+  '2026-12-10_warmup': 'f5d76d0b5079eb90c144632a0b773574',
+  '2026-12-11_warmup': '1409f38c1822c5e5f25bc2122a491628',
+  /* wrap-up bed "Big World" (Dec 5–11) */
+  '2026-12-05_wrapup': '1b1fabdd9b87e27066287917899d8c4e',
+  '2026-12-06_wrapup': '35f34e45b506a394a4129d0a127d8beb',
+  '2026-12-07_wrapup': '068954409c48d3fa48434251823358a4',
+  '2026-12-08_wrapup': 'd16190e9357d7160e8755ddd14ef2a43',
+  '2026-12-09_wrapup': '5805b1c3f586a283dedbd666bf6388d0',
+  '2026-12-10_wrapup': '5950a1646e9f2c1ef40a0279a84c3014',
+  '2026-12-11_wrapup': 'ce9ef0e4c8b03982d8fb3ce38d42295a'
 };
 const SPEED = TEAM && Q.get('fast') ? 30 : 1;
 
