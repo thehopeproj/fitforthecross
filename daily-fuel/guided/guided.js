@@ -49,6 +49,22 @@ try {
 } catch (e) {}
 let TEAM = false;
 try { TEAM = localStorage.getItem('fftc_team') === '1'; } catch (e) {}
+/* Cohort attendance (beta): personal code from the email link, saved on the device, never sent to GA4. Real mode only. */
+let MCODE = '';
+try {
+  const m = Q.get('m');
+  if (m && /^[A-Za-z0-9]{6,40}$/.test(m) && !TEAM) localStorage.setItem('fftc_guided_m', m);
+  if (m !== null) { const u = new URL(location.href); u.searchParams.delete('m'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+  if (!TEAM) MCODE = localStorage.getItem('fftc_guided_m') || '';
+} catch (e) {}
+function attend(what) {
+  if (TEAM || !MCODE || !DAY) return;
+  const key = 'fftc_att_' + DAY.date + '_' + what;
+  try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
+  const b = new URLSearchParams();
+  b.append('entry.1703269033', MCODE); b.append('entry.1650235063', DAY.date); b.append('entry.1293443790', what);
+  try { fetch('https://docs.google.com/forms/d/e/1FAIpQLScQ1743TtUUnFbv_SptU05BoO40LZhm7oyAZONAygYjuONQJg/formResponse', { method: 'POST', mode: 'no-cors', body: b, keepalive: true }).catch(() => {}); } catch (e) {}
+}
 /* Team-only test videos (Trey's music-bed test, Dec 4–8). Cohort and YouTube keep the published files. Remove after the test. */
 const TEAM_VIDEO = {
   '2026-12-04_warmup': '80e0cc6bc6b8193ef24f716e8470a2b3',
@@ -572,7 +588,7 @@ let swapT = null, first = true;
 function go(k, via) {
   if (!S || k < -1 || k > S.length) return;
   const prev = n;
-  if (prev === -1 && k >= 0 && cur) { ev('guided_start', { seconds_on_opening: sec(Date.now() - cur.t0) }); runStart = Date.now(); viewed = new Set(); completeSent = false; }
+  if (prev === -1 && k >= 0 && cur) { ev('guided_start', { seconds_on_opening: sec(Date.now() - cur.t0) }); attend('started'); runStart = Date.now(); viewed = new Set(); completeSent = false; }
   const slide = prev >= 0 && prev < S.length && S[prev].t === 'video' && k > prev && !(k < S.length && S[k].t === 'video');
   leaveStep(slide);
   closeSheets(true);
@@ -586,7 +602,7 @@ function go(k, via) {
 
   if (n < 0) ev('guided_open');
   else if (isStep) { viewed.add(n); ev('guided_step_view', Object.assign({ via: how }, timed ? { minutes: s.min } : {})); }
-  else if (!completeSent) { completeSent = true; ev('guided_complete', { total_seconds: runStart ? sec(Date.now() - runStart) : 0, steps_viewed: viewed.size }); }
+  else if (!completeSent) { completeSent = true; ev('guided_complete', { total_seconds: runStart ? sec(Date.now() - runStart) : 0, steps_viewed: viewed.size }); attend('finished'); }
 
   $('room').classList.add('dim'); // always blurred: hidden behind videos anyway, and no first-time blur work at the warm-up's end
   const wrap = n >= WRAP;
