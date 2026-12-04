@@ -54,7 +54,7 @@ let MCODE = '';
 try {
   const m = Q.get('m');
   if (m && /^[A-Za-z0-9]{6,40}$/.test(m) && !TEAM) localStorage.setItem('fftc_guided_m', m);
-  if (m !== null) { const u = new URL(location.href); u.searchParams.delete('m'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+  if (m !== null || Q.has('mc_eid')) { const u = new URL(location.href); u.searchParams.delete('m'); u.searchParams.delete('mc_eid'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
   if (!TEAM) MCODE = localStorage.getItem('fftc_guided_m') || '';
 } catch (e) {}
 function attend(what) {
