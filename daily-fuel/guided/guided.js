@@ -71,20 +71,20 @@ function attend(what) {
 const TEAM_VIDEO = {
   '2026-12-04_warmup': '80e0cc6bc6b8193ef24f716e8470a2b3',
   '2026-12-05_warmup': 'a4a548982669219fa588faea6d982189',
-  '2026-12-06_warmup': 'c1219a86c477f20e463f6f43087cf615',
-  '2026-12-07_warmup': '34c803024f0151f2c95d9739eb805328',
-  '2026-12-08_warmup': 'c994ef012b610e17263adc78fc1b39ad',
-  '2026-12-09_warmup': '30d78b31adec277d7a5a25cf6836f5ff',
-  '2026-12-10_warmup': 'f5d76d0b5079eb90c144632a0b773574',
-  '2026-12-11_warmup': '1409f38c1822c5e5f25bc2122a491628',
+  '2026-12-06_warmup': 'a24661d7ab3522c2519dd6b1377b67b5',
+  '2026-12-07_warmup': '1e7e07804ac0791d52d181cd543862d7',
+  '2026-12-08_warmup': '25c55bc52133ae673ce44b4738ea28fe',
+  '2026-12-09_warmup': '1e78d45ad8ee4b490a0289b4cd6bb813',
+  '2026-12-10_warmup': 'e7cea36c80b83abf60544dc6e567dbc8',
+  '2026-12-11_warmup': '403765402af4dbf99adbbf3e6b39c0f4',
   /* wrap-up bed "Big World" (Dec 5–11) */
   '2026-12-05_wrapup': '1b1fabdd9b87e27066287917899d8c4e',
-  '2026-12-06_wrapup': '35f34e45b506a394a4129d0a127d8beb',
-  '2026-12-07_wrapup': '068954409c48d3fa48434251823358a4',
-  '2026-12-08_wrapup': 'd16190e9357d7160e8755ddd14ef2a43',
-  '2026-12-09_wrapup': '5805b1c3f586a283dedbd666bf6388d0',
-  '2026-12-10_wrapup': '5950a1646e9f2c1ef40a0279a84c3014',
-  '2026-12-11_wrapup': 'ce9ef0e4c8b03982d8fb3ce38d42295a'
+  '2026-12-06_wrapup': 'ed9405983d6cb02ced3012c05d10b82c',
+  '2026-12-07_wrapup': 'b360f2e26aac67914352a0af72f70019',
+  '2026-12-08_wrapup': '88a6e13bea02697dfa8b51eaa758d962',
+  '2026-12-09_wrapup': '449183a9593026ffbb8dddadd3212a3f',
+  '2026-12-10_wrapup': 'ce181e3c048a77c7dd777a49beca6572',
+  '2026-12-11_wrapup': 'f7335798bb81fb76258323058890a4a3'
 };
 const SPEED = TEAM && Q.get('fast') ? 30 : 1;
 
@@ -498,7 +498,7 @@ function setPP() { $('pp').innerHTML = running() ? IC.pause : IC.play; }
 let detT = null;
 function detail(on, quiet) {
   const b = $('det');
-  if (!cur || n < 0 || n >= S.length || finished() || (DESKTOP && !isVid())) { b.classList.remove('open'); return; }
+  if (!cur || n < 0 || n >= S.length || finished()) { b.classList.remove('open'); return; } // computers now get the pill on nutrient steps too (Trey, Dec 5)
   if (on && !quiet && !b.classList.contains('open')) ev('guided_control', { control: 'pill_open' });
   b.classList.toggle('open', on);
   clearTimeout(detT);
@@ -746,7 +746,7 @@ function sheetResume() {
   if (!SHEETPAUSE) return; SHEETPAUSE = false;
   if (!cur || finished() || running() || hiddenAt) return;
   if (isVid()) V.play().catch(() => {}); else if (T) { T.since = Date.now(); T.run = true; wake(); }
-  setPP();
+  setPP(); detail(true, true); // show the pill ~3.5 s so the time is seen moving again
 }
 function sheet(h) {
   const keep = SHEETPAUSE; closeSheets(true); SHEETPAUSE = keep; sheetPause();
