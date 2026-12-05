@@ -549,16 +549,27 @@ function unlockAudio() {
 ['touchstart', 'touchend', 'pointerup', 'click', 'keydown'].forEach(e => addEventListener(e, unlockAudio, { passive: true, capture: true }));
 const CHIME = new Audio(BASE + 'fftc-chime.mp3');
 CHIME.preload = 'auto';
+function chimeFail(why) { if (TEAM) console.warn('[GUIDED] chime failed:', why); errEv('chime_failed', why); }
+function chimeEl(why) { // fallback: the <audio> element (works on computers and on phones after a tap)
+  if (why) errEv('chime_fallback', why);
+  try { CHIME.currentTime = 0; const p = CHIME.play(); if (p && p.then) p.then(() => { if (TEAM) console.info('[GUIDED] chime via <audio>' + (why ? ' (' + why + ')' : '')); }, e => chimeFail('el_' + (e && e.name))); }
+  catch (e) { chimeFail('el_' + e.name); }
+}
 function chime() {
   const c = actx;
-  if (c && chimeBuf) {
-    const play = () => { try { const src = c.createBufferSource(); src.buffer = chimeBuf; src.connect(c.destination); src.start(0); } catch (e) { errEv('chime_failed', e.name); } };
-    if (c.state === 'running') return play();
-    c.resume().then(() => { if (c.state === 'running') play(); else errEv('chime_failed', 'ctx_' + c.state); }).catch(e => errEv('chime_failed', 'ctx_resume'));
-    return;
-  }
-  try { CHIME.currentTime = 0; const p = CHIME.play(); if (p && p.catch) p.catch(e => errEv('chime_failed', e && e.name)); }
-  catch (e) { errEv('chime_failed', e.name); }
+  if (!c || !chimeBuf) return chimeEl(!c ? 'no_ctx' : 'no_buf');
+  const play = () => {
+    try {
+      const src = c.createBufferSource(); src.buffer = chimeBuf; src.connect(c.destination); src.start(0);
+      const t0 = c.currentTime; // if the audio clock doesn't move, nothing was heard: use the <audio> element
+      setTimeout(() => { if (c.state !== 'running' || c.currentTime - t0 < 0.05) chimeEl('ctx_clock_' + c.state); else if (TEAM) console.info('[GUIDED] chime via Web Audio'); }, 300);
+    } catch (e) { chimeEl('ctx_' + e.name); }
+  };
+  if (c.state === 'running') return play();
+  let done = false;
+  const fallback = setTimeout(() => { if (!done) { done = true; chimeEl('ctx_resume_timeout_' + c.state); } }, 400);
+  c.resume().then(() => { if (done) return; done = true; clearTimeout(fallback); if (c.state === 'running') play(); else chimeEl('ctx_' + c.state); })
+    .catch(() => { if (done) return; done = true; clearTimeout(fallback); chimeEl('ctx_resume'); });
 }
 function haptic() { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} }
 
