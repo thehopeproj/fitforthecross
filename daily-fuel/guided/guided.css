@@ -511,3 +511,6 @@ html,body{overscroll-behavior:none}
 .sheet .mi.mrst{color:var(--muted);margin-top:14px}
 .sheet .mi .mredo{width:20px;height:20px;flex:none;stroke:var(--muted);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .sheet .rtxt{font-weight:500;font-size:17px;line-height:1.4;text-wrap:balance;margin:18px 2px 20px}
+
+/* narrow computer window: BACK/NEXT buttons, so no swipe-up arrow (Trey screenshot, Dec 5) */
+@media (max-width:899px){.desk .hint{display:none}}
