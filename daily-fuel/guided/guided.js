@@ -265,7 +265,7 @@ function attach(v) {
   const url = CFG.stream + '/' + v.id + '/manifest/video.m3u8';
   if (NATIVE_HLS || !(window.Hls && Hls.isSupported())) { V.src = url; return; }
   hls = new Hls({ capLevelToPlayerSize: true });
-  hls.on(Hls.Events.ERROR, (_, e) => { if (e.fatal) errEv('video_error', 'hls_' + e.type); });
+  hls.on(Hls.Events.ERROR, (_, e) => { if (e.fatal) errEv('video_error', 'hls_' + e.type); else if (/Stall|Hole/.test(e.details || '')) errEv('video_hiccup', e.details); });
   hls.loadSource(url);
   hls.attachMedia(V);
 }
@@ -328,6 +328,23 @@ V.addEventListener('waiting', () => {
   if (V.duration && isFinite(V.duration) && V.duration - V.currentTime < 0.1 && V.currentTime > 1) { finishVideo('waiting_at_end'); return; } clearTimeout(stallT); stallT = setTimeout(() => errEv('video_stall', 'waiting_4s'), 4000); });
 V.addEventListener('playing', () => clearTimeout(stallT));
 V.addEventListener('error', () => { if (V.getAttribute('src')) errEv('video_error', 'media_' + (V.error ? V.error.code : '')); });
+/* Playback watchdog (Dec 5: audio ran while the picture froze / the clock stood still on a first play).
+   Every second while a video should be playing: if the clock hasn't moved for 2.5 s, or the clock moves but no new
+   frames are drawn, nudge the player (hls.js recovery, else a tiny seek). Real mode reports it; team mode sends nothing. */
+let wdT = -1, wdF = -1, wdSince = 0, wdTries = 0;
+setInterval(() => {
+  if (!isVid() || V.paused || V.seeking || dragging || !V.classList.contains('on') || V.readyState < 2) { wdSince = 0; return; }
+  const t = V.currentTime, q = V.getVideoPlaybackQuality ? V.getVideoPlaybackQuality() : null, f = q ? q.totalVideoFrames : -1;
+  const clockStuck = Math.abs(t - wdT) < 0.01, frozenPic = f >= 0 && f === wdF && !clockStuck;
+  wdT = t; wdF = f;
+  if (!clockStuck && !frozenPic) { wdSince = 0; wdTries = 0; return; }
+  if (!wdSince) { wdSince = Date.now(); return; }
+  if (Date.now() - wdSince < 2500 || wdTries >= 3) return;
+  wdTries++; wdSince = Date.now();
+  errEv('video_stall', clockStuck ? 'clock_stuck' : 'frozen_picture');
+  if (hls && wdTries === 1) { try { hls.recoverMediaError(); V.play().catch(() => {}); return; } catch (e) {} }
+  try { V.currentTime = t + 0.01; } catch (e) {}
+}, 1000);
 function finishVideo(why) {
   if (!cur || stepType(cur.k) !== 'video' || cur.completed || dragging) return;
   cur.completed = true;
@@ -717,8 +734,22 @@ function sendPrayer(f, sh) {
 let RCHK = false;
 const TAPV = (matchMedia('(any-pointer: coarse)').matches || navigator.maxTouchPoints > 1) ? 'tap' : 'click';
 function shead(t) { return '<div class="shead"><span class="kick">' + t + '</span><button class="shx" data-act="x-sheet" aria-label="Close">' + IC.x + '</button></div>'; }
+/* Panels pause the step and closing resumes it exactly where it was (Trey, Dec 5). Only if it was running when the first panel opened. */
+let SHEETPAUSE = false;
+function sheetPause() {
+  if (SHEETPAUSE || !cur || finished() || !running()) return;
+  SHEETPAUSE = true;
+  if (isVid()) V.pause(); else { T.acc += (Date.now() - T.since) * SPEED; T.run = false; unwake(); }
+  setPP();
+}
+function sheetResume() {
+  if (!SHEETPAUSE) return; SHEETPAUSE = false;
+  if (!cur || finished() || running() || hiddenAt) return;
+  if (isVid()) V.play().catch(() => {}); else if (T) { T.since = Date.now(); T.run = true; wake(); }
+  setPP();
+}
 function sheet(h) {
-  closeSheets(true);
+  const keep = SHEETPAUSE; closeSheets(true); SHEETPAUSE = keep; sheetPause();
   const sc = document.createElement('div'); sc.className = 'scrim'; sc.onclick = () => closeSheets();
   const sh = document.createElement('div'); sh.className = 'sheet'; sh.innerHTML = '<div class="grab"></div>' + h;
   app.append(sc, sh);
@@ -731,6 +762,7 @@ function sheet(h) {
 }
 const WIDE = matchMedia('(min-width:900px)');
 function closeSheets(now) {
+  if (now) SHEETPAUSE = false; else setTimeout(sheetResume, 0);
   if (RCHK) { RCHK = false; ev('guided_control', { control: 'restart_cancel' }); }
   const fbs = app.querySelector('.fbsheet'); // closing the feedback panel early still sends what was answered
   if (fbs && fbs._close) { const f = fbs._close; fbs._close = null; f(); }
@@ -917,9 +949,9 @@ function act(a) {
     case 'next': go(n + 1, 'button'); break;
     case 'begin': go(0, 'button'); break;
     case 'verse': ev('guided_control', { control: 'verse_open' }); sheet('<button class="shx" data-act="x-sheet" aria-label="Close">' + IC.x + '</button>' + '<blockquote>' + verseHTML() + '</blockquote>'); app.querySelector('.sheet').classList.add('vsheet'); break;
-    case 'fb-menu': closeSheets(); if (running()) toggle(); feedback(); break; // fix 7: feedback mid-step pauses; stays paused after close
+    case 'fb-menu': feedback(); break; // the menu's pause carries into the feedback panel; closing it resumes (Trey, Dec 5)
     case 'fb-end': ev('guided_end_action', { action: 'feedback' }); feedback(); break;
-    case 'restart-menu': if (running()) toggle(); // the check pauses like feedback (fix 7); closing leaves it paused
+    case 'restart-menu': // the menu's pause carries into the check; closing it resumes (Trey, Dec 5)
       sheet(shead('Restart session') + '<p class="rtxt">To restart your session, ' + TAPV + ' RESTART below. To continue, ' + TAPV + ' the close button.</p><button class="btn" data-act="restart-go">Restart</button>');
       RCHK = true; break;
     case 'restart-go': RCHK = false; ev('guided_control', { control: 'restart' }); go(0, 'restart'); break;
