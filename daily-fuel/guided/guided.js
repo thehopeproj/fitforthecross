@@ -678,7 +678,7 @@ function go(k, via) {
   c.classList.remove('done');
   c.classList.add('out');
   clearTimeout(swapT);
-  swapT = setTimeout(() => { c.innerHTML = content(n); c.classList.toggle('full', !isStep); c.classList.toggle('long', !!(S[n] && S[n].passage)); c.scrollTop = 0; c.classList.remove('out'); if (finished) c.classList.add('done'); cue(); }, first || slide ? 0 : 280);
+  swapT = setTimeout(() => { c.innerHTML = content(n); c.classList.toggle('full', !isStep); c.classList.toggle('long', !!(S[n] && S[n].passage)); c.scrollTop = 0; c.classList.remove('out'); if (finished) c.classList.add('done'); tsAnchor(); cue(); }, first || slide ? 0 : 280);
   first = false;
 
   if (vid) startVideo(s);
@@ -935,6 +935,17 @@ function fbSubmit(b) {
     fbMore();
   });
 }
+/* Larger text grows DOWN only: keep the kicker + title where Standard puts them (Trey, Dec 6). */
+function tsAnchor() {
+  const c = $('cont'), h = document.documentElement, f = c.firstElementChild;
+  c.style.justifyContent = ''; c.style.paddingTop = '';
+  if (TS === 's' || !f || c.classList.contains('full')) return;
+  const cls = 'ts-' + TS; h.classList.remove(cls);
+  const t0 = f.getBoundingClientRect().top; h.classList.add(cls);
+  c.style.justifyContent = 'flex-start';
+  const t1 = f.getBoundingClientRect().top;
+  if (t0 > t1) c.style.paddingTop = (t0 - t1) + 'px';
+}
 function cue() { const el = $('cont'), c = $('cue'); c.classList.toggle('on', el.scrollHeight > el.clientHeight + 2 && el.scrollTop + el.clientHeight < el.scrollHeight - 4); }
 $('cont').addEventListener('scroll', cue, { passive: true });
 addEventListener('resize', cue);
@@ -961,7 +972,7 @@ function act(a) {
     case 'ts-s': case 'ts-l': case 'ts-xl': { const k = a.slice(3); if (k === TS) break; TS = k;
       const h = document.documentElement; h.classList.remove('ts-l', 'ts-xl'); if (k !== 's') h.classList.add('ts-' + k);
       try { localStorage.setItem('fftc_ts', k); } catch (e) {}
-      document.querySelectorAll('.sheet [data-act^="ts-"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.act === a));
+      tsAnchor(); cue(); document.querySelectorAll('.sheet [data-act^="ts-"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.act === a));
       ev('guided_control', { control: 'text_size', size: { s: 'standard', l: 'large', xl: 'larger' }[k] }); } break;
     case 'sound': { const sb = document.querySelector('.sheet [data-act=sound]'), on = !(sb && sb.getAttribute('aria-checked') === 'true'); setSound(on, on ? 'sound_on' : 'sound_off'); flip('sound', on); } break;
     case 'back': go(n - 1, 'button'); break;
