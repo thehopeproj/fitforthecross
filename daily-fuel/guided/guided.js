@@ -42,6 +42,7 @@ const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(
 const Q = new URLSearchParams(location.search);
 const DESK = matchMedia('(hover:hover) and (pointer:fine)').matches;
 if (DESK) document.documentElement.classList.add('desk');
+if (!DESK) document.documentElement.classList.add('e24'); // phone edges at 24 px (Trey's option B trial, Dec 6). Delete this line to fall back.
 const DESKTOP = matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches; // v10 computer defaults
 
 /* ---------- team mode + analytics ---------- */

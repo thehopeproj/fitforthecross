@@ -514,3 +514,15 @@ html,body{overscroll-behavior:none}
 
 /* narrow computer window: BACK/NEXT buttons, so no swipe-up arrow (Trey screenshot, Dec 5) */
 @media (max-width:899px){.desk .hint{display:none}}
+/* PHONE EDGES = 24 px (Trey trying option B, Dec 6). Phones only. One switch: guided.js adds class "e24" to <html>; delete that line to fall back.
+   Old phone values: .top/.vtop/.bar/.hline 16, .edge 14, .bmark 18, .pill 14, .cont right 38, .body 22. */
+@media (max-width:899px){
+html.e24 .top,html.e24 .vtop{padding-left:24px;padding-right:24px}
+html.e24 .cont{padding-right:41px;padding-left:24px}
+html.e24 .edge{right:24px}
+html.e24 .bar{padding-left:24px;padding-right:24px}
+html.e24 .hline{left:24px;right:24px}
+html.e24 .bmark{right:24px}
+html.e24 .pill{right:24px}
+html.e24 .body{padding-left:24px;padding-right:24px}
+}
