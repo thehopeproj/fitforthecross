@@ -70,6 +70,19 @@ function attend(what) {
   b.append('entry.1703269033', MCODE); b.append('entry.1650235063', DAY.date); b.append('entry.1293443790', what);
   try { fetch('https://docs.google.com/forms/d/e/1FAIpQLScQ1743TtUUnFbv_SptU05BoO40LZhm7oyAZONAygYjuONQJg/formResponse', { method: 'POST', mode: 'no-cors', body: b, keepalive: true }).catch(() => {}); } catch (e) {}
 }
+/* Team log (APP ROADMAP, Trey OK Dec 6): team-mode devices post problems + video start waits to their own form. Never GA4, never the member code. */
+let TLABEL = '';
+try {
+  const l = Q.get('label'); if (l !== null && /^[A-Za-z0-9-]{0,20}$/.test(l)) localStorage.setItem('fftc_team_label', l);
+  TLABEL = localStorage.getItem('fftc_team_label') || '';
+} catch (e) {}
+function tlog(what, secs) {
+  if (!TEAM || !DAY) return;
+  const b = new URLSearchParams();
+  b.append('entry.1703269033', TLABEL); b.append('entry.1650235063', DAY.date); b.append('entry.1135215568', stepName(n));
+  b.append('entry.1293443790', String(what).slice(0, 100)); b.append('entry.1888284567', secs == null ? '' : String(secs)); b.append('entry.300990008', DESK ? 'desktop' : 'touch');
+  try { fetch('https://docs.google.com/forms/d/e/1FAIpQLSfT3fb_1PU0GiKvQMBonKXZrU5frqbGs7ZoT3arRYN-SQ_H_w/formResponse', { method: 'POST', mode: 'no-cors', body: b, keepalive: true }).catch(() => {}); } catch (e) {}
+}
 /* Team-only test videos (Trey's music-bed test: warm-ups Dec 4–11, wrap-ups Dec 5–11). Cohort and YouTube keep the published files. Remove after the test. */
 const TEAM_VIDEO = {
   '2026-12-04_warmup': '80e0cc6bc6b8193ef24f716e8470a2b3',
@@ -138,7 +151,17 @@ function errEv(kind, detail) {
   if (sentErr.has(key)) return;
   sentErr.add(key);
   ev('guided_error', { kind: kind, detail: String(detail || '').slice(0, 60) });
+  tlog(kind + (detail ? ':' + String(detail).slice(0, 60) : ''));
 }
+/* Wait before a video starts (APP ROADMAP, Trey OK Dec 6): seconds from the step becoming active to the first moving frame, page-hidden time not counted. */
+const vStarted = new Set();
+function vWait() { return cur ? (Date.now() - cur.t0 - cur.hidden - (hiddenAt ? Date.now() - hiddenAt : 0)) / 1000 : 0; }
+function vFirstFrame() {
+  if (!cur || !isVid() || cur.k !== n || vStarted.has(cur.k) || V.paused || !(V.currentTime > 0)) return;
+  vStarted.add(cur.k); const w = Math.min(60, Math.round(vWait() * 10) / 10);
+  ev('guided_video_start', { load_seconds: w }); tlog('video_start', w);
+}
+setInterval(() => { if (cur && isVid() && cur.k === n && !vStarted.has(cur.k) && !cur.slow && vWait() >= 4) { cur.slow = true; errEv('video_slow_start', ''); } }, 500);
 
 /* ---------- page shell ---------- */
 document.body.insertAdjacentHTML('afterbegin',
@@ -321,14 +344,14 @@ V.addEventListener('timeupdate', () => {
   const t = V.currentTime;
   if (cur.lastT != null && !V.paused) { const d = t - cur.lastT; if (d > 0 && d < 1.5) cur.watched += d; }
   cur.lastT = t;
-  drawCap(t);
+  drawCap(t); vFirstFrame();
   if (!V.paused && V.duration && isFinite(V.duration) && V.duration - t < 0.05) finishVideo('timeupdate');
 });
 V.addEventListener('seeked', () => { if (cur) cur.lastT = V.currentTime; drawCap(V.currentTime); });
 V.addEventListener('play', () => { if (autoPaused && isVid()) { V.pause(); return; } setPP(); }); // iPhone resumes media on return; GUIDED waits for Play
 V.addEventListener('pause', () => { setPP(); if (isVid() && cur && !userPaused && !dragging && V.currentTime > 1 && endOf() - V.currentTime < 0.1) finishVideo('pause_event_at_end'); });
 V.addEventListener('waiting', () => {
-  if (V.duration && isFinite(V.duration) && V.duration - V.currentTime < 0.1 && V.currentTime > 1) { finishVideo('waiting_at_end'); return; } clearTimeout(stallT); stallT = setTimeout(() => errEv('video_stall', 'waiting_4s'), 4000); });
+  if (V.duration && isFinite(V.duration) && V.duration - V.currentTime < 0.1 && V.currentTime > 1) { finishVideo('waiting_at_end'); return; } clearTimeout(stallT); stallT = setTimeout(() => { if (cur && vStarted.has(cur.k)) errEv('video_stall', 'waiting_4s'); }, 4000); }); // before the first frame it's video_slow_start
 V.addEventListener('playing', () => clearTimeout(stallT));
 V.addEventListener('error', () => { if (V.getAttribute('src')) errEv('video_error', 'media_' + (V.error ? V.error.code : '')); });
 /* Playback watchdog (Dec 5: audio ran while the picture froze / the clock stood still on a first play).
