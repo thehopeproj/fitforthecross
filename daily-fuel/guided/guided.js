@@ -42,6 +42,8 @@ const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(
 const Q = new URLSearchParams(location.search);
 const DESK = matchMedia('(hover:hover) and (pointer:fine)').matches;
 if (DESK) document.documentElement.classList.add('desk');
+let TS = 's'; try { const t = localStorage.getItem('fftc_ts'); if (t === 'l' || t === 'xl') TS = t; } catch (e) {} // text size: s / l / xl (menu), set before the first step paints
+if (TS !== 's') document.documentElement.classList.add('ts-' + TS);
 if (!DESK) document.documentElement.classList.add('e24'); // phone edges at 24 px (Trey's option B trial, Dec 6). Delete this line to fall back.
 const DESKTOP = matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches; // v10 computer defaults
 
@@ -950,12 +952,17 @@ function act(a) {
     case 'menu': ev('guided_control', { control: 'menu_open' });
       { const on = soundPref !== false && !(V.classList.contains('on') && V.muted);
         const sw = (act, label, v) => '<button class="mi" data-act="' + act + '" role="switch" aria-checked="' + v + '">' + label + '<span class="tgl' + (v ? ' on' : '') + '"></span></button>';
-        sheet(shead('Session menu') + '<button class="mi" data-act="fb-menu">Share beta feedback' + IC.chev + '</button>' + sw('sound', 'Sound', on) + sw('cc', 'Captions', CC) + '<button class="mi mrst" data-act="restart-menu">' + IC.redo + 'Restart session</button>'); }
+        sheet(shead('Session menu') + '<button class="mi" data-act="fb-menu">Share beta feedback' + IC.chev + '</button>' + sw('sound', 'Sound', on) + sw('cc', 'Captions', CC) + '<div class="mi tsrow">Text size<span class="tsb">' + [['s', 13, 'Standard'], ['l', 17, 'Large'], ['xl', 21, 'Larger']].map(z => '<button data-act="ts-' + z[0] + '" aria-pressed="' + (TS === z[0]) + '" aria-label="' + z[2] + ' text" style="font-size:' + z[1] + 'px">A</button>').join('') + '</span></div>' + '<button class="mi mrst" data-act="restart-menu">' + IC.redo + 'Restart session</button>'); }
       break;
     case 'toggle': toggle(); break;
     case 'unmute': unmute(); break;
     case 'pr-done': case 'x-sheet': closeSheets(); break;
     case 'cc': CC = !CC; try { localStorage.setItem('fftc_cc', CC ? '1' : '0'); } catch (e) {} ev('guided_control', { control: CC ? 'captions_on' : 'captions_off' }); flip('cc', CC); drawCap(V.currentTime || 0); break;
+    case 'ts-s': case 'ts-l': case 'ts-xl': { const k = a.slice(3); if (k === TS) break; TS = k;
+      const h = document.documentElement; h.classList.remove('ts-l', 'ts-xl'); if (k !== 's') h.classList.add('ts-' + k);
+      try { localStorage.setItem('fftc_ts', k); } catch (e) {}
+      document.querySelectorAll('.sheet [data-act^="ts-"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.act === a));
+      ev('guided_control', { control: 'text_size', size: { s: 'standard', l: 'large', xl: 'larger' }[k] }); } break;
     case 'sound': { const sb = document.querySelector('.sheet [data-act=sound]'), on = !(sb && sb.getAttribute('aria-checked') === 'true'); setSound(on, on ? 'sound_on' : 'sound_off'); flip('sound', on); } break;
     case 'back': go(n - 1, 'button'); break;
     case 'next': go(n + 1, 'button'); break;

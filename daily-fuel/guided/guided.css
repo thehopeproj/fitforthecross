@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .body .mid{margin:auto 0;padding-top:18px}
 .kick{font-weight:700;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
 .nword{font-family:LS;font-weight:800;font-size:44px;letter-spacing:-2px;line-height:.9;text-transform:uppercase;margin-top:6px}
-.nverse{margin-top:18px;border-left:5px solid var(--orange);padding:2px 0 2px 14px;font-weight:700;font-size:19px;line-height:1.28;letter-spacing:-.2px}
+.nverse{margin-top:18px;border-left:5px solid var(--orange);padding:2px 0 2px 14px;font-weight:700;font-size:calc(19px*var(--tsv,1));line-height:1.28;letter-spacing:-.2px}
 .nverse cite{display:block;font-style:normal;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-top:8px}
 .nsep{border:0;height:1.5px;background:var(--orange);margin:20px 0 0}
 .nprompt{font-weight:500;font-size:21px;line-height:1.3;letter-spacing:-.3px;margin-top:16px}
@@ -161,7 +161,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cont.out{opacity:0;transform:translateY(18px)}
 .cont .kick{color:rgba(241,239,230,.7)}
 .cont .nword{font-size:46px;margin-top:8px}
-.cont .nprompt{font-size:22px}
+.cont .nprompt{font-size:calc(22px*var(--tsp,1))}
 .cont.done .nword,.cont.done .nverse,.cont.done .nprompt{opacity:.5;transition:opacity .8s}
 /* the two orange lines: thick vertical + thin horizontal, never touching (same relationship as the verse block) */
 .edge{position:absolute;right:14px;top:6px;bottom:20px;width:5px;background:rgba(241,239,230,.16);opacity:0;transition:opacity .6s}
@@ -287,8 +287,8 @@ html,body{overscroll-behavior:none}
  /* nutrients: bigger, centered in the page */
  .cont .kick{font-size:14px}
  .cont .nword{font-size:68px;letter-spacing:-2.4px}
- .cont .nverse{font-size:26px;padding-left:20px;border-left-width:6px}.cont .nverse cite{font-size:13px}
- .cont .nprompt{font-size:30px;line-height:1.3}
+ .cont .nverse{font-size:calc(26px*var(--tsv,1));padding-left:20px;border-left-width:6px}.cont .nverse cite{font-size:13px}
+ .cont .nprompt{font-size:calc(30px*var(--tsp,1));line-height:1.3}
  /* opening / end */
  .mast .mbox{height:30px}.dfg{font-size:50px;letter-spacing:-2.3px}.dfg small{font-size:13px}
  .band{margin:14px 0 0}
@@ -334,7 +334,7 @@ html,body{overscroll-behavior:none}
  .prsheet{max-height:calc(100% - 40px);overflow-y:auto}
 }
 @media (min-width:900px) and (max-height:800px){
- .cont .nword{font-size:56px}.cont .nprompt{font-size:25px}.cont .nverse{font-size:22px}
+ .cont .nword{font-size:56px}.cont .nprompt{font-size:calc(25px*var(--tsp,1))}.cont .nverse{font-size:calc(22px*var(--tsv,1))}
  .dfg{font-size:42px}.htitle{font-size:60px}.htag{font-size:19px}.hverse{font-size:18px}.steps li{font-size:15px;padding:7px 0}.std1{margin-top:14px}.shead{margin-top:16px}
  .close{font-size:44px}.closel{font-size:18px}.tmr .tt{font-size:30px}.tmr{margin-top:14px}
  .prl textarea{height:96px}.prl{margin-top:10px}.prc{margin-top:12px}
@@ -480,10 +480,10 @@ html,body{overscroll-behavior:none}
 @media (min-width:900px){.fbsheet.fblist{height:auto;min-height:520px}.fbsheet.fblist .fbmid{-webkit-mask:none;overflow:visible}}
 /* full passage a prompt names (Nov 23): top-aligned so the panel scrolls from the start; smaller type; small verse numbers */
 .cont.long{justify-content:flex-start;padding-top:18px}
-.cont .nverse.npass{font-size:17px;line-height:1.4;text-wrap:pretty}
+.cont .nverse.npass{font-size:calc(17px*var(--tsa,1));line-height:var(--tsl,1.4);text-wrap:pretty}
 .npass sup{font-size:.6em;color:var(--orange);vertical-align:.5em;line-height:0;margin:0 2px 0 1px}
 .npass sup:first-child{margin-left:0}
-@media (min-width:700px){.cont .nverse.npass{font-size:20px}}
+@media (min-width:700px){.cont .nverse.npass{font-size:calc(20px*var(--tsa,1))}}
 .npass .ppara{display:block}.npass .ppara + .ppara{margin-top:.7em}
 .cont .nprompt + .nsep{margin-top:20px}
 /* passage screens: 100px of room under the passage so a reading swipe doesn't land on the bottom edge (Trey, Nov 23) */
@@ -495,7 +495,7 @@ html,body{overscroll-behavior:none}
 
 /* memorization screen (Trey approved SOCIAL MEDIA's mock-up, Dec 2) */
 .cont .mdir{margin-top:16px;font-weight:500;font-size:21px;line-height:1.3;letter-spacing:-.3px;text-wrap:pretty}
-.cont .mverse{margin-top:20px;border-left:6px solid var(--orange);padding:2px 0 2px 16px;font-weight:700;font-size:27px;line-height:1.24;letter-spacing:-.4px;text-wrap:pretty}
+.cont .mverse{margin-top:20px;border-left:6px solid var(--orange);padding:2px 0 2px 16px;font-weight:700;font-size:calc(27px*var(--tsv,1));line-height:1.24;letter-spacing:-.4px;text-wrap:pretty}
 .cont .mverse .mon{color:var(--orange)}.cont .mverse .moff{color:rgba(241,239,230,.30)}
 .cont .mverse cite{display:block;font-style:normal;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(241,239,230,.55);margin-top:10px}
 .cont .mrule{flex:none;border:0;width:72px;height:1.5px;background:rgba(241,239,230,.45);margin:46px 0 0}
@@ -520,3 +520,12 @@ html,body{overscroll-behavior:none}
 html.e24 .bar{padding-left:24px;padding-right:24px}
 html.e24 .bmark{right:24px}
 }
+
+/* TEXT SIZE (SOCIAL MEDIA mock, Trey approved Dec 6, 2:43 PM; Trey tunes sizes later: change only these numbers).
+   Scales step reading text only: prompt (--tsp), plain + memorization verse (--tsv), passage (--tsa, line-height --tsl). Class on <html>: ts-l / ts-xl; none = Standard. */
+html.ts-l{--tsp:1.0909;--tsv:1.18;--tsa:1.1765;--tsl:1.42}   /* phone: prompt 24, passage 20 */
+html.ts-xl{--tsp:1.1818;--tsv:1.35;--tsa:1.353;--tsl:1.42}   /* phone: prompt 26, passage 23 */
+.sheet .mi.tsrow{cursor:default}
+.tsrow .tsb{margin-left:auto;display:flex;gap:8px}
+.tsrow .tsb button{width:44px;height:34px;border-radius:9px;border:1.5px solid rgba(41,39,39,.3);font-weight:700;line-height:1;color:var(--ink);background:transparent;display:flex;align-items:center;justify-content:center}
+.tsrow .tsb button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
