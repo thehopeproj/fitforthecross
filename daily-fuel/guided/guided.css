@@ -551,7 +551,7 @@ html.ts-xl{--tsp:1.1818;--tsv:1.35;--tsa:1.353;--tsl:1.42}   /* phone: prompt 26
  html:not(.desk) .hint{display:none}
  html:not(.desk) .start{align-items:flex-end;gap:10px}
  html:not(.desk) .start .dk{width:240px;height:52px;font-size:13px}
- html:not(.desk) .tbh{display:block;font-weight:700;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;text-align:right}
+ html:not(.desk) .tbh{display:block;font-weight:700;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;width:240px;text-align:center;padding-left:2.4px}
  html:not(.desk) .endpad .pray .btn,html:not(.desk) .endpad .fb{position:static;display:flex;align-items:center;justify-content:center;width:320px!important;max-width:none;height:56px;min-height:56px!important;margin:12px 0 0!important;border-radius:10px;font-size:15px;letter-spacing:1.4px;padding:0}
  html:not(.desk) .endpad .pray{margin-top:24px}
  html:not(.desk) .emark{height:52px;bottom:24px}
