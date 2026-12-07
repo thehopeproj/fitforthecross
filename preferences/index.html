@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<script>/* preferences: keep the email address out of Google tags, history and shared links */window.PREF_EMAIL="";(function(){try{var u=new URL(location.href);window.PREF_EMAIL=u.searchParams.get("email")||"";if(u.searchParams.has("email")){u.searchParams.delete("email");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script>/* keep subscriber IDs out of Google tags and shared links */(function(){try{var u=new URL(location.href),k=0;["mc_eid","m"].forEach(function(p){if(u.searchParams.has(p)){u.searchParams.delete(p);k=1}});if(k)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4GXCXXJYKB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4GXCXXJYKB');
+  gtag('config', 'AW-16954441745');
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuel Preferences — Fit for the Cross</title>
+  <link rel="icon" type="image/png" href="/images/icons/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600&family=League+Spartan:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dire-wolf: #292727;
+      --card: rgba(255,255,255,0.15);
+      --divider: #3d3b3b;
+      --red: #FF5300;
+      --red-dark: #d94600;
+      --white: #ffffff;
+      --muted: #9a9795;
+      --font-head: 'League Spartan', sans-serif;
+      --font-body: 'Barlow', sans-serif;
+    }
+
+    body {
+      background-color: var(--dire-wolf);
+      background-image: url('images/fftc-hero.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--white);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1rem;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(41, 39, 39, 0.85);
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .kicker {
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .headline {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      color: var(--white);
+      text-wrap: balance;
+    }
+
+    .subscriber-name {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      opacity: 0.7;
+    }
+
+    .sub {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* DAILY FUEL warning */
+    .daily-warning {
+      display: none;
+      background: rgba(255,83,0,0.08);
+      border-left: 3px solid var(--red);
+      border-radius: 0 4px 4px 0;
+      padding: 0.85rem 1.25rem;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--white);
+      margin-top: -1px;
+    }
+
+    .daily-warning.visible {
+      display: block;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .pref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .pref-row + .pref-row {
+      border-top: 1px solid var(--divider);
+    }
+
+    .pref-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .pref-label {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+
+    .pref-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+      text-wrap: balance;
+    }
+
+    /* Toggle switch */
+    .toggle {
+      position: relative;
+      flex-shrink: 0;
+      width: 48px;
+      height: 26px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: var(--divider);
+      border-radius: 26px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background: var(--muted);
+      border-radius: 50%;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .toggle input:checked + .toggle-track {
+      background: var(--red);
+    }
+
+    .toggle input:checked + .toggle-track::after {
+      transform: translateX(22px);
+      background: var(--white);
+    }
+
+    .toggle input:focus-visible + .toggle-track {
+      outline: 2px solid var(--red);
+      outline-offset: 2px;
+    }
+
+    .toggle.loading .toggle-track {
+      opacity: 0.5;
+      cursor: wait;
+      pointer-events: none;
+    }
+
+    /* Top red rule */
+    .card-rule {
+      height: 2px;
+      background: var(--red);
+    }
+
+    /* Status messages */
+    .status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 1.2rem;
+      transition: color 0.2s;
+    }
+
+    .status.error {
+      color: #ff6b6b;
+    }
+
+    .status.success {
+      color: #6bcf7f;
+    }
+
+    /* Loading skeleton */
+    .skeleton .toggle-track {
+      opacity: 0.3;
+      pointer-events: none;
+      cursor: default;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.15; }
+    }
+
+    /* Footer */
+    .footer {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .footer a {
+      color: var(--red);
+      text-decoration: underline;
+    }
+
+    /* Error state */
+    .error-card {
+      background: var(--card);
+      border-radius: 4px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .error-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .error-card a {
+      color: var(--red);
+      text-decoration: underline;
+      font-size: 0.85rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toggle-track, .toggle-track::after { transition: none; }
+      .skeleton .toggle-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <p class="kicker">Fit for the Cross</p>
+      <h1 class="headline">Fuel<br>Preferences</h1>
+      <p class="subscriber-name" id="subscriber-name"></p>
+      <p class="sub">Choose the FUEL you want. You can update these at anytime.</p>
+    </div>
+
+    <div id="main-content">
+      <!-- Rendered by JS -->
+    </div>
+
+    <p class="status" id="status-msg"></p>
+
+    <div class="footer">
+      Questions or want to fully unsubscribe? <a href="mailto:training@fitforthecross.com">Email us here.</a>
+    </div>
+  </div>
+
+  <script>
+    const TAGS = [
+      {
+        key: 'DAILY-FUEL',
+        label: 'Daily Fuel',
+        desc: 'A daily spiritual training session — delivered every morning at 5AM.',
+      },
+      {
+        key: 'WEEKLY-FUEL',
+        label: 'Weekly Fuel',
+        desc: 'A weekly digest of training insights, scripture, and coaching from Trey.',
+      },
+      {
+        key: 'MONTHLY-FUEL',
+        label: 'Monthly Fuel',
+        desc: 'A monthly overview of your training themes, upcoming content, and program updates.',
+      },
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const email = window.PREF_EMAIL || params.get('email') || '';
+    const mainEl = document.getElementById('main-content');
+    const statusEl = document.getElementById('status-msg');
+
+    function setStatus(msg, type) {
+      statusEl.textContent = msg;
+      statusEl.className = 'status' + (type ? ' ' + type : '');
+      if (type === 'success') {
+        setTimeout(() => { statusEl.textContent = ''; statusEl.className = 'status'; }, 2500);
+      }
+    }
+
+    function buildCard(prefs) {
+      const rule = document.createElement('div');
+      rule.className = 'card-rule';
+
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      let dailyWarningEl = null;
+
+      TAGS.forEach(tag => {
+        const row = document.createElement('div');
+        row.className = 'pref-row';
+
+        const info = document.createElement('div');
+        info.className = 'pref-info';
+        info.innerHTML = `<span class="pref-label">${tag.label}</span><span class="pref-desc">${tag.desc}</span>`;
+
+        const label = document.createElement('label');
+        label.className = 'toggle';
+        label.setAttribute('aria-label', `Toggle ${tag.label}`);
+
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = prefs[tag.key] !== false;
+        input.dataset.tag = tag.key;
+
+        const track = document.createElement('span');
+        track.className = 'toggle-track';
+
+        label.appendChild(input);
+        label.appendChild(track);
+
+        input.addEventListener('change', async () => {
+          if (tag.key === 'DAILY-FUEL' && dailyWarningEl) {
+            dailyWarningEl.classList.toggle('visible', !input.checked);
+          }
+          label.classList.add('loading');
+          setStatus('Saving…');
+          try {
+            const res = await fetch('/api/preferences', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email, tag: tag.key, active: input.checked }),
+            });
+            if (!res.ok) throw new Error('Save failed');
+            setStatus('Saved.', 'success');
+          } catch {
+            input.checked = !input.checked;
+            if (tag.key === 'DAILY-FUEL' && dailyWarningEl) {
+              dailyWarningEl.classList.toggle('visible', !input.checked);
+            }
+            setStatus('Something went wrong. Please try again.', 'error');
+          } finally {
+            label.classList.remove('loading');
+          }
+        });
+
+        row.appendChild(info);
+        row.appendChild(label);
+        card.appendChild(row);
+
+        if (tag.key === 'DAILY-FUEL') {
+          dailyWarningEl = document.createElement('div');
+          dailyWarningEl.className = 'daily-warning' + (prefs['DAILY-FUEL'] === false ? ' visible' : '');
+          dailyWarningEl.textContent = 'Consider keeping it on — even one session a week adds up.';
+          card.appendChild(dailyWarningEl);
+        }
+      });
+
+      mainEl.appendChild(rule);
+      mainEl.appendChild(card);
+    }
+
+    function buildError(msg) {
+      const div = document.createElement('div');
+      div.className = 'error-card';
+      div.innerHTML = `
+        <p>${msg}</p>
+        <a href="mailto:training@fitforthecross.com">Contact us for help →</a>
+      `;
+      mainEl.appendChild(div);
+    }
+
+    function buildSkeleton() {
+      const rule = document.createElement('div');
+      rule.className = 'card-rule';
+
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      TAGS.forEach(tag => {
+        const row = document.createElement('div');
+        row.className = 'pref-row';
+
+        const info = document.createElement('div');
+        info.className = 'pref-info';
+        info.innerHTML = `<span class="pref-label">${tag.label}</span><span class="pref-desc">${tag.desc}</span>`;
+
+        const label = document.createElement('label');
+        label.className = 'toggle skeleton';
+
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.disabled = true;
+
+        const track = document.createElement('span');
+        track.className = 'toggle-track';
+
+        label.appendChild(input);
+        label.appendChild(track);
+        row.appendChild(info);
+        row.appendChild(label);
+        card.appendChild(row);
+      });
+
+      mainEl.appendChild(rule);
+      mainEl.appendChild(card);
+    }
+
+    async function init() {
+      if (!email) {
+        buildError('No account found. Please use the link from your training email to manage your preferences.');
+        return;
+      }
+
+      buildSkeleton();
+
+      try {
+        const res = await fetch(`/api/preferences?email=${encodeURIComponent(email)}`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        const prefs = data.prefs || data;
+        const nameEl = document.getElementById('subscriber-name');
+        if (nameEl && (data.fname || data.lname)) {
+          nameEl.textContent = [data.fname, data.lname].filter(Boolean).join(' ');
+        }
+        mainEl.innerHTML = '';
+        buildCard(prefs);
+      } catch {
+        mainEl.innerHTML = '';
+        buildError('We couldn\'t load your preferences. Please use the link from your training email, or contact us for help.');
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

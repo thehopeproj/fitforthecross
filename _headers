@@ -18,3 +18,9 @@
 
 /daily-fuel/today/*
   X-Robots-Tag: noindex
+
+/daily-fuel/2026/*
+  X-Robots-Tag: noindex
+
+/preferences/*
+  X-Robots-Tag: noindex
