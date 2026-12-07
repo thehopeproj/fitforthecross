@@ -12,7 +12,7 @@ function mcHeaders(apiKey) {
 
 function corsHeaders() {
   return {
-    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Origin': 'https://fitforthecross.com',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
   };
@@ -25,14 +25,20 @@ function json(data, status) {
   });
 }
 
-async function getMember(email, apiKey) {
+// Privacy (Trey, Dec 7): answer only when the email AND that member's Mailchimp unique ID (*|UNIQID|*) match.
+// Anything else gets the same neutral answer, so the API can't be used to check who's subscribed.
+const NEUTRAL = { error: 'Open this page from your newest FUEL email' };
+
+async function getMember(email, apiKey, id) {
+  if (!email || !id || !/^[0-9a-f]{6,20}$/i.test(id)) return null;
   const res = await fetch(
     `https://${MC_SERVER}.api.mailchimp.com/3.0/search-members?query=${encodeURIComponent(email)}&list_id=${LIST_ID}`,
     { headers: mcHeaders(apiKey) }
   );
   if (!res.ok) return null;
   const data = await res.json();
-  return data.exact_matches?.members?.[0] || null;
+  const m = data.exact_matches?.members?.[0];
+  return m && m.unique_email_id === id ? m : null;
 }
 
 async function handlePreferences(request, env) {
@@ -45,11 +51,8 @@ async function handlePreferences(request, env) {
 
   if (request.method === 'GET') {
     const url = new URL(request.url);
-    const email = url.searchParams.get('email');
-    if (!email) return json({ error: 'Missing email' }, 400);
-
-    const member = await getMember(email, apiKey);
-    if (!member) return json({ error: 'Subscriber not found' }, 404);
+    const member = await getMember(url.searchParams.get('email'), apiKey, url.searchParams.get('id'));
+    if (!member) return json(NEUTRAL, 404);
 
     const res = await fetch(
       `https://${MC_SERVER}.api.mailchimp.com/3.0/lists/${LIST_ID}/members/${member.id}/tags`,
@@ -71,12 +74,11 @@ async function handlePreferences(request, env) {
   if (request.method === 'POST') {
     let body;
     try { body = await request.json(); } catch { return json({ error: 'Invalid JSON' }, 400); }
-    const { email, tag, active } = body;
-    if (!email || !tag || active === undefined) return json({ error: 'Missing fields' }, 400);
-    if (!PREF_TAGS.includes(tag)) return json({ error: 'Invalid tag' }, 400);
+    const { email, id, tag, active } = body;
+    if (!tag || active === undefined || !PREF_TAGS.includes(tag)) return json({ error: 'Invalid request' }, 400);
 
-    const member = await getMember(email, apiKey);
-    if (!member) return json({ error: 'Subscriber not found' }, 404);
+    const member = await getMember(email, apiKey, id);
+    if (!member) return json(NEUTRAL, 404);
     const hash = member.id;
 
     const res = await fetch(

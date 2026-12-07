@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<script>/* preferences: keep the email address out of Google tags, history and shared links */window.PREF_EMAIL="";(function(){try{var u=new URL(location.href);window.PREF_EMAIL=u.searchParams.get("email")||"";if(u.searchParams.has("email")){u.searchParams.delete("email");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}}catch(e){}})();</script>
+<script>/* preferences: keep the email address out of Google tags, history and shared links */window.PREF_EMAIL="";window.PREF_ID="";(function(){try{var u=new URL(location.href),k=0;window.PREF_EMAIL=u.searchParams.get("email")||"";window.PREF_ID=u.searchParams.get("id")||"";["email","id"].forEach(function(p){if(u.searchParams.has(p)){u.searchParams.delete(p);k=1}});if(k)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}})();</script>
 <!-- Google tag (gtag.js) -->
 <script>/* keep subscriber IDs out of Google tags and shared links */(function(){try{var u=new URL(location.href),k=0;["mc_eid","m"].forEach(function(p){if(u.searchParams.has(p)){u.searchParams.delete(p);k=1}});if(k)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4GXCXXJYKB"></script>
@@ -347,6 +347,7 @@
 
     const params = new URLSearchParams(window.location.search);
     const email = window.PREF_EMAIL || params.get('email') || '';
+    const mcid = window.PREF_ID || params.get('id') || '';
     const mainEl = document.getElementById('main-content');
     const statusEl = document.getElementById('status-msg');
 
@@ -400,7 +401,7 @@
             const res = await fetch('/api/preferences', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email, tag: tag.key, active: input.checked }),
+              body: JSON.stringify({ email, id: mcid, tag: tag.key, active: input.checked }),
             });
             if (!res.ok) throw new Error('Save failed');
             setStatus('Saved.', 'success');
@@ -478,15 +479,15 @@
     }
 
     async function init() {
-      if (!email) {
-        buildError('No account found. Please use the link from your training email to manage your preferences.');
+      if (!email || !mcid) {
+        buildError('Please open this page from the "Choose your FUEL" link in your newest FUEL email.');
         return;
       }
 
       buildSkeleton();
 
       try {
-        const res = await fetch(`/api/preferences?email=${encodeURIComponent(email)}`);
+        const res = await fetch(`/api/preferences?email=${encodeURIComponent(email)}&id=${encodeURIComponent(mcid)}`);
         if (!res.ok) throw new Error();
         const data = await res.json();
         const prefs = data.prefs || data;
@@ -498,7 +499,7 @@
         buildCard(prefs);
       } catch {
         mainEl.innerHTML = '';
-        buildError('We couldn\'t load your preferences. Please use the link from your training email, or contact us for help.');
+        buildError('Please open this page from the "Choose your FUEL" link in your newest FUEL email.');
       }
     }
 
