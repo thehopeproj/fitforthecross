@@ -99,7 +99,7 @@ export async function onRequest(context) {
       { headers: mcHeaders(apiKey) }
     );
 
-    if (!res.ok) return json({ error: 'Subscriber not found' }, 404);
+    if (!res.ok) return json({ error: 'Subscriber not found', mc: res.status }, 404);
 
     const data = await res.json();
     const activeTags = (data.tags || []).map(t => t.name);
