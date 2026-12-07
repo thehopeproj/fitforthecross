@@ -976,7 +976,8 @@ function tsAnchor() {
   const t0 = f.getBoundingClientRect().top; h.classList.add(cls);
   c.style.justifyContent = 'flex-start';
   const t1 = f.getBoundingClientRect().top;
-  if (t0 > t1) c.style.paddingTop = (t0 - t1) + 'px';
+  const z = parseFloat(document.querySelector('.app').style.zoom) || 1; // upright iPad is scaled; measure in scaled px, pad in CSS px
+  if (t0 > t1) c.style.paddingTop = ((t0 - t1) / z) + 'px';
 }
 function cue() { const el = $('cont'), c = $('cue'); c.classList.toggle('on', el.scrollHeight > el.clientHeight + 2 && el.scrollTop + el.clientHeight < el.scrollHeight - 4); }
 $('cont').addEventListener('scroll', cue, { passive: true });
