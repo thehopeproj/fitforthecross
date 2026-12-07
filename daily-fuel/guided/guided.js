@@ -45,7 +45,16 @@ if (DESK) document.documentElement.classList.add('desk');
 let TS = 's'; try { const t = localStorage.getItem('fftc_ts'); if (t === 'l' || t === 'xl') TS = t; } catch (e) {} // text size: s / l / xl (menu), set before the first step paints
 if (TS !== 's') document.documentElement.classList.add('ts-' + TS);
 if (!DESK) document.documentElement.classList.add('e24'); // phone edges at 24 px (Trey's option B trial, Dec 6). Delete this line to fall back.
-const DESKTOP = matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches; // v10 computer defaults
+// iPad (Dec 7): two columns only when wider than tall; upright tablets get the phone card scaled to the screen.
+const TWO = matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)');
+function tabFit() {
+  const r = document.documentElement, tab = !DESK && innerWidth >= 700 && innerHeight >= 700 && !TWO.matches;
+  r.classList.toggle('tabp', tab);
+  const a = document.querySelector('.app'); if (!a) return;
+  a.style.zoom = tab ? Math.min((innerHeight - 48) / 900, innerWidth / 480).toFixed(3) : '';
+}
+addEventListener('resize', tabFit); TWO.addEventListener('change', tabFit);
+const DESKTOP = matchMedia('(min-width:900px) and (min-aspect-ratio:1/1) and (hover:hover) and (pointer:fine)').matches; // v10 computer defaults
 
 /* ---------- team mode + analytics ---------- */
 try {
@@ -174,11 +183,11 @@ document.body.insertAdjacentHTML('afterbegin',
   '<button class="ic dots" data-act="menu" aria-label="More">' + IC.dots + '</button></div></div>' +
   '<div class="mid" id="midw"><div class="cont full sc" id="cont"></div><div class="more-cue" id="cue"></div><div class="edge" id="edge"><b id="eb"></b></div><div class="vline" id="vline"><b id="vlb"></b></div>' +
   '<div class="cap" id="cap" aria-live="off"><p><span id="capt"></span></p></div><div class="pill2" id="det"><button class="pp" id="pp" data-act="toggle" aria-label="Pause"></button><div class="track scrub" id="tr"><b id="tb"></b></div><span class="rem" id="rem"></span></div></div>' +
-  '<div class="bar off" id="bar"><img class="bmark" src="' + BASE + 'fftc-mark-w.png" alt=""><div class="hline"><b id="hb"></b></div><div class="hint" id="hint">' + IC.up + '<span class="m">Swipe up when you’re ready</span><span class="d">Click Next when you’re ready</span>' + IC.down + '</div>' +
+  '<div class="bar off" id="bar"><img class="bmark" src="' + BASE + 'fftc-mark-w.png" alt=""><div class="hline"><b id="hb"></b></div><div class="hint" id="hint">' + IC.up + '<span class="m">Swipe up when you’re ready</span><span class="d">' + (DESK ? 'Click' : 'Tap') + ' Next when you’re ready</span>' + IC.down + '</div>' +
   '<div class="l1" id="l1"></div><div class="l2" id="l2"></div>' +
   '<div class="dnav"><button data-act="back">← Back</button><button data-act="next">Next →</button></div></div>' +
   '</section></div>');
-const app = $('app'), V = $('vid');
+const app = $('app'), V = $('vid'); tabFit();
 bindScrub();
 
 function brand() {
@@ -243,7 +252,7 @@ function homeHTML() {
     '<div class="trow"><div class="htitle">' + esc(DAY.title) + '</div></div><div class="htag">' + esc(DAY.tagline) + '</div>' +
     '<blockquote class="hverse">' + verseHTML() + '</blockquote>' +
     '<div class="shead"><span>Today’s session</span><span>' + totalMin() + ' min</span></div><ol class="steps">' + li + '</ol>' +
-    '<div class="start"><div class="sw">' + IC.up + 'Swipe up to begin</div>' +
+    '<div class="start"><div class="sw">' + IC.up + 'Swipe up to begin</div><div class="tbh">Tap Begin or swipe up</div>' +
     '<button class="btn dk" data-act="begin">Begin →</button></div>';
 }
 function endHTML() {
@@ -530,7 +539,7 @@ function detail(on, quiet) {
   clearTimeout(detT);
   if (on && running()) detT = setTimeout(() => { if (running()) b.classList.remove('open'); }, 3500);
 }
-function hint(on) { $('hint').classList.toggle('on', on); $('bar').classList.toggle('ready', on && DESKTOP); }
+function hint(on) { $('hint').classList.toggle('on', on); $('bar').classList.toggle('ready', on && (DESKTOP || (!DESK && TWO.matches))); }
 
 /* ---------- wake lock, chime, haptics ---------- */
 let WL = null, wantWake = false;
@@ -797,7 +806,7 @@ function sheet(h) {
   sh.addEventListener('touchmove', e => { if (sy === null) return; const fm = sh.querySelector('.fbmid'); if (sh.scrollTop > 0 || (fm && fm.scrollTop > 0)) { sy = null; d = 0; sh.style.transition = ''; sh.style.transform = ''; return; } d = Math.max(0, e.touches[0].clientY - sy); sh.style.transform = 'translateY(' + d + 'px)'; }, { passive: true });
   sh.addEventListener('touchend', () => { if (sy === null) return; sy = null; sh.style.transition = ''; if (d > 60) closeSheets(); else sh.style.transform = ''; }, { passive: true });
 }
-const WIDE = matchMedia('(min-width:900px)');
+const WIDE = matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)');
 function closeSheets(now) {
   if (now) SHEETPAUSE = false; else setTimeout(sheetResume, 0);
   if (RCHK) { RCHK = false; ev('guided_control', { control: 'restart_cancel' }); }

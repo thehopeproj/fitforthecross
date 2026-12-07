@@ -240,7 +240,7 @@ html,body{overscroll-behavior:none}
 .tgl.on{background:var(--orange)}.tgl.on::after{transform:translateX(20px)}
 .cap{transition:opacity .25s,transform .3s}.mid:has(.pill2.open) .cap{transform:translateY(-78px)}
 .bar.off .bmark{opacity:0}
-@media (max-width:899px){.desk .dnav{padding-right:56px}}
+@media (max-width:899px), (max-aspect-ratio:999/1000){.desk .dnav{padding-right:56px}}
 /* v8 follow-up: TAP FOR SOUND level with X and ... (inside the row) */
 .top .util{position:relative}
 .top .util .snd{left:50%;top:0;transform:translateX(-50%)}
@@ -252,10 +252,10 @@ html,body{overscroll-behavior:none}
 .stage.rise .cont{transition:none}
 /* set up the slide layers at page open, not at the first slide */
 .room div,.mid,.room video{will-change:transform}
-@media (min-width:900px){.endpad .copy{max-width:420px}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.endpad .copy{max-width:420px}}
 /* ===== v11: DESKTOP = "coach beside the page" (APP ROADMAP mock-up 9, Trey approved Nov 18; refined by SOCIAL MEDIA) ===== */
 .room .blr{display:none}.hint .d{display:none}.vsum,.vline{display:none}
-@media (min-width:900px){
+@media (min-width:900px) and (min-aspect-ratio:1/1){
  html,body{background:#0b0a0a}
  body::before{content:"";position:fixed;inset:-10%;background:var(--roombg,#0b0a0a) center/cover no-repeat;filter:blur(70px) brightness(.22) saturate(.9);z-index:0}
  body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(11,10,10,0) 40%,rgba(11,10,10,.7) 100%);z-index:0}
@@ -333,14 +333,14 @@ html,body{overscroll-behavior:none}
  .sheet.on{transform:translate(-50%,-50%);opacity:1}.sheet .grab{display:none}
  .prsheet{max-height:calc(100% - 40px);overflow-y:auto}
 }
-@media (min-width:900px) and (max-height:800px){
+@media (min-width:900px) and (min-aspect-ratio:1/1) and (max-height:800px){
  .cont .nword{font-size:56px}.cont .nprompt{font-size:calc(25px*var(--tsp,1))}.cont .nverse{font-size:calc(22px*var(--tsv,1))}
  .dfg{font-size:42px}.htitle{font-size:60px}.htag{font-size:19px}.hverse{font-size:18px}.steps li{font-size:15px;padding:7px 0}.std1{margin-top:14px}.shead{margin-top:16px}
  .close{font-size:44px}.closel{font-size:18px}.tmr .tt{font-size:30px}.tmr{margin-top:14px}
  .prl textarea{height:96px}.prl{margin-top:10px}.prc{margin-top:12px}
 }
 .desk .start .sw{display:none!important}
-@media (min-width:900px) and (hover:hover){.start > :not(.dk){display:none!important}.start{padding-top:18px}}
+@media (min-width:900px) and (min-aspect-ratio:1/1) and (hover:hover){.start > :not(.dk){display:none!important}.start{padding-top:18px}}
 /* prayer request panel */
 .prsheet{max-height:92%;overflow-y:auto}
 .pr .prh,.prdone .prh{font-family:LS;font-weight:800;font-size:30px;letter-spacing:-1px;text-transform:uppercase;line-height:.95}
@@ -368,20 +368,20 @@ html,body{overscroll-behavior:none}
 .prsheet.sent .pr{display:none}.prsheet.sent .prdone{display:block}
 /* v10 + the real player */
 .prpast{display:none}.prsheet.want .prpast{display:inline}.prsheet.want .prall{display:none}
-@media (min-width:900px){.room video{object-fit:cover}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.room video{object-fit:cover}}
 /* verse drawer: small X at its top right closes it */
 .shx{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(41,39,39,.35);display:grid;place-items:center;background:transparent;cursor:pointer}
 .shx:hover{background:rgba(41,39,39,.08)}
 .shx svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linecap:round}
 .vsheet blockquote{margin-right:40px}
-@media (min-width:900px){.vsheet{padding:30px 32px 30px}.vsheet blockquote{font-size:24px;margin-right:44px}.vsheet cite{font-size:12px}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.vsheet{padding:30px 32px 30px}.vsheet blockquote{font-size:24px;margin-right:44px}.vsheet cite{font-size:12px}}
 /* no orphans on nutrient screens: names balanced, verse + prompt wrapped "pretty" (balance where pretty isn't supported) */
 .cont .nword{text-wrap:balance}
 .cont .nverse,.cont .nprompt{text-wrap:balance;text-wrap:pretty}
 /* end screen, computer (option C, Trey + APP ROADMAP Nov 18): prayer = the one button under the content;
    Restart session in Back's spot, Share beta feedback in Next's spot (a habit click opens feedback, not a restart); FFTC mark bottom right */
 .emark{display:none}
-@media (min-width:900px){
+@media (min-width:900px) and (min-aspect-ratio:1/1){
  .desk .dnav button{width:184px;flex:none;height:42px;font-size:11.5px;letter-spacing:1.4px}
  .endpad .pray{margin-top:24px}
  .endpad .pray .btn{width:320px;min-height:48px;border-radius:10px;font-size:13px}
@@ -392,10 +392,10 @@ html,body{overscroll-behavior:none}
 }
 /* prayer panel: close X on computers only (phones swipe down / tap outside) */
 .prsheet .shx{display:none}
-@media (min-width:900px){.prsheet .shx{display:grid}.pr .prh{padding-right:44px}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.prsheet .shx{display:grid}.pr .prh{padding-right:44px}}
 /* v11 computer (CODE): no slide-up between screens: the coach stays in his pane and the video fades to the dimmed frame.
    .mid must not be a containing block here, or the seam bar and video line are placed from the page pane instead of the frame. */
-@media (min-width:900px){
+@media (min-width:900px) and (min-aspect-ratio:1/1){
  .mid{will-change:auto}
  .stage.rise .room div,.stage.rise .mid{animation:none}
  .room video.leave{transform:none;opacity:0;transition:opacity .45s ease}
@@ -411,7 +411,7 @@ html,body{overscroll-behavior:none}
 .pr.want .opt{display:none}
 /* desktop hint: centered right above NEXT, arrow pointing down at it (phones keep swipe-up) */
 .hint .dn{display:none}
-@media (min-width:900px){
+@media (min-width:900px) and (min-aspect-ratio:1/1){
  .hint{left:auto;right:calc(var(--pr) + 14px);width:260px;white-space:nowrap;bottom:76px;align-items:center;text-align:center}
  .hint svg:not(.dn){display:none}.hint .dn{display:block}
  .hint.on{animation:nudgeDown 1.8s ease-in-out infinite}
@@ -475,9 +475,9 @@ html,body{overscroll-behavior:none}
 .fbdone .chk{width:56px;height:56px;border-radius:50%;background:var(--orange);color:#fff;font-size:28px;font-weight:700;display:grid;place-items:center;margin:0 auto 14px}
 .fbdone .prh{font-family:LS;font-weight:800;font-size:30px;letter-spacing:-1px;text-transform:uppercase;line-height:.95;text-wrap:balance}
 .fbdone p{font-size:17px;line-height:1.4;margin-top:10px;text-wrap:balance}
-@media (min-width:900px){.fbsheet{width:min(560px,calc(100% - var(--cw) - 48px))!important;height:520px;max-height:calc(100% - 40px);padding:22px 28px 16px}.fbq2{font-size:24px}.fbmid{margin:0 -28px;padding:0 28px 12px}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.fbsheet{width:min(560px,calc(100% - var(--cw) - 48px))!important;height:520px;max-height:calc(100% - 40px);padding:22px 28px 16px}.fbq2{font-size:24px}.fbmid{margin:0 -28px;padding:0 28px 12px}}
 /* computer: an opened checklist never scrolls; the panel grows to fit it (Trey + APP ROADMAP, Nov 19 11:21) */
-@media (min-width:900px){.fbsheet.fblist{height:auto;min-height:520px}.fbsheet.fblist .fbmid{-webkit-mask:none;overflow:visible}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.fbsheet.fblist{height:auto;min-height:520px}.fbsheet.fblist .fbmid{-webkit-mask:none;overflow:visible}}
 /* full passage a prompt names (Nov 23): top-aligned so the panel scrolls from the start; smaller type; small verse numbers */
 .cont.long{justify-content:flex-start;padding-top:18px}
 .cont .nverse.npass{font-size:calc(17px*var(--tsa,1));line-height:var(--tsl,1.4);text-wrap:pretty}
@@ -513,10 +513,10 @@ html,body{overscroll-behavior:none}
 .sheet .rtxt{font-weight:500;font-size:17px;line-height:1.4;text-wrap:balance;margin:18px 2px 20px}
 
 /* narrow computer window: BACK/NEXT buttons, so no swipe-up arrow (Trey screenshot, Dec 5) */
-@media (max-width:899px){.desk .hint{display:none}}
+@media (max-width:899px), (max-aspect-ratio:999/1000){.desk .hint{display:none}}
 /* PHONE BOTTOM BAR at 24 px (Trey's final call, Dec 6, 2:23 PM: title, tagline and kettlebell only; everything else back to original). Phones only. One switch: guided.js adds class "e24" to <html>; delete that line to fall back.
    Old phone values: .top/.vtop/.bar/.hline 16, .edge 14, .bmark 18, .pill 14, .cont right 38, .body 22. */
-@media (max-width:899px){
+@media (max-width:899px), (max-aspect-ratio:999/1000){
 html.e24 .bar{padding-left:24px;padding-right:24px}
 html.e24 .bmark{right:24px}
 }
@@ -529,3 +529,32 @@ html.ts-xl{--tsp:1.1818;--tsv:1.35;--tsa:1.353;--tsl:1.42}   /* phone: prompt 26
 .tsrow .tsb{margin-left:auto;display:flex;gap:8px}
 .tsrow .tsb button{width:44px;height:34px;border-radius:9px;border:1.5px solid rgba(41,39,39,.3);font-weight:700;line-height:1;color:var(--ink);background:transparent;display:flex;align-items:center;justify-content:center}
 .tsrow .tsb button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* iPAD (Trey + SOCIAL MEDIA mock v2, Dec 7). Two columns only when the screen is >=900 wide AND wider than tall
+   (all the min-width:900px blocks above now carry min-aspect-ratio:1/1); otherwise the phone layout.
+   Touch screens of tablet size (>=700 x 700) get the tap buttons (BACK/NEXT, BEGIN); swipe keeps working. Phones and computers unchanged. */
+.tbh{display:none}
+@media (min-width:700px) and (min-height:700px){
+ html:not(.desk) .dnav{display:flex}
+ html:not(.desk) .start .sw{display:none}
+ html:not(.desk) .start .dk{display:flex}
+}
+@media (min-width:700px) and (min-height:700px) and (max-aspect-ratio:999/1000){
+ html:not(.desk) .dnav{padding-right:56px}
+ html:not(.desk) .dnav button{height:48px}
+ html:not(.desk) .start .dk{width:100%}
+}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+ html:not(.desk) .dnav{position:absolute;right:calc(var(--pr) + 66px);bottom:24px;margin:0;width:auto;gap:10px}
+ html:not(.desk) .dnav button{width:160px;flex:none;height:52px;font-size:13px;letter-spacing:1.4px}
+ html:not(.desk) .bmark{height:52px;bottom:24px}
+ html:not(.desk) .hint{display:none}
+ html:not(.desk) .start{align-items:flex-end;gap:10px}
+ html:not(.desk) .start .dk{width:240px;height:52px;font-size:13px}
+ html:not(.desk) .tbh{display:block;font-weight:700;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;text-align:right}
+ html:not(.desk) .endpad .pray .btn,html:not(.desk) .endpad .fb{position:static;display:flex;align-items:center;justify-content:center;width:320px!important;max-width:none;height:56px;min-height:56px!important;margin:12px 0 0!important;border-radius:10px;font-size:15px;letter-spacing:1.4px;padding:0}
+ html:not(.desk) .endpad .pray{margin-top:24px}
+ html:not(.desk) .emark{height:52px;bottom:24px}
+}
+/* iPad upright: the phone card scaled up to the screen height (zoom set in guided.js) */
+html.tabp .app{height:900px;max-height:none}
