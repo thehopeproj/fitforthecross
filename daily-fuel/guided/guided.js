@@ -177,7 +177,7 @@ setInterval(() => { if (cur && isVid() && cur.k === n && !vStarted.has(cur.k) &&
 /* ---------- page shell ---------- */
 document.body.insertAdjacentHTML('afterbegin',
   '<div class="app" id="app"><section class="stage" id="stage">' +
-  '<div class="room dim" id="room"><i id="bW" class="blr on"></i><i id="bR" class="blr"></i><div id="rW" class="on"></div><div id="rR"></div><video id="vid" playsinline webkit-playsinline preload="none"></video></div>' +
+  '<div class="room dim" id="room"><i id="bW" class="blr on"></i><i id="bR" class="blr"></i><div id="rW" class="on"></div><div id="rR"></div><video id="vid" playsinline webkit-playsinline preload="none"></video><img class="vpost" id="vpost" alt=""></div>' +
   
   '<div class="tpl" id="tpl" data-act="tplay"><button class="cuebtn" aria-label="' + (DESK ? 'Click' : 'Tap') + ' to play"><i class="cdot">' + IC.cplay + '</i><span class="lbl">' + (DESK ? 'Click' : 'Tap') + ' to play</span></button></div>' +
   '<button class="cuebtn snd" id="snd" data-act="unmute" aria-label="' + (DESK ? 'Click' : 'Tap') + ' for sound"><i class="cdot">' + IC.cspk + '</i><span class="lbl">' + (DESK ? 'Click' : 'Tap') + ' for sound</span></button>' +
@@ -328,10 +328,14 @@ function startVideo(s) {
 }
 // Autoplay refused even muted (iPhone Low Power Mode): first frame + TAP TO PLAY, per video. Not load time (APP ROADMAP Dec 8).
 V.addEventListener('playing', tapped);
+function unpost() { $('vpost').classList.remove('on'); }
+V.addEventListener('timeupdate', () => { if (V.currentTime > 0 && !V.paused) unpost(); });
 function blocked(e) {
   if (!cur || !isVid() || !V.classList.contains('on')) return;
   if (e && e.name && e.name !== 'NotAllowedError') { setPP(); detail(true); return; }
   cur.waitTap = true;
+  const vp = $('vpost'); vp.src = V.poster; vp.classList.add('on'); // iPhone drops the poster on tap and shows black until data arrives: hold the frame ourselves
+  V.preload = 'auto'; try { if (!hls) V.load(); } catch (_) {}
   errEv('autoplay_blocked', 'play');
   $('tpl').classList.add('on');
   setPP();
@@ -365,7 +369,7 @@ function setSound(on, control) {
 function unmute() { if (V.muted && V.classList.contains('on')) setSound(true, 'unmute'); }
 function stopVideo() {
   clearTimeout(stallT);
-  $('tpl').classList.remove('on'); V.removeAttribute('poster');
+  $('tpl').classList.remove('on'); V.removeAttribute('poster'); unpost(); V.preload = 'none';
   V.pause();
   if (hls) { hls.destroy(); hls = null; }
   V.removeAttribute('src');
@@ -677,7 +681,7 @@ function leaveStep(slide) {
   endLeave();
   if (!V.classList.contains('on')) return;
   if (!slide) { stopVideo(); return; }
-  V.pause(); showCap(''); snd(false); $('tpl').classList.remove('on');
+  V.pause(); showCap(''); snd(false); $('tpl').classList.remove('on'); unpost();
   const st = $('stage');
   st.classList.remove('rise'); void st.offsetWidth;
   st.classList.add('rise');

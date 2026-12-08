@@ -560,3 +560,5 @@ html.tabp .app{height:900px;max-height:none}
 .tpl .cuebtn,.snd{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);width:max-content}
 .snd{z-index:4;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .snd.on{opacity:1;visibility:visible;transition:opacity .3s}
+.room .vpost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .25s}
+.room .vpost.on{opacity:1;transition:none}
