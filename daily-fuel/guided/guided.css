@@ -224,12 +224,6 @@ html,body{overscroll-behavior:none}
 .bmark{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 14px);height:40px;opacity:.95;pointer-events:none;transition:opacity .3s}
 .bar.off .bmark{opacity:0}
 /* 4. Tap for sound: bigger, clearer */
-.snd{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 34px);transform:translateX(-50%);z-index:8;display:flex;align-items:center;justify-content:flex-start;gap:10px;height:52px;max-width:240px;padding:0 20px 0 16px;border:0;border-radius:26px;background:rgba(24,20,18,.34);color:#fff;font:700 14px/1 NH,system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;white-space:nowrap;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.38),0 2px 6px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);opacity:0;visibility:hidden;cursor:pointer;transition:opacity .3s,visibility 0s .3s,max-width .45s cubic-bezier(.2,.7,.2,1),padding .45s}
-.snd svg{flex:none;width:24px;height:24px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.snd svg .spk{stroke:#fff}.snd svg .x{stroke:var(--orange)}
-.snd .lbl{transition:opacity .2s}
-.snd.on{opacity:1;visibility:visible;transition:opacity .3s,max-width .45s cubic-bezier(.2,.7,.2,1),padding .45s}
-.snd.mini{max-width:52px;padding:0 14px}.snd.mini .lbl{opacity:0}
 /* 5. captions: own layer, centered above the bar, clear of the title block */
 .cap{position:absolute;left:0;right:0;bottom:22px;z-index:4;display:flex;justify-content:center;padding:0 28px;pointer-events:none;opacity:0;transition:opacity .25s}
 .cap.on{opacity:1}
@@ -241,9 +235,7 @@ html,body{overscroll-behavior:none}
 .cap{transition:opacity .25s,transform .3s}.mid:has(.pill2.open) .cap{transform:translateY(-78px)}
 .bar.off .bmark{opacity:0}
 @media (max-width:899px), (max-aspect-ratio:999/1000){.desk .dnav{padding-right:56px}}
-/* v8 follow-up: TAP FOR SOUND level with X and ... (inside the row) */
 .top .util{position:relative}
-.top .util .snd{left:50%;top:0;transform:translateX(-50%)}
 /* video -> next screen: video slides up, next screen rises behind it */
 .room video.leave{opacity:1;transform:translateY(-100%);transition:transform .55s cubic-bezier(.5,0,.25,1)}
 @keyframes rise{from{transform:translateY(100%)}to{transform:none}}
@@ -281,7 +273,6 @@ html,body{overscroll-behavior:none}
  .top .ic{width:44px;height:44px;background:transparent;box-shadow:none;border:1.5px solid rgba(241,239,230,.3);-webkit-backdrop-filter:none;backdrop-filter:none}
  .top .ic:hover{background:rgba(241,239,230,.1)}
  .top .ic svg{width:20px;height:20px;stroke-width:2.4}
- .snd{display:none!important}
  .cont{max-width:none;margin:0;padding:0 var(--pr) 0 var(--pl)}
  .cont.full{padding:22px var(--pr) 0 var(--pl)}
  /* nutrients: bigger, centered in the page */
@@ -558,3 +549,14 @@ html.ts-xl{--tsp:1.1818;--tsv:1.35;--tsa:1.353;--tsl:1.42}   /* phone: prompt 26
 }
 /* iPad upright: the phone card scaled up to the screen height (zoom set in guided.js) */
 html.tabp .app{height:900px;max-height:none}
+
+/* Dec 8 (SOCIAL MEDIA mock, Trey approved 10:10/10:12): one centered cue style for TAP TO PLAY and TAP FOR SOUND, ~41% height */
+.cuebtn{display:flex;align-items:center;gap:12px;height:60px;padding:0 24px 0 15px;border:0;border-radius:30px;background:rgba(24,20,18,.34);color:#fff;font:700 15px/1 NH,system-ui,sans-serif;letter-spacing:1.8px;text-transform:uppercase;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.38),0 2px 6px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.cuebtn .cdot{flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.cuebtn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cuebtn svg .tri{fill:#fff;stroke:none}
+.tpl{position:absolute;inset:0;z-index:3;background:rgba(0,0,0,.25);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.tpl.on{opacity:1;visibility:visible;transition:opacity .3s}
+.tpl .cuebtn,.snd{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);width:max-content}
+.snd{z-index:4;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.snd.on{opacity:1;visibility:visible;transition:opacity .3s}

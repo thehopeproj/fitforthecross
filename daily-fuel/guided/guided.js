@@ -32,6 +32,8 @@ const IC = {
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   chev: '<svg class="mchev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
   redo: '<svg class="mredo" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>',
+  cplay: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M9 6.5v11l9-5.5z"/></svg>',
+  cspk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3L11 5.5v13l-4.5-4h-3z"/><path class="x" d="M15 9.5l5 5M20 9.5l-5 5"/></svg>',
   dots: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
 };
 
@@ -164,22 +166,23 @@ function errEv(kind, detail) {
 }
 /* Wait before a video starts (APP ROADMAP, Trey OK Dec 6): seconds from the step becoming active to the first moving frame, page-hidden time not counted. */
 const vStarted = new Set();
-function vWait() { return cur ? (Date.now() - cur.t0 - cur.hidden - (hiddenAt ? Date.now() - hiddenAt : 0)) / 1000 : 0; }
+function vWait() { return cur ? (Date.now() - (cur.lt0 || cur.t0) - (cur.lt0 ? 0 : cur.hidden) - (hiddenAt ? Date.now() - hiddenAt : 0)) / 1000 : 0; }
 function vFirstFrame() {
   if (!cur || !isVid() || cur.k !== n || vStarted.has(cur.k) || V.paused || !(V.currentTime > 0)) return;
   vStarted.add(cur.k); const w = Math.min(60, Math.round(vWait() * 10) / 10);
   ev('guided_video_start', { load_seconds: w }); tlog('video_start', w);
 }
-setInterval(() => { if (cur && isVid() && cur.k === n && !vStarted.has(cur.k) && !cur.slow && vWait() >= 4) { cur.slow = true; errEv('video_slow_start', ''); } }, 500);
+setInterval(() => { if (cur && isVid() && cur.k === n && !vStarted.has(cur.k) && !cur.slow && !cur.waitTap && vWait() >= 4) { cur.slow = true; errEv('video_slow_start', ''); } }, 500);
 
 /* ---------- page shell ---------- */
 document.body.insertAdjacentHTML('afterbegin',
   '<div class="app" id="app"><section class="stage" id="stage">' +
   '<div class="room dim" id="room"><i id="bW" class="blr on"></i><i id="bR" class="blr"></i><div id="rW" class="on"></div><div id="rR"></div><video id="vid" playsinline webkit-playsinline preload="none"></video></div>' +
   
+  '<div class="tpl" id="tpl" data-act="tplay"><button class="cuebtn" aria-label="' + (DESK ? 'Click' : 'Tap') + ' to play"><i class="cdot">' + IC.cplay + '</i><span class="lbl">' + (DESK ? 'Click' : 'Tap') + ' to play</span></button></div>' +
+  '<button class="cuebtn snd" id="snd" data-act="unmute" aria-label="' + (DESK ? 'Click' : 'Tap') + ' for sound"><i class="cdot">' + IC.cspk + '</i><span class="lbl">' + (DESK ? 'Click' : 'Tap') + ' for sound</span></button>' +
   '<div class="top off" id="top"><div class="segs" id="segs"></div><div class="util">' +
   '<button class="ic" data-act="close" aria-label="Close">' + IC.x + '</button>' +
-  '<button class="snd" id="snd" data-act="unmute" aria-label="Tap for sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="lbl">Tap for sound</span></button>' +
   '<button class="ic dots" data-act="menu" aria-label="More">' + IC.dots + '</button></div></div>' +
   '<div class="mid" id="midw"><div class="cont full sc" id="cont"></div><div class="more-cue" id="cue"></div><div class="edge" id="edge"><b id="eb"></b></div><div class="vline" id="vline"><b id="vlb"></b></div>' +
   '<div class="cap" id="cap" aria-live="off"><p><span id="capt"></span></p></div><div class="pill2" id="det"><button class="pp" id="pp" data-act="toggle" aria-label="Pause"></button><div class="track scrub" id="tr"><b id="tb"></b></div><span class="rem" id="rem"></span></div></div>' +
@@ -310,17 +313,39 @@ let soundPref = null, sndT = null;
 function startVideo(s) {
   V.classList.add('on');
   userPaused = false;
+  V.poster = CFG.stream + '/' + s.video.id + '/thumbnails/thumbnail.jpg?time=0s&height=960'; // first frame while waiting, never black
   attach(s.video);
   loadCaps(s);
-  if (soundPref === false) { V.muted = true; V.play().then(setPP).catch(() => { setPP(); detail(true); }); return; }
+  if (soundPref === false) { V.muted = true; V.play().then(setPP).catch(blocked); return; }
   V.muted = false;
   const p = V.play();
   if (p && p.then) p.then(() => { soundPref = true; }, e => {
     if (!e || e.name !== 'NotAllowedError' || !V.classList.contains('on')) { setPP(); detail(true); return; }
     errEv('sound_blocked', 'play');
     V.muted = true;
-    V.play().then(() => { snd(true); setPP(); }).catch(() => { V.muted = false; setPP(); detail(true); });
+    V.play().then(() => { snd(true); setPP(); }).catch(e => { V.muted = false; blocked(e); });
   });
+}
+// Autoplay refused even muted (iPhone Low Power Mode): first frame + TAP TO PLAY, per video. Not load time (APP ROADMAP Dec 8).
+V.addEventListener('playing', tapped);
+function blocked(e) {
+  if (!cur || !isVid() || !V.classList.contains('on')) return;
+  if (e && e.name && e.name !== 'NotAllowedError') { setPP(); detail(true); return; }
+  cur.waitTap = true;
+  errEv('autoplay_blocked', 'play');
+  $('tpl').classList.add('on');
+  setPP();
+}
+function tapped() { $('tpl').classList.remove('on'); if (cur && cur.waitTap) { cur.waitTap = false; cur.lt0 = Date.now(); } }
+function tapPlay() {
+  tapped();
+  if (!cur || !isVid() || cur.completed) return;
+  userPaused = false; autoPaused = false;
+  V.muted = soundPref === false;
+  V.play().then(() => { if (!V.muted) soundPref = true; setPP(); }).catch(() => {
+    V.muted = true; V.play().then(() => { if (soundPref !== false) snd(true); setPP(); }).catch(() => { setPP(); detail(true); });
+  });
+  ev('guided_control', { control: 'play' });
 }
 function snd(on) {
   clearTimeout(sndT);
@@ -340,6 +365,7 @@ function setSound(on, control) {
 function unmute() { if (V.muted && V.classList.contains('on')) setSound(true, 'unmute'); }
 function stopVideo() {
   clearTimeout(stallT);
+  $('tpl').classList.remove('on'); V.removeAttribute('poster');
   V.pause();
   if (hls) { hls.destroy(); hls = null; }
   V.removeAttribute('src');
@@ -519,7 +545,7 @@ function draw() {
 function toggle() {
   if (!cur || finished()) return;
   if (isVid()) {
-    if (V.paused) { userPaused = false; autoPaused = false; V.play().catch(() => {}); ev('guided_control', { control: 'play' }); }
+    if (V.paused) { tapped(); userPaused = false; autoPaused = false; V.play().catch(() => {}); ev('guided_control', { control: 'play' }); }
     else { userPaused = true; V.pause(); cur.paused++; ev('guided_control', { control: 'pause' }); }
   } else if (T) {
     if (T.run) { T.acc += (Date.now() - T.since) * SPEED; T.run = false; cur.paused++; ev('guided_control', { control: 'pause' }); }
@@ -651,7 +677,7 @@ function leaveStep(slide) {
   endLeave();
   if (!V.classList.contains('on')) return;
   if (!slide) { stopVideo(); return; }
-  V.pause(); showCap(''); snd(false);
+  V.pause(); showCap(''); snd(false); $('tpl').classList.remove('on');
   const st = $('stage');
   st.classList.remove('rise'); void st.offsetWidth;
   st.classList.add('rise');
@@ -1000,6 +1026,7 @@ function act(a) {
       break;
     case 'toggle': toggle(); break;
     case 'unmute': unmute(); break;
+    case 'tplay': tapPlay(); break;
     case 'pr-done': case 'x-sheet': closeSheets(); break;
     case 'cc': CC = !CC; try { localStorage.setItem('fftc_cc', CC ? '1' : '0'); } catch (e) {} ev('guided_control', { control: CC ? 'captions_on' : 'captions_off' }); flip('cc', CC); drawCap(V.currentTime || 0); break;
     case 'ts-s': case 'ts-l': case 'ts-xl': { const k = a.slice(3); if (k === TS) break; TS = k;
