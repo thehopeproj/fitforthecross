@@ -217,7 +217,7 @@ function load(d) {
       const m = x.minutes || CFG.actMinutes;
       return { t: 'action', label: CFG.actName, descriptor: x.descriptor, instruction: x.instruction, min: m, total: m * 60 };
     }
-    return { t: 'nutrient', nutrient: x.nutrient, label: x.name_as_written || x.nutrient, word: x.macro === 'word', prompt: x.prompt, passage: x.passage || null, memo: x.memo || null, min: x.minutes, total: x.minutes * 60 };
+    return { t: 'nutrient', nutrient: x.nutrient, label: x.display_name || x.name_as_written || x.nutrient, word: x.macro === 'word', prompt: x.prompt, passage: x.passage || null, memo: x.memo || null, min: x.minutes, total: x.minutes * 60 };
   });
   WRAP = S.findIndex(s => s.t === 'video' && s.role === 'wrapup');
   const w = S.find(s => s.role === 'warmup'), r = S.find(s => s.role === 'wrapup');
