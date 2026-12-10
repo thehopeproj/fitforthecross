@@ -314,6 +314,7 @@ function startVideo(s) {
   V.classList.add('on');
   userPaused = false;
   V.poster = CFG.stream + '/' + s.video.id + '/thumbnails/thumbnail.jpg?time=0s&height=960'; // first frame while waiting, never black
+  { const vp = $('vpost'); vp.src = V.poster; vp.classList.add('on'); } // slow load shows the still, never black
   attach(s.video);
   loadCaps(s);
   if (soundPref === false) { V.muted = true; V.play().then(setPP).catch(blocked); return; }
@@ -740,7 +741,7 @@ function go(k, via) {
   c.classList.remove('done');
   c.classList.add('out');
   clearTimeout(swapT);
-  swapT = setTimeout(() => { c.innerHTML = content(n); c.classList.toggle('full', !isStep); c.classList.toggle('long', !!(S[n] && S[n].passage)); c.scrollTop = 0; edgeAt = { top: 1, bot: 0 }; c.classList.remove('out'); if (finished) c.classList.add('done'); tsAnchor(); cue(); }, first || slide ? 0 : 280);
+  swapT = setTimeout(() => { c.innerHTML = content(n); c.classList.toggle('full', !isStep); c.classList.toggle('long', !!(S[n] && S[n].passage)); c.scrollTop = 0; edgeAt = { top: 1, bot: 0 }; c.classList.remove('out'); if (finished) c.classList.add('done'); tsAnchor(); fitTall(); cue(); }, first || slide ? 0 : 280);
   first = false;
 
   if (vid) startVideo(s);
@@ -765,6 +766,7 @@ app.addEventListener('mousemove', e => {
 app.addEventListener('mouseleave', () => { if (DESKTOP && running()) $('det').classList.remove('open'); });
 function fitVid() { const b = $('bar'); if (b && !b.classList.contains('off')) app.style.setProperty('--vb', b.offsetHeight + 'px'); }
 addEventListener('resize', fitVid);
+addEventListener('resize', () => fitTall());
 
 /* ---------- prayer request panel (v10, Trey's final wording Nov 18) ---------- */
 function prayer() {
@@ -1009,6 +1011,7 @@ function tsAnchor() {
   const z = parseFloat(document.querySelector('.app').style.zoom) || 1; // upright iPad is scaled; measure in scaled px, pad in CSS px
   if (t0 > t1) c.style.paddingTop = ((t0 - t1) / z) + 'px';
 }
+function fitTall() { const c = $('cont'); c.classList.remove('tall'); if (!c.classList.contains('full') && c.scrollHeight > c.clientHeight + 2) c.classList.add('tall'); }
 function cue() { const el = $('cont'), c = $('cue'); c.classList.toggle('on', el.scrollHeight > el.clientHeight + 2 && el.scrollTop + el.clientHeight < el.scrollHeight - 4); }
 $('cont').addEventListener('scroll', cue, { passive: true });
 addEventListener('resize', cue);
@@ -1036,7 +1039,7 @@ function act(a) {
     case 'ts-s': case 'ts-l': case 'ts-xl': { const k = a.slice(3); if (k === TS) break; TS = k;
       const h = document.documentElement; h.classList.remove('ts-l', 'ts-xl'); if (k !== 's') h.classList.add('ts-' + k);
       try { localStorage.setItem('fftc_ts', k); } catch (e) {}
-      tsAnchor(); cue(); document.querySelectorAll('.sheet [data-act^="ts-"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.act === a));
+      tsAnchor(); fitTall(); cue(); document.querySelectorAll('.sheet [data-act^="ts-"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.act === a));
       ev('guided_control', { control: 'text_size', size: { s: 'standard', l: 'large', xl: 'larger' }[k] }); } break;
     case 'sound': { const sb = document.querySelector('.sheet [data-act=sound]'), on = !(sb && sb.getAttribute('aria-checked') === 'true'); setSound(on, on ? 'sound_on' : 'sound_off'); flip('sound', on); } break;
     case 'back': go(n - 1, 'button'); break;
