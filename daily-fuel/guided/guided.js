@@ -141,7 +141,7 @@ function stepType(k) {
 function stepName(k) {
   if (!S || k < 0 || k >= S.length) return stepType(k);
   const s = S[k];
-  return s.t === 'video' ? s.role : s.t === 'action' ? s.descriptor : s.nutrient;
+  return s.t === 'video' ? s.role : s.t === 'action' ? (s.nutrient || s.descriptor) : s.nutrient; // Active Fueling: the real nutrient (e.g. Service) when the day file names one
 }
 function ev(name, extra) {
   const p = Object.assign({
@@ -218,7 +218,7 @@ function load(d) {
     }
     if (x.type === 'action') {
       const m = x.minutes || CFG.actMinutes;
-      return { t: 'action', label: CFG.actName, descriptor: x.descriptor, instruction: x.instruction, min: m, total: m * 60 };
+      return { t: 'action', label: CFG.actName, nutrient: x.nutrient || '', descriptor: x.descriptor, instruction: x.instruction, min: m, total: m * 60 };
     }
     return { t: 'nutrient', nutrient: x.nutrient, label: x.display_name || x.name_as_written || x.nutrient, word: x.macro === 'word', prompt: x.prompt, passage: x.passage || null, memo: x.memo || null, min: x.minutes, total: x.minutes * 60 };
   });
@@ -284,7 +284,7 @@ function content(k) {
       '<blockquote class="hverse">' + verseHTML() + '</blockquote><div class="shead"><span>Today’s session</span><span>' + totalMin() + ' min</span></div><ol class="steps">' + li + '</ol></div>';
   }
   if (s.t === 'action') return '<div class="kick">' + s.min + ' MINUTES OF</div><div class="nword">' + esc(s.label) + '</div>' +
-    '<blockquote class="nverse">' + esc(s.instruction) + '<cite>' + esc(s.descriptor) + '</cite></blockquote><hr class="nsep"><p class="nprompt">' + CFG.actPrompt + '</p>';
+    '<blockquote class="nverse">' + esc(s.instruction) + (s.descriptor ? '<cite>' + esc(s.descriptor) + '</cite>' : '') + '</blockquote><hr class="nsep"><p class="nprompt">' + CFG.actPrompt + '</p>';
   return '<div class="kick">' + s.min + ' MINUTES OF</div><div class="nword">' + esc(s.label) + '</div>' +
     (s.memo ? memoHTML(s) :
     s.passage ? (s.prompt ? '<p class="nprompt">' + esc(s.prompt) + '</p>' : '') + '<hr class="nsep">' + (s.passage.label ? '<div class="plabel">' + esc(s.passage.label) + '</div>' : '') + '<blockquote class="nverse npass">' + passageHTML(s.passage) + '</blockquote>' : // prompt first, then the passage (Trey, Nov 23)
