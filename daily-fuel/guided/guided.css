@@ -585,3 +585,6 @@ html:not(.desk) .start{margin-top:30px}
  .spin,.snd,.tpl .cuebtn{left:calc(var(--cw) / 2);top:50%}
  .tpl{right:auto;width:var(--cw)}
 }
+/* Dec 10, Trey 10:00 (SOCIAL MEDIA option B): one-column button snug to its words, centered */
+html:not(.desk) .start .dk{width:auto;padding:0 30px;align-self:center}
+@media (min-width:900px) and (min-aspect-ratio:1/1){html:not(.desk) .start .dk{width:240px;padding:0 16px;align-self:auto}}
