@@ -1002,7 +1002,7 @@ function fbSubmit(b) {
 /* Larger text grows DOWN only: keep the kicker + title where Standard puts them (Trey, Dec 6). */
 function tsAnchor() {
   const c = $('cont'), h = document.documentElement, f = c.firstElementChild;
-  c.style.justifyContent = ''; c.style.paddingTop = '';
+  c.style.justifyContent = ''; c.style.paddingTop = ''; c.classList.remove('tall'); c.scrollTop = 0;
   if (TS === 's' || !f || c.classList.contains('full')) return;
   const cls = 'ts-' + TS; h.classList.remove(cls);
   const t0 = f.getBoundingClientRect().top; h.classList.add(cls);
@@ -1011,7 +1011,13 @@ function tsAnchor() {
   const z = parseFloat(document.querySelector('.app').style.zoom) || 1; // upright iPad is scaled; measure in scaled px, pad in CSS px
   if (t0 > t1) c.style.paddingTop = ((t0 - t1) / z) + 'px';
 }
-function fitTall() { const c = $('cont'); c.classList.remove('tall'); if (!c.classList.contains('full') && c.scrollHeight > c.clientHeight + 2) c.classList.add('tall'); }
+// Blank space after the last line when the text runs past, or ends within 12% of, the bottom edge (Trey, Dec 10: medium size looked scrollable too).
+function fitTall() {
+  const c = $('cont'), l = c.lastElementChild; c.classList.remove('tall');
+  if (c.classList.contains('full') || !l) return;
+  const gap = c.getBoundingClientRect().bottom - l.getBoundingClientRect().bottom;
+  if (c.scrollHeight > c.clientHeight + 2 || gap < c.clientHeight * 0.12) c.classList.add('tall');
+}
 function cue() { const el = $('cont'), c = $('cue'); c.classList.toggle('on', el.scrollHeight > el.clientHeight + 2 && el.scrollTop + el.clientHeight < el.scrollHeight - 4); }
 $('cont').addEventListener('scroll', cue, { passive: true });
 addEventListener('resize', cue);
