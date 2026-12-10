@@ -204,6 +204,8 @@ function holding() {
 }
 
 /* ---------- data ---------- */
+let STILLS = {};
+const stillT = (v, t) => (v && STILLS[v.id] != null ? STILLS[v.id] : t); // eyes-open still per video (Dec 10)
 function streamThumb(v, t) {
   return v && v.provider === 'stream' ? CFG.stream + '/' + v.id + '/thumbnails/thumbnail.jpg?time=' + t + 's&height=1280' : '';
 }
@@ -222,7 +224,7 @@ function load(d) {
   });
   WRAP = S.findIndex(s => s.t === 'video' && s.role === 'wrapup');
   const w = S.find(s => s.role === 'warmup'), r = S.find(s => s.role === 'wrapup');
-  if (w) { $('rW').style.backgroundImage = $('bW').style.backgroundImage = 'url("' + streamThumb(w.video, 1) + '")'; document.body.style.setProperty('--roombg', 'url("' + streamThumb(w.video, 1) + '")'); }
+  if (w) { $('rW').style.backgroundImage = $('bW').style.backgroundImage = 'url("' + streamThumb(w.video, stillT(w.video, 1)) + '")'; document.body.style.setProperty('--roombg', 'url("' + streamThumb(w.video, stillT(w.video, 1)) + '")'); }
   if (r) $('rR').style.backgroundImage = $('bR').style.backgroundImage = 'url("' + streamThumb(r.video, Math.max(1, (r.total || 3) - 2)) + '")';
   const [y, m, dd] = d.date.split('-').map(Number), nx = new Date(Date.UTC(y, m - 1, dd + 1));
   const np = nx.getUTCFullYear() + '-' + String(nx.getUTCMonth() + 1).padStart(2, '0') + '/' + String(nx.getUTCDate()).padStart(2, '0');
@@ -314,7 +316,7 @@ let soundPref = null, sndT = null;
 function startVideo(s) {
   V.classList.add('on');
   userPaused = false;
-  V.poster = CFG.stream + '/' + s.video.id + '/thumbnails/thumbnail.jpg?time=0s&height=960'; // first frame while waiting, never black
+  V.poster = CFG.stream + '/' + s.video.id + '/thumbnails/thumbnail.jpg?time=' + stillT(s.video, 0) + 's&height=960'; // first frame while waiting, never black
   { const vp = $('vpost'); vp.src = V.poster; vp.classList.add('on'); } // slow load shows the still, never black
   attach(s.video);
   loadCaps(s);
@@ -1151,8 +1153,10 @@ document.addEventListener('visibilitychange', () => {
 
 /* ---------- start ---------- */
 needHls();
+const stillsP = fetch(BASE + 'stills.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(m => { STILLS = m || {}; });
 fetch(BASE + '../data/' + document.body.dataset.day + '.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error('http_' + r.status); return r.json(); })
+  .then(d => stillsP.then(() => d))
   .then(d => { if (d.status !== 'LOCKED') { holding(); return; } load(d); go(-1); })
   .catch(e => { errEv('data_load_failed', e && e.message); holding(); });
 })();
