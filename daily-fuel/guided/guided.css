@@ -574,3 +574,14 @@ html.tabp .app{height:900px;max-height:none}
 .spin.on{opacity:1;visibility:visible;transition:opacity .2s}
 .spin i{width:30px;height:30px;box-sizing:border-box;border-radius:50%;border:3px solid rgba(241,239,230,.25);border-top-color:#FF5300;border-right-color:#FF5300;animation:fspin .9s linear infinite}
 @keyframes fspin{to{transform:rotate(360deg)}}
+/* Dec 10, Trey 7:51 (SOCIAL MEDIA option 2): orange button right under the session list on one-column screens */
+.start .dk{background:#FF5300;color:#fff}
+.start .dk:hover,.start .dk:active{background:#E64A00}
+html:not(.desk) .start{margin-top:30px}
+@media (max-height:620px){html:not(.desk) .start{margin-top:auto}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+ html:not(.desk) .start{margin-top:auto}
+ /* spinner and cues centered over the video column, not the whole card (Trey, Dec 10) */
+ .spin,.snd,.tpl .cuebtn{left:calc(var(--cw) / 2);top:50%}
+ .tpl{right:auto;width:var(--cw)}
+}
