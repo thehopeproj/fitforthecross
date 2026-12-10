@@ -34,6 +34,8 @@ const IC = {
   redo: '<svg class="mredo" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>',
   cplay: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M9 6.5v11l9-5.5z"/></svg>',
   cspk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3L11 5.5v13l-4.5-4h-3z"/><path class="x" d="M15 9.5l5 5M20 9.5l-5 5"/></svg>',
+  share: '<svg class="shic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 11v8.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V11"/></svg>',
+  ok: '<svg class="shic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   dots: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
 };
 
@@ -261,16 +263,35 @@ function homeHTML() {
     '<div class="start"><div class="tbh">Ready to fuel your soul?</div>' +
     '<button class="btn dk" data-act="begin">Let’s get started →</button></div>';
 }
+/* Share with a friend (Trey, Dec 10, SOCIAL MEDIA option A). Text is Trey's. Links to the public day page until GUIDED opens to all
+   on Dec 30, then the GUIDED page. Never carries the member's code. */
+const SHARE_TEXT = 'This fueled my soul today. Thought it might fuel yours too.';
+const SHAREBTN = '<button class="btn shr" data-act="share">' + IC.share + '<span>Share with a friend</span></button>';
+function shareURL() {
+  const g = DAY.date >= '2026-12-30', [y, m, d] = DAY.date.split('-');
+  return 'https://fitforthecross.com/daily-fuel/' + (g ? y + '-' + m + '/' + d + '/' : 'today/' + DAY.date + '/') +
+    '?utm_source=share&utm_medium=referral&utm_campaign=' + (g ? 'df_guided' : 'df') + '&utm_content=end_screen';
+}
+let shrT = 0;
+function share(b) {
+  const url = shareURL();
+  ev('guided_control', { control: 'share', action: 'open' });
+  if (navigator.share) { navigator.share({ text: SHARE_TEXT, url }).then(() => ev('guided_control', { control: 'share', action: 'sent' })).catch(() => {}); return; }
+  const done = () => { ev('guided_control', { control: 'share', action: 'copy' }); if (!b) return; clearTimeout(shrT); b.classList.add('copied'); b.innerHTML = IC.ok + '<span>Copied to clipboard</span>'; shrT = setTimeout(() => { b.classList.remove('copied'); b.innerHTML = IC.share + '<span>Share with a friend</span>'; }, 2000); };
+  const txt = SHARE_TEXT + '\n' + url;
+  const old = () => { const t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); ok ? done() : toast('Copy didn’t work'); };
+  try { navigator.clipboard.writeText(txt).then(done, old); } catch (e) { old(); }
+}
 function endHTML() {
   const m = +DAY.date.split('-')[1], d = +DAY.date.split('-')[2], mo = MON[m - 1];
   const subj = 'Prayer request · ' + mo[0] + mo.slice(1, 3).toLowerCase() + ' ' + d + ' · ' + DAY.title;
   return '<div class="endpad">' + brand() + '<div class="close">' + CFG.doneHead + '</div><p class="closel">' + CFG.doneLine + '</p>' +
     (NEXT ? '<div class="tmr"><div class="kick">Tomorrow’s DAILY FUEL</div><div class="tt">' + esc(NEXT) + '</div></div>' : '') +
     (CFG.prayer.action
-      ? '<div class="pray"><button class="btn" data-act="prayer">Submit a prayer request</button></div>'
+      ? '<div class="pray"><button class="btn" data-act="prayer">Submit a prayer request</button>' + SHAREBTN + '</div>'
       : '<div class="pray"><a class="btn" data-act="prayer" href="mailto:' + CFG.mail + '?subject=' + encodeURIComponent(subj) + '">Submit a prayer request</a>' +
-        '<div class="copy"><span>' + CFG.mail + '</span><button data-act="copy">Copy email</button></div></div>') +
-    '<button class="btn ghost fb efb" data-act="fb-end">Share beta feedback</button>' +
+        '<div class="copy"><span>' + CFG.mail + '</span><button data-act="copy">Copy email</button></div>' + SHAREBTN + '</div>') +
+    '<button class="btn ghost fb efb" data-act="fb-end">Give beta feedback</button>' +
     '<button class="btn ghost fb ers" data-act="restart-end">Restart session</button>' +
     '<img class="emark" src="' + BASE + 'fftc-mark-w.png" alt=""></div>';
 }
@@ -1045,7 +1066,7 @@ function act(a) {
     case 'menu': ev('guided_control', { control: 'menu_open' });
       { const on = soundPref !== false && !(V.classList.contains('on') && V.muted);
         const sw = (act, label, v) => '<button class="mi" data-act="' + act + '" role="switch" aria-checked="' + v + '">' + label + '<span class="tgl' + (v ? ' on' : '') + '"></span></button>';
-        sheet(shead('Session menu') + '<button class="mi" data-act="fb-menu">Share beta feedback' + IC.chev + '</button>' + sw('sound', 'Sound', on) + sw('cc', 'Captions', CC) + '<div class="mi tsrow">Text size<span class="tsb">' + [['s', 13, 'Standard'], ['l', 17, 'Large'], ['xl', 21, 'Larger']].map(z => '<button data-act="ts-' + z[0] + '" aria-pressed="' + (TS === z[0]) + '" aria-label="' + z[2] + ' text" style="font-size:' + z[1] + 'px">A</button>').join('') + '</span></div>' + '<button class="mi mrst" data-act="restart-menu">' + IC.redo + 'Restart session</button>'); }
+        sheet(shead('Session menu') + '<button class="mi" data-act="fb-menu">Give beta feedback' + IC.chev + '</button>' + sw('sound', 'Sound', on) + sw('cc', 'Captions', CC) + '<div class="mi tsrow">Text size<span class="tsb">' + [['s', 13, 'Standard'], ['l', 17, 'Large'], ['xl', 21, 'Larger']].map(z => '<button data-act="ts-' + z[0] + '" aria-pressed="' + (TS === z[0]) + '" aria-label="' + z[2] + ' text" style="font-size:' + z[1] + 'px">A</button>').join('') + '</span></div>' + '<button class="mi mrst" data-act="restart-menu">' + IC.redo + 'Restart session</button>'); }
       break;
     case 'toggle': toggle(); break;
     case 'unmute': unmute(); break;
@@ -1070,6 +1091,7 @@ function act(a) {
     case 'restart-go': RCHK = false; ev('guided_control', { control: 'restart' }); go(0, 'restart'); break;
     case 'restart-end': ev('guided_end_action', { action: 'restart' }); go(0, 'restart'); break;
     case 'prayer': ev('guided_end_action', { action: 'prayer' }); if (CFG.prayer.action) prayer(); break;
+    case 'share': share(document.querySelector('.endpad [data-act=share]')); break;
     case 'copy': ev('guided_end_action', { action: 'copy_email' });
       try { navigator.clipboard.writeText(CFG.mail); } catch (e) {} toast('Email address copied'); break;
   }
