@@ -1,2 +1,5 @@
 # /join and /fb are static redirect pages (join/index.html, fb/index.html) so they can
 # attach clean UTM tags and drop any params Instagram/Facebook append.
+# Share with a friend (GUIDED end screen, Dec 10): short links so Mail/Messages don't show the tag soup.
+/s/:date  /daily-fuel/today/:date/?utm_source=share&utm_medium=referral&utm_campaign=df&utm_content=end_screen  302
+/sg/:ym/:d  /daily-fuel/:ym/:d/?utm_source=share&utm_medium=referral&utm_campaign=df_guided&utm_content=end_screen  302

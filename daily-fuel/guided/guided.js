@@ -269,14 +269,15 @@ const SHARE_TEXT = 'This fueled my soul today. Thought it might fuel yours too.'
 const SHAREBTN = '<button class="btn shr" data-act="share">' + IC.share + '<span>Share with a friend</span></button>';
 function shareURL() {
   const g = DAY.date >= '2026-12-30', [y, m, d] = DAY.date.split('-');
-  return 'https://fitforthecross.com/daily-fuel/' + (g ? y + '-' + m + '/' + d + '/' : 'today/' + DAY.date + '/') +
-    '?utm_source=share&utm_medium=referral&utm_campaign=' + (g ? 'df_guided' : 'df') + '&utm_content=end_screen';
+  // Short link; _redirects adds the share tags (Mail showed the full tagged URL, Trey Dec 10).
+  return 'https://fitforthecross.com/' + (g ? 'sg/' + y + '-' + m + '/' + d : 's/' + DAY.date);
 }
 let shrT = 0;
 function share(b) {
   const url = shareURL();
   ev('guided_control', { control: 'share', action: 'open' });
-  if (navigator.share) { navigator.share({ text: SHARE_TEXT, url }).then(() => ev('guided_control', { control: 'share', action: 'sent' })).catch(() => {}); return; }
+  // Computers (Mac share menu): Messages drops the text when the link is separate, so send them together.
+  if (navigator.share) { navigator.share(DESK ? { text: SHARE_TEXT + '\n' + url } : { text: SHARE_TEXT, url }).then(() => ev('guided_control', { control: 'share', action: 'sent' })).catch(() => {}); return; }
   const done = () => { ev('guided_control', { control: 'share', action: 'copy' }); if (!b) return; clearTimeout(shrT); b.classList.add('copied'); b.innerHTML = IC.ok + '<span>Copied to clipboard</span>'; shrT = setTimeout(() => { b.classList.remove('copied'); b.innerHTML = IC.share + '<span>Share with a friend</span>'; }, 2000); };
   const txt = SHARE_TEXT + '\n' + url;
   const old = () => { const t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); ok ? done() : toast('Copy didn’t work'); };
