@@ -740,7 +740,7 @@ function go(k, via) {
   c.classList.remove('done');
   c.classList.add('out');
   clearTimeout(swapT);
-  swapT = setTimeout(() => { c.innerHTML = content(n); c.classList.toggle('full', !isStep); c.classList.toggle('long', !!(S[n] && S[n].passage)); c.scrollTop = 0; c.classList.remove('out'); if (finished) c.classList.add('done'); tsAnchor(); cue(); }, first || slide ? 0 : 280);
+  swapT = setTimeout(() => { c.innerHTML = content(n); c.classList.toggle('full', !isStep); c.classList.toggle('long', !!(S[n] && S[n].passage)); c.scrollTop = 0; edgeAt = { top: 1, bot: 0 }; c.classList.remove('out'); if (finished) c.classList.add('done'); tsAnchor(); cue(); }, first || slide ? 0 : 280);
   first = false;
 
   if (vid) startVideo(s);
@@ -1064,18 +1064,29 @@ app.addEventListener('click', e => {
   if (e.target.closest('#det') || !running()) { detail(true); return; }
   detail(!$('det').classList.contains('open'));
 });
-let y0 = null, x0 = null, top1 = true, bot1 = true;
+/* Scroll first (Trey, Dec 10): on a step taller than the screen, a swipe scrolls it. Only a DELIBERATE swipe that starts
+   after the text has come to rest at the end (bottom for next, top for back) moves the step: 100 px, or a fast 60 px flick. */
+let y0 = null, x0 = null, t0s = 0, top1 = true, bot1 = true, tall = false, edgeAt = { top: Date.now(), bot: 0 };
+$('cont').addEventListener('scroll', () => {
+  const el = $('cont'), t = Date.now(), atT = el.scrollTop <= 1, atB = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+  edgeAt.top = atT ? (edgeAt.top || t) : 0; edgeAt.bot = atB ? (edgeAt.bot || t) : 0;
+}, { passive: true });
 app.addEventListener('touchstart', e => {
   if (e.target.closest('.sheet,.scrim,button,.track')) return;
-  y0 = e.touches[0].clientY; x0 = e.touches[0].clientX;
-  const el = $('cont');
-  if (el.scrollHeight > el.clientHeight + 2) { top1 = el.scrollTop <= 1; bot1 = el.scrollTop + el.clientHeight >= el.scrollHeight - 2; } else top1 = bot1 = true;
+  y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0s = Date.now();
+  const el = $('cont'), rest = at => at && t0s - at > 350;
+  tall = el.scrollHeight > el.clientHeight + 2;
+  if (tall) {
+    if (el.scrollTop <= 1 && !edgeAt.top) edgeAt.top = 1; // opened at the top: already at rest
+    top1 = el.scrollTop <= 1 && rest(edgeAt.top); bot1 = el.scrollTop + el.clientHeight >= el.scrollHeight - 2 && rest(edgeAt.bot);
+  } else top1 = bot1 = true;
 }, { passive: true });
 app.addEventListener('touchend', e => {
   if (y0 === null) return;
-  const dy = e.changedTouches[0].clientY - y0, dx = e.changedTouches[0].clientX - x0;
+  const dy = e.changedTouches[0].clientY - y0, dx = e.changedTouches[0].clientX - x0, ay = Math.abs(dy), v = ay / Math.max(1, Date.now() - t0s);
   y0 = null;
-  if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) { if (dy < 0 && bot1) go(n + 1, 'swipe'); else if (dy > 0 && top1) go(n - 1, 'swipe'); }
+  const deliberate = tall ? ay >= 100 || (ay >= 60 && v > 0.6) : ay > 50;
+  if (deliberate && ay > Math.abs(dx)) { if (dy < 0 && bot1) go(n + 1, 'swipe'); else if (dy > 0 && top1) go(n - 1, 'swipe'); }
 }, { passive: true });
 addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,textarea,select')) return; // typing in the prayer form
