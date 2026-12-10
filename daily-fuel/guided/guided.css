@@ -331,7 +331,7 @@ html,body{overscroll-behavior:none}
  .prl textarea{height:96px}.prl{margin-top:10px}.prc{margin-top:12px}
 }
 .desk .start .sw{display:none!important}
-@media (min-width:900px) and (min-aspect-ratio:1/1) and (hover:hover){.start > :not(.dk){display:none!important}.start{padding-top:18px}}
+@media (min-width:900px) and (min-aspect-ratio:1/1) and (hover:hover){.start > :not(.dk):not(.tbh){display:none!important}.start{padding-top:18px}}
 /* prayer request panel */
 .prsheet{max-height:92%;overflow-y:auto}
 .pr .prh,.prdone .prh{font-family:LS;font-weight:800;font-size:30px;letter-spacing:-1px;text-transform:uppercase;line-height:.95}
@@ -563,3 +563,14 @@ html.tabp .app{height:900px;max-height:none}
 .room .vpost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .25s}
 .room .vpost.on{opacity:1;transition:none}
 .cont.tall::after{content:'';display:block;flex:none;height:20vh}
+/* Dec 10 opening (SOCIAL MEDIA mock, Trey approved 7:33): "Ready to fuel your soul?" over "Let's get started", every device, no swipe hint */
+.start{gap:6px}
+.start .tbh{display:block;font-weight:700;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;text-align:center;padding-left:2.4px}
+.start .dk{display:flex;height:52px;min-height:52px;font-size:13px}
+.desk .start .tbh{width:240px}
+@media (max-height:620px){html:not(.desk) .std1{margin-top:10px}html:not(.desk) .htitle{font-size:42px;margin-top:4px}html:not(.desk) .htag{font-size:17px;margin-top:4px}html:not(.desk) .hverse{margin-top:10px;font-size:15.5px;line-height:1.24}html:not(.desk) .hverse cite{margin-top:6px}html:not(.desk) .shead{margin-top:12px;padding-bottom:6px}html:not(.desk) .steps li{padding:7px 0}html:not(.desk) .start{padding-top:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}html:not(.desk) .start .dk{height:48px;min-height:48px}}
+/* Dec 10 loading spinner, version C (SOCIAL MEDIA mock, Trey 7:28): same glass as .cuebtn */
+.spin{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);z-index:4;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:rgba(24,20,18,.34);box-shadow:0 8px 24px rgba(0,0,0,.38),0 2px 6px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+.spin.on{opacity:1;visibility:visible;transition:opacity .2s}
+.spin i{width:30px;height:30px;box-sizing:border-box;border-radius:50%;border:3px solid rgba(241,239,230,.25);border-top-color:#FF5300;border-right-color:#FF5300;animation:fspin .9s linear infinite}
+@keyframes fspin{to{transform:rotate(360deg)}}

@@ -180,6 +180,7 @@ document.body.insertAdjacentHTML('afterbegin',
   '<div class="room dim" id="room"><i id="bW" class="blr on"></i><i id="bR" class="blr"></i><div id="rW" class="on"></div><div id="rR"></div><video id="vid" playsinline webkit-playsinline preload="none"></video><img class="vpost" id="vpost" alt=""></div>' +
   
   '<div class="tpl" id="tpl" data-act="tplay"><button class="cuebtn" aria-label="' + (DESK ? 'Click' : 'Tap') + ' to play"><i class="cdot">' + IC.cplay + '</i><span class="lbl">' + (DESK ? 'Click' : 'Tap') + ' to play</span></button></div>' +
+  '<div class="spin" id="spin" aria-hidden="true"><i></i></div>' +
   '<button class="cuebtn snd" id="snd" data-act="unmute" aria-label="' + (DESK ? 'Click' : 'Tap') + ' for sound"><i class="cdot">' + IC.cspk + '</i><span class="lbl">' + (DESK ? 'Click' : 'Tap') + ' for sound</span></button>' +
   '<div class="top off" id="top"><div class="segs" id="segs"></div><div class="util">' +
   '<button class="ic" data-act="close" aria-label="Close">' + IC.x + '</button>' +
@@ -255,8 +256,8 @@ function homeHTML() {
     '<div class="trow"><div class="htitle">' + esc(DAY.title) + '</div></div><div class="htag">' + esc(DAY.tagline) + '</div>' +
     '<blockquote class="hverse">' + verseHTML() + '</blockquote>' +
     '<div class="shead"><span>Today’s session</span><span>' + totalMin() + ' min</span></div><ol class="steps">' + li + '</ol>' +
-    '<div class="start"><div class="sw">' + IC.up + 'Swipe up to begin</div><div class="tbh">Tap Begin or swipe up</div>' +
-    '<button class="btn dk" data-act="begin">Begin →</button></div>';
+    '<div class="start"><div class="tbh">Ready to fuel your soul?</div>' +
+    '<button class="btn dk" data-act="begin">Let’s get started →</button></div>';
 }
 function endHTML() {
   const m = +DAY.date.split('-')[1], d = +DAY.date.split('-')[2], mo = MON[m - 1];
@@ -329,6 +330,13 @@ function startVideo(s) {
 }
 // Autoplay refused even muted (iPhone Low Power Mode): first frame + TAP TO PLAY, per video. Not load time (APP ROADMAP Dec 8).
 V.addEventListener('playing', tapped);
+let spT = -1, spLast = 0, spSince = 0;
+setInterval(() => {
+  const want = !!(cur && isVid() && V.classList.contains('on') && !V.paused && !V.ended && !cur.completed && !$('tpl').classList.contains('on') && !hiddenAt);
+  const t = V.currentTime, now = Date.now();
+  if (!want || t !== spT) { spT = t; spSince = now; }
+  $('spin').classList.toggle('on', want && now - spSince > 500);
+}, 100);
 function unpost() { $('vpost').classList.remove('on'); }
 V.addEventListener('timeupdate', () => { if (V.currentTime > 0 && !V.paused) unpost(); });
 function blocked(e) {
@@ -367,7 +375,7 @@ function setSound(on, control) {
   if (on) snd(false); // the same tap unlocks the chime silently (unlockAudio)
   ev('guided_control', { control });
 }
-function unmute() { if (V.muted && V.classList.contains('on')) setSound(true, 'unmute'); }
+function unmute() { if (V.muted && V.classList.contains('on')) { if (V.currentTime < 10) V.currentTime = 0; setSound(true, 'unmute'); } } // swipers don't miss the opening words (Trey, Dec 10)
 function stopVideo() {
   clearTimeout(stallT);
   $('tpl').classList.remove('on'); V.removeAttribute('poster'); unpost(); V.preload = 'none';
@@ -693,7 +701,7 @@ let swapT = null, first = true;
 function go(k, via) {
   if (!S || k < -1 || k > S.length) return;
   const prev = n;
-  if (prev === -1 && k >= 0 && cur) { ev('guided_start', { seconds_on_opening: sec(Date.now() - cur.t0) }); attend('started'); runStart = Date.now(); viewed = new Set(); completeSent = false; }
+  if (prev === -1 && k >= 0 && cur) { ev('guided_control', { control: 'begin', action: via === 'swipe' ? 'swipe' : 'tap' }); ev('guided_start', { seconds_on_opening: sec(Date.now() - cur.t0) }); attend('started'); runStart = Date.now(); viewed = new Set(); completeSent = false; }
   const slide = prev >= 0 && prev < S.length && S[prev].t === 'video' && k > prev && !(k < S.length && S[k].t === 'video');
   leaveStep(slide);
   closeSheets(true);
@@ -1018,7 +1026,7 @@ function fitTall() {
   const gap = c.getBoundingClientRect().bottom - l.getBoundingClientRect().bottom;
   if (c.scrollHeight > c.clientHeight + 2 || gap < c.clientHeight * 0.12) c.classList.add('tall');
 }
-function cue() { const el = $('cont'), c = $('cue'); c.classList.toggle('on', el.scrollHeight > el.clientHeight + 2 && el.scrollTop + el.clientHeight < el.scrollHeight - 4); }
+function cue() { const el = $('cont'), c = $('cue'); c.classList.toggle('on', n >= 0 && el.scrollHeight > el.clientHeight + 2 && el.scrollTop + el.clientHeight < el.scrollHeight - 4); }
 $('cont').addEventListener('scroll', cue, { passive: true });
 addEventListener('resize', cue);
 
