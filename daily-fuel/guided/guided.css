@@ -592,3 +592,5 @@ html:not(.desk) .start .dk{width:auto;padding:0 30px;align-self:center}
 .endpad .pray .btn.shr{margin-top:12px;background:#FF5300;color:#fff;gap:10px}
 .endpad .pray .btn.shr.copied{background:#f1efe6;color:var(--ink)}
 .btn .shic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* Dec 11 (Trey): centered text that is taller than the screen must not spill above the top, where it cannot be scrolled to. */
+.cont:not(.full){justify-content:safe center}
