@@ -3,3 +3,5 @@
 # Share with a friend (GUIDED end screen, Dec 10): short links so Mail/Messages don't show the tag soup.
 /s/:date  /daily-fuel/today/:date/?utm_source=share&utm_medium=referral&utm_campaign=df&utm_content=end_screen  302
 /sg/:ym/:d  /daily-fuel/:ym/:d/?utm_source=share&utm_medium=referral&utm_campaign=df_guided&utm_content=end_screen  302
+# Contact card link (Dec 11): short so the phone shows a clean address; tags added here.
+/today  /daily-fuel/?utm_source=contact_card&utm_medium=referral&utm_campaign=df&utm_content=contacts  302
