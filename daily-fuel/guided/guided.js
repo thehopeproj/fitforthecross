@@ -303,44 +303,54 @@ function endHTML() {
     '<button class="btn ghost fb ers" data-act="restart-end">Restart session</button>' +
     '<img class="emark" src="' + BASE + 'fftc-mark-w.png" alt=""></div>';
 }
-/* First-session screens. Words marked FPO are placeholders until Trey writes them (SOCIAL MEDIA mocks, Dec 11). */
+/* First-session screens (pass 2, SOCIAL MEDIA mocks, Dec 11): a full-screen layer over the player for arrival, sign-up and after.
+   Words marked FPO are placeholders until Trey writes them. */
+const FSRULE = '<div class="fsrule"></div>';
+function fsLayer(html, kind) {
+  let L = $('fs');
+  if (!L) { L = document.createElement('div'); L.id = 'fs'; document.body.appendChild(L); }
+  L.className = 'fs ' + kind; L.innerHTML = html; L.scrollTop = 0;
+}
+function fsOff() { const L = $('fs'); if (L) L.remove(); }
 function firstHomeHTML() {
-  return brand() + '<div class="std1 fpo">Your first fuel session · ' + totalMin() + ' min</div>' +
-    '<div class="trow"><div class="htitle">' + esc(DAY.title) + '</div></div><div class="htag">' + esc(DAY.tagline) + '</div>' +
-    '<div class="start"><button class="btn dk" data-act="begin">Let’s get started →</button></div>';
+  fsLayer('<div class="fsph"></div><div class="fsin"><div class="fsdf">DAILY FUEL</div><div class="fsgap"></div><div class="fsbot">' +
+    '<div class="fseye fpo">Your first fuel session · ' + totalMin() + ' min</div>' +
+    '<h1 class="fsh">' + esc(DAY.title) + '</h1><div class="fstl">' + esc(DAY.tagline) + '</div>' + FSRULE +
+    '<button class="fsbtn" data-act="begin">Let’s get started →</button></div></div>', 'arr');
+  return '';
 }
 function firstEndHTML() {
-  return '<div class="endpad fsu">' + brand() +
-    '<div class="close">Your soul will be hungry again tomorrow.</div>' +
-    '<div class="chips"><span>Fresh every morning</span><span>Free</span></div>' +
-    '<form class="sform" data-form="signup" novalidate>' +
+  fsLayer('<div class="fsph"></div><div class="fsin"><div class="fsdf">DAILY FUEL</div><div class="fsgap s"></div>' +
+    '<h1 class="fsh cr">Your soul will be hungry again tomorrow.</h1>' +
+    '<div class="fschips"><span>Fresh every morning</span><span>Free</span></div><div class="fsgap"></div>' +
+    '<form class="fsform" data-form="signup" novalidate>' +
       '<label>First name<input name="first" autocomplete="given-name" required></label>' +
       '<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>' +
-      '<button class="btn" type="submit">Send me fresh fuel every morning</button>' +
-      '<p class="fine fpo">From Coach Trey. Unsubscribe anytime.</p>' +
-      '<p class="fine proto">Prototype: nothing is sent.</p>' +
-    '</form>' +
-    '<img class="emark" src="' + BASE + 'fftc-mark-w.png" alt=""></div>';
+      '<button class="fsbtn" type="submit">Send me fresh fuel every morning</button>' +
+      '<p class="fssmall"><span class="fpo">From Coach Trey. Unsubscribe anytime.</span><br>Prototype: nothing is sent.</p>' +
+    '</form></div>', 'end');
+  return '';
 }
-function firstDoneHTML() {
-  return '<div class="endpad fsu">' + brand() + '<div class="close">You’re in.</div><hr class="nsep">' +
-    '<div class="note"><img src="/contacts/coach-trey-240.png" alt=""><div><b>Coach Trey</b><span>DAILY FUEL</span></div></div>' +
-    '<p class="closel fpo">Look for Coach Trey in your inbox.</p>' +
-    '<a class="btn ghost" href="/contacts/?utm_source=first_session&utm_medium=referral&utm_campaign=welcome1&utm_content=after_signup">Add Coach Trey to your contacts</a>' +
-    '<img class="emark" src="' + BASE + 'fftc-mark-w.png" alt=""></div>';
+function firstDone() {
+  fsLayer('<div class="fsph"></div><div class="fsin"><div class="fsdf">DAILY FUEL</div><div class="fsgap s"></div>' +
+    '<h1 class="fsh">You’re in.</h1>' + FSRULE +
+    '<div class="fsnote"><img src="/contacts/coach-trey-240.png" alt=""><div><b>Coach Trey</b><span>DAILY FUEL</span></div></div>' +
+    '<p class="fstl fpo">Look for Coach Trey in your inbox.</p><div class="fsgap"></div>' +
+    '<a class="fsbtn ol" href="/contacts/?utm_source=first_session&utm_medium=referral&utm_campaign=welcome1&utm_content=after_signup">Add Coach Trey to your contacts</a></div>', 'end done');
 }
-// Prototype sign-up: checks the two fields, then shows the after screen. Posts nothing (APP ROADMAP: no real contacts from a prototype).
-app.addEventListener('submit', e => {
+// The layer sits outside the player, so it gets its own listeners. Prototype sign-up posts nothing (APP ROADMAP).
+document.addEventListener('click', e => { const a = e.target.closest('#fs [data-act]'); if (a) { fsOff(); act(a.dataset.act); } });
+document.addEventListener('submit', e => {
   const f = e.target.closest('[data-form=signup]'); if (!f) return;
   e.preventDefault();
   const first = f.first.value.trim(), em = f.email.value.trim();
   f.querySelectorAll('label').forEach(l => l.classList.remove('bad'));
   if (!first) f.first.parentNode.classList.add('bad');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) f.email.parentNode.classList.add('bad');
-  if (f.querySelector('.bad')) return;
-  $('cont').innerHTML = firstDoneHTML(); $('cont').scrollTop = 0;
+  if (!f.querySelector('.bad')) firstDone();
 });
 function content(k) {
+  if (FIRST && k >= 0 && k < S.length) fsOff();
   if (k < 0) return homeHTML();
   if (k >= S.length) return endHTML();
   const s = S[k];
