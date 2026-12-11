@@ -1108,10 +1108,10 @@ app.addEventListener('click', e => {
 });
 /* Scroll first (Trey, Dec 10): on a step taller than the screen, a swipe scrolls it. Only a DELIBERATE swipe that starts
    after the text has come to rest at the end (bottom for next, top for back) moves the step: 100 px, or a fast 60 px flick. */
-let y0 = null, x0 = null, t0s = 0, top1 = true, bot1 = true, tall = false, edgeAt = { top: Date.now(), bot: 0 };
+let y0 = null, x0 = null, t0s = 0, top1 = true, bot1 = true, tall = false, edgeAt = { top: Date.now(), bot: 0 }, lastScroll = 0;
 $('cont').addEventListener('scroll', () => {
   const el = $('cont'), t = Date.now(), atT = el.scrollTop <= 1, atB = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
-  edgeAt.top = atT ? (edgeAt.top || t) : 0; edgeAt.bot = atB ? (edgeAt.bot || t) : 0;
+  edgeAt.top = atT ? (edgeAt.top || t) : 0; edgeAt.bot = atB ? (edgeAt.bot || t) : 0; lastScroll = t;
 }, { passive: true });
 app.addEventListener('touchstart', e => {
   if (e.target.closest('.sheet,.scrim,button,.track')) return;
@@ -1119,8 +1119,11 @@ app.addEventListener('touchstart', e => {
   const el = $('cont'), rest = at => at && t0s - at > 350;
   tall = el.scrollHeight > el.clientHeight + 2;
   if (tall) {
-    if (el.scrollTop <= 1 && !edgeAt.top) edgeAt.top = 1; // opened at the top: already at rest
-    top1 = el.scrollTop <= 1 && rest(edgeAt.top); bot1 = el.scrollTop + el.clientHeight >= el.scrollHeight - 2 && rest(edgeAt.bot);
+    /* Read where the text IS now, not only where the last scroll event said (beta report Dec 11, ARRIVE: stuck on a tall step).
+       If the layout moved under a reader already at the end, no scroll event comes and the step could never be left.
+       At the end + no scrolling for 350 ms = at rest. */
+    const atT = el.scrollTop <= 1, atB = el.scrollTop + el.clientHeight >= el.scrollHeight - 2, still = t0s - lastScroll > 350;
+    top1 = atT && (still || rest(edgeAt.top)); bot1 = atB && (still || rest(edgeAt.bot));
   } else top1 = bot1 = true;
 }, { passive: true });
 app.addEventListener('touchend', e => {
