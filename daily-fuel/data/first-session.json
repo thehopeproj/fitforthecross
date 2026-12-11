@@ -1,0 +1,50 @@
+{
+ "schema": "0.6",
+ "id": "first-session",
+ "date": null,
+ "evergreen": true,
+ "flow": "continuous",
+ "status": "DRAFT",
+ "title": "GRATEFUL",
+ "tagline": "God is so good.",
+ "verse": {
+  "text": "Give thanks to the Lord, for he is good; his love endures forever.",
+  "reference": "Psalm 107:1",
+  "translation": "NIV"
+ },
+ "session": [
+  {
+   "type": "video",
+   "role": "warmup",
+   "video": {
+    "provider": "stream",
+    "id": "e82f61b0dabbc975486363db9086a135"
+   },
+   "seconds": 227.64,
+   "placeholder": true
+  },
+  {
+   "type": "nutrient",
+   "nutrient": "Gratitude",
+   "name_as_written": "Gratitude",
+   "macro": "micro",
+   "minutes": 3,
+   "prompt": "Thank God for what's good in your life right now — the obvious and the easy-to-miss.",
+   "show_verse": true
+  },
+  {
+   "type": "video",
+   "role": "wrapup",
+   "video": {
+    "provider": "stream",
+    "id": "6e8d9474ef6b66b265bf0e9983269027"
+   },
+   "seconds": 78.74,
+   "placeholder": true
+  }
+ ],
+ "signup": {
+  "on_end_screen": true
+ },
+ "notes": "Front-door first session. Evergreen: no date. Built from FFTC-FIRST-SESSION.md (Trey, Dec 11 2026). Videos are PLACEHOLDERS (Dec 9 warm-up/wrap-up) until the front-door takes are cut; status stays DRAFT until then."
+}

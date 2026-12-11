@@ -45,6 +45,10 @@ const sec = ms => Math.max(0, Math.round(ms / 1000));
 const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 const Q = new URLSearchParams(location.search);
 const DESK = matchMedia('(hover:hover) and (pointer:fine)').matches;
+// Front-door FIRST SESSION prototype (APP ROADMAP v0.18, Trey Dec 11): /start/ sets data-day="first-session". Evergreen, no date,
+// one continuous flow, sign-up on the end screen. Nothing goes to GA4, the team log or attendance until v0.18 point 6 is built.
+const FIRST = document.body.dataset.day === 'first-session';
+if (FIRST) document.documentElement.classList.add('first');
 if (DESK) document.documentElement.classList.add('desk');
 let TS = 's'; try { const t = localStorage.getItem('fftc_ts'); if (t === 'l' || t === 'xl') TS = t; } catch (e) {} // text size: s / l / xl (menu), set before the first step paints
 if (TS !== 's') document.documentElement.classList.add('ts-' + TS);
@@ -76,7 +80,7 @@ try {
   if (!TEAM) MCODE = localStorage.getItem('fftc_guided_m') || '';
 } catch (e) {}
 function attend(what) {
-  if (TEAM || !MCODE || !DAY) return;
+  if (FIRST || TEAM || !MCODE || !DAY) return;
   const key = 'fftc_att_' + DAY.date + '_' + what;
   try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
   const b = new URLSearchParams();
@@ -90,7 +94,7 @@ try {
   TLABEL = localStorage.getItem('fftc_team_label') || '';
 } catch (e) {}
 function tlog(what, secs) {
-  if (!TEAM || !DAY) return;
+  if (FIRST || !TEAM || !DAY) return;
   const b = new URLSearchParams();
   b.append('entry.1703269033', TLABEL); b.append('entry.1650235063', DAY.date); b.append('entry.1135215568', stepName(n));
   b.append('entry.1293443790', String(what).slice(0, 100)); b.append('entry.1888284567', secs == null ? '' : String(secs)); b.append('entry.300990008', DESK ? 'desktop' : 'touch');
@@ -117,7 +121,7 @@ const TEAM_VIDEO = {
 };
 const SPEED = TEAM && Q.get('fast') ? 30 : 1;
 
-if (!TEAM) {
+if (!TEAM && !FIRST) {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
@@ -154,7 +158,7 @@ function ev(name, extra) {
     step_name: stepName(n),
     device_mode: DESK ? 'desktop' : 'touch',
   }, extra || {});
-  if (TEAM) { console.log('[guided] ' + name + ' ' + JSON.stringify(p)); return; }
+  if (TEAM || FIRST) { console.log('[guided] ' + name + ' ' + JSON.stringify(p)); return; }
   p.transport_type = 'beacon';
   gtag('event', name, p);
 }
@@ -198,7 +202,7 @@ bindScrub();
 
 function brand() {
   return '<div class="mast"><div class="mbox"><img src="' + BASE + 'fftc-mark-w.png" alt=""><span>FIT FOR THE CROSS</span></div></div>' +
-    '<div class="dfg">DAILY FUEL<small>GUIDED</small></div><div class="band"></div>';
+    '<div class="dfg">DAILY FUEL' + (FIRST ? '' : '<small>GUIDED</small>') + '</div><div class="band"></div>';
 }
 function holding() {
   S = null;
@@ -222,12 +226,13 @@ function load(d) {
       const m = x.minutes || CFG.actMinutes;
       return { t: 'action', label: CFG.actName, nutrient: x.nutrient || '', descriptor: x.descriptor, instruction: x.instruction, min: m, total: m * 60 };
     }
-    return { t: 'nutrient', nutrient: x.nutrient, label: x.display_name || x.name_as_written || x.nutrient, word: x.macro === 'word', prompt: x.prompt, passage: x.passage || null, memo: x.memo || null, min: x.minutes, total: x.minutes * 60 };
+    return { t: 'nutrient', nutrient: x.nutrient, label: x.display_name || x.name_as_written || x.nutrient, word: x.macro === 'word' || (FIRST && x.show_verse === true), prompt: x.prompt, passage: x.passage || null, memo: x.memo || null, min: x.minutes, total: x.minutes * 60 };
   });
   WRAP = S.findIndex(s => s.t === 'video' && s.role === 'wrapup');
   const w = S.find(s => s.role === 'warmup'), r = S.find(s => s.role === 'wrapup');
   if (w) { $('rW').style.backgroundImage = $('bW').style.backgroundImage = 'url("' + streamThumb(w.video, stillT(w.video, 1)) + '")'; document.body.style.setProperty('--roombg', 'url("' + streamThumb(w.video, stillT(w.video, 1)) + '")'); }
   if (r) $('rR').style.backgroundImage = $('bR').style.backgroundImage = 'url("' + streamThumb(r.video, Math.max(1, (r.total || 3) - 2)) + '")';
+  if (!d.date) return; // evergreen first session: no tomorrow to look up
   const [y, m, dd] = d.date.split('-').map(Number), nx = new Date(Date.UTC(y, m - 1, dd + 1));
   const np = nx.getUTCFullYear() + '-' + String(nx.getUTCMonth() + 1).padStart(2, '0') + '/' + String(nx.getUTCDate()).padStart(2, '0');
   fetch(BASE + '../data/' + np + '.json', { cache: 'no-cache' })
@@ -254,6 +259,7 @@ function memoHTML(s) {
       '<blockquote class="nverse npass">' + passageHTML(s.passage) + '</blockquote>' : '');
 }
 function homeHTML() {
+  if (FIRST) return firstHomeHTML();
   const [y, m, d] = DAY.date.split('-').map(Number), dt = new Date(y, m - 1, d), mo = MON[m - 1];
   const li = S.filter(s => s.t !== 'video').map(s => '<li>' + esc(s.label) + '</li>').join('');
   return brand() + '<div class="std1">' + WK[dt.getDay()] + ', ' + mo[0] + mo.slice(1).toLowerCase() + ' ' + d + '</div>' +
@@ -284,6 +290,7 @@ function share(b) {
   try { navigator.clipboard.writeText(txt).then(done, old); } catch (e) { old(); }
 }
 function endHTML() {
+  if (FIRST) return firstEndHTML();
   const m = +DAY.date.split('-')[1], d = +DAY.date.split('-')[2], mo = MON[m - 1];
   const subj = 'Prayer request · ' + mo[0] + mo.slice(1, 3).toLowerCase() + ' ' + d + ' · ' + DAY.title;
   return '<div class="endpad">' + brand() + '<div class="close">' + CFG.doneHead + '</div><p class="closel">' + CFG.doneLine + '</p>' +
@@ -296,6 +303,43 @@ function endHTML() {
     '<button class="btn ghost fb ers" data-act="restart-end">Restart session</button>' +
     '<img class="emark" src="' + BASE + 'fftc-mark-w.png" alt=""></div>';
 }
+/* First-session screens. Words marked FPO are placeholders until Trey writes them (SOCIAL MEDIA mocks, Dec 11). */
+function firstHomeHTML() {
+  return brand() + '<div class="std1 fpo">Your first fuel session · ' + totalMin() + ' min</div>' +
+    '<div class="trow"><div class="htitle">' + esc(DAY.title) + '</div></div><div class="htag">' + esc(DAY.tagline) + '</div>' +
+    '<div class="start"><button class="btn dk" data-act="begin">Let’s get started →</button></div>';
+}
+function firstEndHTML() {
+  return '<div class="endpad fsu">' + brand() +
+    '<div class="close">Your soul will be hungry again tomorrow.</div>' +
+    '<div class="chips"><span>Fresh every morning</span><span>Free</span></div>' +
+    '<form class="sform" data-form="signup" novalidate>' +
+      '<label>First name<input name="first" autocomplete="given-name" required></label>' +
+      '<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>' +
+      '<button class="btn" type="submit">Send me fresh fuel every morning</button>' +
+      '<p class="fine fpo">From Coach Trey. Unsubscribe anytime.</p>' +
+      '<p class="fine proto">Prototype: nothing is sent.</p>' +
+    '</form>' +
+    '<img class="emark" src="' + BASE + 'fftc-mark-w.png" alt=""></div>';
+}
+function firstDoneHTML() {
+  return '<div class="endpad fsu">' + brand() + '<div class="close">You’re in.</div><hr class="nsep">' +
+    '<div class="note"><img src="/contacts/coach-trey-240.png" alt=""><div><b>Coach Trey</b><span>DAILY FUEL</span></div></div>' +
+    '<p class="closel fpo">Look for Coach Trey in your inbox.</p>' +
+    '<a class="btn ghost" href="/contacts/?utm_source=first_session&utm_medium=referral&utm_campaign=welcome1&utm_content=after_signup">Add Coach Trey to your contacts</a>' +
+    '<img class="emark" src="' + BASE + 'fftc-mark-w.png" alt=""></div>';
+}
+// Prototype sign-up: checks the two fields, then shows the after screen. Posts nothing (APP ROADMAP: no real contacts from a prototype).
+app.addEventListener('submit', e => {
+  const f = e.target.closest('[data-form=signup]'); if (!f) return;
+  e.preventDefault();
+  const first = f.first.value.trim(), em = f.email.value.trim();
+  f.querySelectorAll('label').forEach(l => l.classList.remove('bad'));
+  if (!first) f.first.parentNode.classList.add('bad');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) f.email.parentNode.classList.add('bad');
+  if (f.querySelector('.bad')) return;
+  $('cont').innerHTML = firstDoneHTML(); $('cont').scrollTop = 0;
+});
 function content(k) {
   if (k < 0) return homeHTML();
   if (k >= S.length) return endHTML();
@@ -568,7 +612,8 @@ function tick() {
     $('cont').classList.add('done');
     $('det').classList.remove('open');
     setPP();
-    hint(true);
+    if (FIRST) { const here = n; clearTimeout(autoT); autoT = setTimeout(() => { if (n === here) go(n + 1, 'auto'); }, 2500); } // continuous flow: Coach Trey comes back by himself
+    else hint(true);
   }
 }
 function draw() {
@@ -1189,6 +1234,6 @@ const stillsP = fetch(BASE + 'stills.json', { cache: 'no-cache' }).then(r => r.o
 fetch(BASE + '../data/' + document.body.dataset.day + '.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error('http_' + r.status); return r.json(); })
   .then(d => stillsP.then(() => d))
-  .then(d => { if (d.status !== 'LOCKED') { holding(); return; } load(d); go(-1); })
+  .then(d => { if (d.status !== 'LOCKED' && !(FIRST && d.id === 'first-session')) { holding(); return; } load(d); go(-1); })
   .catch(e => { errEv('data_load_failed', e && e.message); holding(); });
 })();

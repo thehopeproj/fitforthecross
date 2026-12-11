@@ -595,3 +595,19 @@ html:not(.desk) .start .dk{width:auto;padding:0 30px;align-self:center}
 /* Dec 11, POSITION C (Trey 11:36 AM, SOCIAL MEDIA): every nutrient step starts the eyebrow + title at ONE fixed spot,
    all days, all text sizes. Text grows down; the whole screen scrolls (nothing pinned). Not videos, not Bible Study (.long). */
 .stage:not(.isvid) .cont:not(.full):not(.long){justify-content:flex-start;padding-top:14vh}
+/* Front-door FIRST SESSION prototype (/start/, Dec 11). FPO = words Trey hasn't written yet. */
+.first .start .dk{display:flex}.first .start .sw{display:none}
+.fpo::after{content:'FPO';font:700 9px/1 NH,sans-serif;letter-spacing:1px;background:var(--orange);color:#fff;padding:3px 4px 2px;margin-left:6px;vertical-align:2px;border-radius:2px}
+.fsu .close{text-wrap:balance}
+.fsu .chips{display:flex;gap:8px;margin-top:14px}
+.fsu .chips span{border:1.5px solid currentColor;border-radius:99px;padding:6px 12px 5px;font-weight:700;font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
+.fsu .sform{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.fsu label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.fsu input{font:500 17px NH,sans-serif;padding:14px;border-radius:12px;border:2px solid rgba(241,239,230,.5);background:rgba(0,0,0,.25);color:#f1efe6;letter-spacing:0;text-transform:none}
+.fsu label.bad input{border-color:var(--orange)}
+.fsu .sform .btn{background:var(--orange);color:#fff;margin-top:4px}
+.fsu .fine{font-size:12px;opacity:.75;text-align:center}.fsu .proto{opacity:.5}
+.fsu .note{display:flex;gap:12px;align-items:center;margin-top:18px;background:rgba(241,239,230,.12);border-radius:16px;padding:12px}
+.fsu .note img{width:44px;height:44px;border-radius:50%;background:#f1efe6}
+.fsu .note b{display:block;font-size:15px}.fsu .note span{font-size:12px;letter-spacing:1.6px;opacity:.8}
+.fsu .btn.ghost{margin-top:18px}
