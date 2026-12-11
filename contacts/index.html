@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<!-- Google tag (gtag.js) -->
+<script>/* keep subscriber IDs out of Google tags and shared links */(function(){try{var u=new URL(location.href),k=0;["mc_eid","m"].forEach(function(p){if(u.searchParams.has(p)){u.searchParams.delete(p);k=1}});if(k)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4GXCXXJYKB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4GXCXXJYKB');
+  gtag('config', 'AW-16954441745');
+</script>
+<title>Add us to your contacts | Fit for the Cross</title>
+<link rel="icon" type="image/png" href="/images/icons/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Bebas+Neue&family=League+Spartan:wght@500;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{--red:#FF5300;--ink:#1a1a1a;--mid:#4a4a4a;--ink-light:#888;--off-white:#faf9f7;--line:rgba(26,26,26,.1);--head:'League Spartan',sans-serif;--body:'Barlow',sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--body);background:var(--off-white);color:var(--ink);line-height:1.6}
+  a{color:inherit}
+  .nav{padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto}
+  .nav__logo{text-decoration:none}
+  .nav__logo-text{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:var(--ink);letter-spacing:.1em;line-height:1;border:2px solid var(--ink);padding:.3rem .45rem .1rem;white-space:nowrap}
+  main{max-width:720px;margin:0 auto;padding:2.5rem 2rem 5rem}
+  h1{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,3.6rem);line-height:.95;letter-spacing:-.02em;text-wrap:balance}
+  h2{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:1.05rem;letter-spacing:.12em;margin:2.4rem 0 .6rem;color:var(--ink);text-wrap:balance}
+  p,li{font-size:1.05rem;color:var(--mid)}
+  h1 + p{margin-top:1rem;color:var(--ink-light);font-size:.95rem}
+  p + p{margin-top:.8rem}
+  ul{padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem}
+  b{color:var(--ink)}
+  a{color:var(--red);text-underline-offset:2px}
+  .footer{padding:3rem 2rem;font-family:var(--head);font-weight:900;font-size:1rem;color:var(--ink-light);text-transform:uppercase;letter-spacing:.08em;border-top:1px solid var(--line);text-align:center}
+  .footer span{display:block;margin-top:.25rem;font-weight:400;font-size:.85rem;opacity:.6}
+  @media (max-width:560px){.nav,main{padding-left:16px;padding-right:16px}}
+</style>
+<style>
+  .card{margin-top:1.6rem;display:flex;align-items:center;gap:14px}
+  .card img{width:56px;height:56px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+  .card b{display:block;font-family:var(--head);font-weight:800;font-size:1.05rem;color:var(--ink)}
+  .card span{font-size:.95rem;color:var(--mid)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;margin-top:1.8rem;min-height:52px;padding:0 28px;border-radius:12px;background:var(--red);color:#fff;font-family:var(--head);font-weight:800;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+</style>
+</head>
+<body>
+<nav class="nav"><a href="/" class="nav__logo"><span class="nav__logo-text">Fit for the Cross</span></a></nav>
+<main>
+<!-- DRAFT COPY (CODE, Dec 11): Trey approves or rewrites the words below before MAILCHIMP links this page. -->
+<h1>Add us to your contacts</h1>
+<p>Saving our address helps DAILY FUEL land in your inbox, not your spam folder.</p>
+<div class="card"><img src="/contacts/fftc-logo-black-on-white.png" alt="" /><div><b>Coach Trey, Fit for the Cross</b><span>training@fitforthecross.com</span></div></div>
+<a class="btn" id="get" href="/contacts/fit-for-the-cross.vcf">Tap here if it didn&rsquo;t download</a>
+</main>
+<footer class="footer">Fit for the Cross™<span>Powered by The Hope Project</span><span>Contact: <a href="mailto:training@fitforthecross.com" style="color:inherit">training@fitforthecross.com</a> · <a href="/privacy/" style="color:inherit">Privacy</a></span></footer>
+<script>
+/* Count the card once (GA4 contact_card, APP ROADMAP item 5), then open it. The button is the fallback. */
+(function(){
+  var go=false, url='/contacts/fit-for-the-cross.vcf';
+  function open(){ if(go) return; go=true; location.href=url; }
+  try { gtag('event','contact_card',{ method:'auto', event_callback:open }); } catch(e) {}
+  setTimeout(open, 900);
+  document.getElementById('get').addEventListener('click', function(){ try { gtag('event','contact_card',{ method:'tap' }); } catch(e) {} });
+})();
+</script>
+</body>
+</html>

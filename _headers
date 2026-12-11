@@ -24,3 +24,10 @@
 
 /preferences/*
   X-Robots-Tag: noindex
+
+/contacts/*
+  X-Robots-Tag: noindex
+
+/contacts/*.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: inline; filename="Fit for the Cross.vcf"
