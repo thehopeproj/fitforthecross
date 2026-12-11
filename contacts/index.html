@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="robots" content="noindex" />
 <!-- Google tag (gtag.js) -->
 <script>/* keep subscriber IDs out of Google tags and shared links */(function(){try{var u=new URL(location.href),k=0;["mc_eid","m"].forEach(function(p){if(u.searchParams.has(p)){u.searchParams.delete(p);k=1}});if(k)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}})();</script>
@@ -14,58 +14,122 @@
   gtag('config', 'G-4GXCXXJYKB');
   gtag('config', 'AW-16954441745');
 </script>
-<title>Add us to your contacts | Fit for the Cross</title>
+<title>Add Coach Trey to your contacts | Fit for the Cross</title>
 <link rel="icon" type="image/png" href="/images/icons/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Bebas+Neue&family=League+Spartan:wght@500;700;800;900&display=swap" rel="stylesheet" />
 <style>
-  :root{--red:#FF5300;--ink:#1a1a1a;--mid:#4a4a4a;--ink-light:#888;--off-white:#faf9f7;--line:rgba(26,26,26,.1);--head:'League Spartan',sans-serif;--body:'Barlow',sans-serif}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:var(--body);background:var(--off-white);color:var(--ink);line-height:1.6}
-  a{color:inherit}
-  .nav{padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto}
-  .nav__logo{text-decoration:none}
-  .nav__logo-text{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:var(--ink);letter-spacing:.1em;line-height:1;border:2px solid var(--ink);padding:.3rem .45rem .1rem;white-space:nowrap}
-  main{max-width:720px;margin:0 auto;padding:2.5rem 2rem 5rem}
-  h1{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,3.6rem);line-height:.95;letter-spacing:-.02em;text-wrap:balance}
-  h2{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:1.05rem;letter-spacing:.12em;margin:2.4rem 0 .6rem;color:var(--ink);text-wrap:balance}
-  p,li{font-size:1.05rem;color:var(--mid)}
-  h1 + p{margin-top:1rem;color:var(--ink-light);font-size:.95rem}
-  p + p{margin-top:.8rem}
-  ul{padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem}
-  b{color:var(--ink)}
-  a{color:var(--red);text-underline-offset:2px}
-  .footer{padding:3rem 2rem;font-family:var(--head);font-weight:900;font-size:1rem;color:var(--ink-light);text-transform:uppercase;letter-spacing:.08em;border-top:1px solid var(--line);text-align:center}
-  .footer span{display:block;margin-top:.25rem;font-weight:400;font-size:.85rem;opacity:.6}
-  @media (max-width:560px){.nav,main{padding-left:16px;padding-right:16px}}
-</style>
-<style>
-  .card{margin-top:1.6rem;display:flex;align-items:center;gap:14px}
-  .card img{width:56px;height:56px;border-radius:12px;background:#fff;border:1px solid var(--line)}
-  .card b{display:block;font-family:var(--head);font-weight:800;font-size:1.05rem;color:var(--ink)}
-  .card span{font-size:.95rem;color:var(--mid)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;margin-top:1.8rem;min-height:52px;padding:0 28px;border-radius:12px;background:var(--red);color:#fff;font-family:var(--head);font-weight:800;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+/* /contacts/ v9 (SOCIAL MEDIA design, Trey approved Dec 11 10:04 AM). The page IS the lock screen. */
+:root{--red:#FF5300;--cream:#F1EFE6;--soft:#d9d3c8;--dim:#a9a196;--head:'League Spartan',sans-serif;--body:'Barlow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#16130f}
+body{font-family:var(--body);color:var(--cream);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#16130f url(/contacts/wall.jpg) center/cover fixed}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(18,15,13,.35) 0%,rgba(18,15,13,.55) 55%,rgba(18,15,13,.85) 100%);z-index:-1}
+a{color:inherit}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.1em;line-height:1;border:2px solid var(--cream);padding:.25rem .4rem .08rem;display:inline-block;text-decoration:none;color:var(--cream)}
+h1{font-family:var(--head);font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;color:var(--cream);text-wrap:balance}
+.lede{color:var(--soft);font-size:1.05rem;line-height:1.45;text-wrap:balance}
+.lbl{font-family:var(--head);font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);margin:26px 0 8px;text-wrap:balance}
+.note{display:flex;gap:11px;align-items:center;background:rgba(242,239,232,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:18px;padding:11px 13px 12px 11px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.av{position:relative;flex:none;width:40px;height:40px}
+.av img{width:40px;height:40px;border-radius:50%;display:block}
+.av i{position:absolute;right:-4px;bottom:-3px;width:19px;height:19px;border-radius:5px;background:linear-gradient(#3aa0ff,#1a6fe8);display:grid;place-items:center;border:1.5px solid rgba(245,243,238,.95)}
+.nt{flex:1;min-width:0;font-family:-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif}
+.nt .a{font-weight:700;font-size:.95rem;color:#111}
+.nt .b{font-size:.9rem;color:#111;font-weight:600;margin-top:1px}
+.nt .c{font-size:.86rem;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:14px;background:var(--red);color:#fff;font-family:var(--head);font-weight:800;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:0 14px;text-align:center;border:0;cursor:pointer;width:100%}
+.btn svg{flex:none}
+.alt{font-size:.88rem;color:var(--dim);text-align:center}
+.alt b{color:var(--cream);font-weight:600}
+.copy{margin-left:6px;font-family:var(--head);font-weight:700;font-size:.66rem;letter-spacing:.14em;border:1.5px solid var(--cream);border-radius:7px;padding:4px 8px 3px;background:transparent;color:var(--cream);vertical-align:1px;cursor:pointer}
+.rule{height:13px;border-top:1px dashed var(--cream);border-bottom:1px dashed var(--cream);position:relative;margin-top:16px}
+.rule:before{content:"";position:absolute;left:0;right:0;top:3px;border-top:4px solid var(--cream)}
+.again{text-align:center;margin-top:16px;font-size:.92rem;color:var(--dim)}
+.again a{color:var(--cream);font-weight:600}
+.push{flex:1}
+.s1,.s2{flex:1;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+/* phone */
+.ph{padding:18px 20px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;flex:1;width:100%;max-width:520px;margin:0 auto}
+.ph h1{font-size:2.5rem;margin-top:34px}
+.ph h1.ft{font-size:2.15rem}
+.ph .lede{margin-top:12px}
+.ph .btn{margin-top:26px}
+.ph .alt{margin-top:14px}
+.s2 h1{font-size:2.6rem}
+.s2 .lede{margin-top:16px;font-size:1.2rem;color:var(--cream);font-weight:600}
+.dk{display:none}
+@media (max-height:620px){.ph h1,.ph h1.ft{margin-top:18px;font-size:2rem}.lbl{margin-top:16px}.ph .lede{font-size:.98rem}.ph .btn{margin-top:18px}.s2 h1{font-size:2.2rem}}
+@media (max-width:380px){.btn{font-size:.8rem;letter-spacing:.03em;gap:8px}}
+/* computer: QR + "scan this" in place of the button */
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+ .s1 .ph{display:none}
+ .s1 .dk{display:block;max-width:1040px;margin:0 auto;padding:28px 40px 60px;width:100%}
+ .dk main{display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:center;margin-top:70px}
+ .dk h1{font-size:3.6rem}
+ .dk .lede{margin-top:16px;max-width:40ch;font-size:1.15rem}
+ .dk .alt{text-align:left;margin-top:22px;font-size:.95rem;white-space:nowrap}
+ .qr{background:#fff;border-radius:24px;padding:30px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.3)}
+ .qr img{width:220px;height:220px;display:block;margin:0 auto;image-rendering:pixelated}
+ .qr .k{font-family:var(--head);font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em;margin-top:22px;color:#1a1a1a;text-wrap:balance}
+}
 </style>
 </head>
 <body>
-<nav class="nav"><a href="/" class="nav__logo"><span class="nav__logo-text">Fit for the Cross</span></a></nav>
-<main>
-<!-- DRAFT COPY (CODE, Dec 11): Trey approves or rewrites the words below before MAILCHIMP links this page. -->
-<h1>Add us to your contacts</h1>
-<p>Saving our address helps DAILY FUEL land in your inbox, not your spam folder.</p>
-<div class="card"><img src="/contacts/fftc-logo-black-on-white.png" alt="" /><div><b>Coach Trey, Fit for the Cross</b><span>training@fitforthecross.com</span></div></div>
-<a class="btn" id="get" href="/contacts/fit-for-the-cross.vcf">Tap here if it didn&rsquo;t download</a>
-</main>
-<footer class="footer">Fit for the Cross™<span>Powered by The Hope Project</span><span>Contact: <a href="mailto:training@fitforthecross.com" style="color:inherit">training@fitforthecross.com</a> · <a href="/privacy/" style="color:inherit">Privacy</a></span></footer>
+<!-- Words are Trey's (APP ROADMAP 8:48 / 9:10 / 10:01). One-line edits: the two H1s and the optional line per set (WORDS below), the eyebrow, the after-the-tap headline. -->
+<div class="s1" id="s1">
+ <div class="ph"><div><a class="logo" href="/">FIT FOR THE CROSS</a></div>
+  <h1 data-w="h"></h1><p class="lede" data-w="l"></p>
+  <div class="push" style="flex:.8"></div>
+  <div class="lbl">Every morning</div>
+  <div class="note"><div class="av"><img src="/contacts/coach-trey-240.png" alt=""><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i></div><div class="nt"><div class="a">Coach Trey</div><div class="b">DAILY FUEL · ENDURE</div><div class="c">His love endures — so can your hope.</div></div></div>
+  <div class="push"></div>
+  <a class="btn" id="add" href="/contacts/fit-for-the-cross.vcf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M19 8v6M16 11h6"/></svg>Add Coach Trey to your contacts</a>
+  <p class="alt">Rather add it yourself?<br><b>training@fitforthecross.com</b><button class="copy" type="button">COPY</button></p>
+ </div>
+ <div class="dk"><a class="logo" href="/">FIT FOR THE CROSS</a>
+  <main><div><h1 data-w="h"></h1><p class="lede" data-w="l"></p>
+   <div style="max-width:460px"><div class="lbl">Every morning</div>
+   <div class="note"><div class="av"><img src="/contacts/coach-trey-240.png" alt=""><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i></div><div class="nt"><div class="a">Coach Trey</div><div class="b">DAILY FUEL · ENDURE</div><div class="c">His love endures — so can your hope.</div></div></div></div>
+   <p class="alt">Rather add it yourself? <b>training@fitforthecross.com</b>&nbsp;<button class="copy" type="button">COPY</button></p></div>
+   <div class="qr"><img id="qr" src="/contacts/qr-footer.png" alt="QR code for this page"><div class="k">Grab your phone and scan&nbsp;this.</div></div></main>
+ </div>
+</div>
+<div class="s2" id="s2" hidden>
+ <div class="ph"><div><a class="logo" href="/">FIT FOR THE CROSS</a></div>
+  <div style="flex:.9"></div>
+  <h1>DAILY&nbsp;FUEL lands every&nbsp;morning.</h1>
+  <div class="rule"></div>
+  <p class="lede">Today&rsquo;s is ready now.</p>
+  <div class="push"></div>
+  <a class="btn" id="today" href="/daily-fuel/today/">Start today&rsquo;s fuel session &rarr;</a>
+  <p class="again"><a href="/contacts/fit-for-the-cross.vcf" id="again">Didn&rsquo;t work? Try again</a></p>
+ </div>
+</div>
 <script>
-/* Count the card once (GA4 contact_card, APP ROADMAP item 5), then open it. The button is the fallback. */
 (function(){
-  var go=false, url='/contacts/fit-for-the-cross.vcf';
-  function open(){ if(go) return; go=true; location.href=url; }
-  try { gtag('event','contact_card',{ method:'auto', event_callback:open }); } catch(e) {}
-  setTimeout(open, 900);
-  document.getElementById('get').addEventListener('click', function(){ try { gtag('event','contact_card',{ method:'tap' }); } catch(e) {} });
+  /* Two word sets: utm_campaign=welcome1 -> welcome, anything else -> footer (the default). */
+  var WORDS={
+    welcome:{h:'Told you it was&nbsp;easy.', l:'Your soul was made to run on the clean fuel of God. I&rsquo;ll keep it&nbsp;coming.'},
+    footer:{h:'Your spam folder doesn&rsquo;t need DAILY&nbsp;FUEL. You&nbsp;do.', l:''}
+  };
+  var q=new URLSearchParams(location.search), set=q.get('utm_campaign')==='welcome1'?'welcome':'footer', w=WORDS[set];
+  document.querySelectorAll('[data-w=h]').forEach(function(e){e.innerHTML=w.h; if(set==='footer') e.classList.add('ft');});
+  document.querySelectorAll('[data-w=l]').forEach(function(e){ if(w.l) e.innerHTML=w.l; else e.remove(); });
+  document.getElementById('qr').src='/contacts/qr-'+set+'.png';
+  var CARD='/contacts/fit-for-the-cross.vcf';
+  function ev(method){ try{ gtag('event','contact_card',{set:set,method:method}); }catch(e){} }
+  function openCard(method,e){ if(e) e.preventDefault(); ev(method); location.href=CARD;
+    setTimeout(function(){ document.getElementById('s1').hidden=true; document.getElementById('s2').hidden=false; scrollTo(0,0); },900); }
+  document.getElementById('add').addEventListener('click',function(e){openCard('tap',e);});
+  document.getElementById('again').addEventListener('click',function(e){openCard('retry',e);});
+  document.querySelectorAll('.copy').forEach(function(b){ b.addEventListener('click',function(){
+    var t='training@fitforthecross.com', done=function(){ ev('copy'); b.textContent='COPIED'; setTimeout(function(){b.textContent='COPY';},2000); };
+    var old=function(){ var x=document.createElement('textarea'); x.value=t; x.setAttribute('readonly',''); x.style.cssText='position:fixed;opacity:0'; document.body.appendChild(x); x.select(); try{document.execCommand('copy');}catch(e){} x.remove(); done(); };
+    try{ navigator.clipboard.writeText(t).then(done,old); }catch(e){ old(); }
+  }); });
 })();
 </script>
 </body>
