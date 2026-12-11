@@ -1122,16 +1122,22 @@ app.addEventListener('touchstart', e => {
     /* Read where the text IS now, not only where the last scroll event said (beta report Dec 11, ARRIVE: stuck on a tall step).
        If the layout moved under a reader already at the end, no scroll event comes and the step could never be left.
        At the end + no scrolling for 350 ms = at rest. */
-    const atT = el.scrollTop <= 1, atB = el.scrollTop + el.clientHeight >= el.scrollHeight - 2, still = t0s - lastScroll > 350;
+    const atT = el.scrollTop <= 1, still = t0s - lastScroll > 350;
+    // "At the end" = the last line of TEXT is on screen; the blank space added below near-full steps doesn't count (Trey, Dec 11, ARRIVE).
+    const l = el.lastElementChild, atB = el.scrollTop + el.clientHeight >= el.scrollHeight - 2 || (l && l.getBoundingClientRect().bottom <= el.getBoundingClientRect().bottom + 2);
     top1 = atT && (still || rest(edgeAt.top)); bot1 = atB && (still || rest(edgeAt.bot));
   } else top1 = bot1 = true;
+  if (cur && cur.chimeAt) bot1 = true; // timer finished: "Swipe up when you're ready" means any swipe up
 }, { passive: true });
 app.addEventListener('touchend', e => {
   if (y0 === null) return;
   const dy = e.changedTouches[0].clientY - y0, dx = e.changedTouches[0].clientX - x0, ay = Math.abs(dy), v = ay / Math.max(1, Date.now() - t0s);
   y0 = null;
   const deliberate = tall ? ay >= 100 || (ay >= 60 && v > 0.6) : ay > 50;
-  if (deliberate && ay > Math.abs(dx)) { if (dy < 0 && bot1) go(n + 1, 'swipe'); else if (dy > 0 && top1) go(n - 1, 'swipe'); }
+  if (deliberate && ay > Math.abs(dx)) {
+    if (dy < 0 && bot1) go(n + 1, 'swipe'); else if (dy > 0 && top1) go(n - 1, 'swipe');
+    else if (dy < 0 && n >= 0 && n < S.length) { const el = $('cont'); errEv('swipe_blocked', 'step' + n + ' tall' + (+tall) + ' st' + Math.round(el.scrollTop) + '/' + Math.round(el.scrollHeight - el.clientHeight)); }
+  }
 }, { passive: true });
 addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,textarea,select')) return; // typing in the prayer form
