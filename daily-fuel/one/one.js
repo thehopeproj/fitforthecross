@@ -50,6 +50,7 @@
         '<p class="fine">One email each morning, plus a few extras from Coach Trey. Free. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>' +
         '<button class="wa" data-a="again">Watch again</button>' +
         '<p class="proto">Prototype: nothing is sent.</p>' +
+        '<p class="fine err" hidden>That didn\u2019t go through. Please check your email address and try again.</p>' +
       '</div>' +
       '<div class="lay" id="o1done">' +
         '<div class="yi">You’re in.</div><div class="dr"></div>' +
@@ -225,17 +226,26 @@
   // leaving the tab pauses it with the pill showing
   document.addEventListener('visibilitychange', () => { if (document.hidden && O.classList.contains('on') && !V.paused && !atForm) { V.pause(); ctl(true); } });
 
-  /* ---------- the form (PROTOTYPE: validates, posts nothing) ---------- */
+  /* ---------- the form: LIVE (data-live="1" + signup.js) posts to Mailchimp, method first_session; otherwise a prototype that sends nothing ---------- */
+  const LIVE = ME.dataset.live === '1' && window.FFTCSignup;
+  if (LIVE) { const p = $('.proto'); if (p) p.remove(); }
+  let sending = false;
   $('form').addEventListener('submit', e => {
     e.preventDefault();
-    const n = $('#o1n'), m = $('#o1e');
+    if (sending) return;
+    const n = $('#o1n'), m = $('#o1e'), b = $('form .btn'), er = $('.err');
     const okN = n.value.trim().length > 0, okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());
     n.classList.toggle('bad', !okN); m.classList.toggle('bad', !okE);
     if (!okN) return n.focus();
     if (!okE) return m.focus();
     document.activeElement && document.activeElement.blur();
-    signed = true; O.classList.add('signed'); FORM.classList.remove('on'); DONE.classList.add('on');
-    ev('signup_prototype', {}); // nothing is sent anywhere
+    const ok = () => { signed = true; O.classList.add('signed'); FORM.classList.remove('on'); DONE.classList.add('on'); };
+    if (!LIVE) { ok(); ev('signup_prototype', {}); return; }
+    sending = true; b.disabled = true; b.style.opacity = '.6'; er.hidden = true;
+    FFTCSignup.send(n.value.trim(), m.value.trim(), 'first_session').then(good => {
+      sending = false; b.disabled = false; b.style.opacity = '';
+      if (good) ok(); else er.hidden = false;
+    });
   });
 
   /* ---------- wiring ---------- */

@@ -4,10 +4,18 @@
 <meta name="description" content="Nutrition for your soul. A free daily devotional you do, not just read. Try a fuel session now, no sign-up needed.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="/images/icons/favicon.png">
+<meta property="og:title" content="A daily devotional you do, not just read · DAILY FUEL">
+<meta property="og:description" content="Nutrition for your soul. A free daily devotional you do, not just read. Try a fuel session now, no sign-up needed.">
+<meta property="og:image" content="https://fitforthecross.com/home-preview/hero.jpg">
+<script>/* keep subscriber IDs out of Google tags and shared links */(function(){try{var u=new URL(location.href),k=0;["mc_eid","m"].forEach(function(p){if(u.searchParams.has(p)){u.searchParams.delete(p);k=1}});if(k)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4GXCXXJYKB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4GXCXXJYKB');gtag('config','AW-16954441745');</script>
+<link rel="preload" href="/daily-fuel/guided/nh-500.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="/daily-fuel/guided/ls-800.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-@font-face{font-family:LS;src:url(/daily-fuel/guided/ls-800.ttf);font-weight:800}
-@font-face{font-family:Body;src:url(/daily-fuel/guided/nh-500.otf);font-weight:500}
-@font-face{font-family:Body;src:url(/daily-fuel/guided/nh-700.otf);font-weight:700}
+@font-face{font-family:LS;src:url(/daily-fuel/guided/ls-800.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:Body;src:url(/daily-fuel/guided/nh-500.otf);font-weight:500;font-display:swap}
+@font-face{font-family:Body;src:url(/daily-fuel/guided/nh-700.otf);font-weight:700;font-display:swap}
 :root{--ink:#141211;--ink2:#292727;--cr:#f1efe6;--cr2:#e8e4d8;--or:#FF5300;--mut:rgba(241,239,230,.72)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -115,10 +123,123 @@ footer img{height:16px;margin-bottom:12px;display:block}
  .close form .btn,.close .done .btn{width:100%}
  .close .first{grid-column:1}
 }
+
+
+/* phone: the session preview plays in "How it works" when it scrolls into view */
+.mpv{position:relative;display:block;width:82%;max-width:340px;aspect-ratio:9/16;margin:18px auto 8px;border-radius:22px;overflow:hidden;background:#0d0c0c;box-shadow:0 20px 44px rgba(20,18,17,.3)}
+.mpv .f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0}
+.mpv .f1{opacity:1}
+.mpv.go .f{animation:fin .7s ease forwards}.mpv.go .f1{animation:none}
+.mpv.go .f2{animation-delay:2.2s}.mpv.go .f3{animation-delay:4.2s}.mpv.go .f4{animation-delay:6.2s}.mpv.go .f5{animation-delay:8.2s}
+.mpv .pbtn{position:absolute;left:6%;right:6%;bottom:4%;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--or);color:#fff;font:700 13px Body;letter-spacing:1.5px;text-transform:uppercase;opacity:0}
+.mpv.go .pbtn{animation:fin .6s ease 9.2s forwards}
+@keyframes fin{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mpv .f,.mpv.go .f{animation:none}.mpv .f5,.mpv .pbtn{opacity:1}}
+@media (min-width:1100px){.mpv{display:none}}
+.dk,.sbar{display:none}
+/* phone: alt hero = the player (body.hp) */
+.player{display:none}
+body.hp .hero .bg{background-image:url(s_open.jpg);background-position:center 10%}
+body.hp .why{position:relative;overflow:hidden}
+body.hp .why .wbg{position:absolute;inset:0;background:url(hero.jpg) 40% 30%/cover}
+body.hp .why .wbg:after{content:"";position:absolute;inset:0;background:rgba(20,18,17,.78)}
+body.hp .why .wrap{position:relative}
+.cue{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 24px 0 15px;border-radius:30px;background:rgba(24,20,18,.4);color:#fff;font:700 15px/1 Body;letter-spacing:1.8px;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.cue .cd{width:30px;height:30px;border-radius:50%;background:var(--or);display:grid;place-items:center}.cue svg{width:18px;height:18px;fill:#fff}
+.dk,.sbar{display:none}
+/* ===== COMPUTER, round 2 (Trey 2:19–2:24 PM via APP ROADMAP) ===== */
+@media (min-width:1100px){
+ body{font-size:19px}
+ .wrap{max-width:1280px;padding:0 64px}
+ section{padding:130px 0}
+ h2{font-size:3.6rem;line-height:.93}
+ .eye,.fold .hd{font-size:14px;letter-spacing:3px}
+ .dk{display:block}
+ .sbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:50;height:66px;align-items:center;justify-content:space-between;padding:0 max(64px,calc((100vw - 1280px)/2 + 64px));background:rgba(20,18,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(241,239,230,.1);transform:translateY(-100%);transition:transform .25s}
+ .sbar.on{transform:none}.sbar img{height:18px}.sbar .btn{width:auto;height:44px;padding:0 24px;font-size:13px;border-radius:11px}
+ /* 1 HERO, edge to edge, huge headline on the dark side */
+ .hero{min-height:100vh;padding-bottom:230px}
+ .hero .bg{left:-24%;right:0;width:auto;background-position:30% 28%}
+ .hero .gr{background:linear-gradient(90deg,rgba(20,18,17,0) 30%,rgba(20,18,17,.55) 48%,rgba(20,18,17,.92) 62%)}
+ header{left:64px;top:36px}header img{height:22px}
+ .hero .txt{margin:auto max(64px,calc((100vw - 1280px)/2 + 64px)) auto auto;width:min(600px,44vw);padding-top:60px}
+ h1{font-size:clamp(6rem,8.6vw,9.6rem);line-height:.86}
+ .hero p.s{font-size:1.5rem;line-height:1.36;margin-top:28px;max-width:30ch}
+ .hero .btn{width:360px;height:64px;font-size:16px;margin-top:36px}
+ .lk{font-size:1.05rem;margin-top:18px;text-align:left}
+ /* 2 HOW IT WORKS: the product, big, overlapping the hero */
+ .hiw{padding-top:0}
+ .hiw .wrap{margin-top:-230px;position:relative;z-index:3}
+ .hiw .eye{display:none}
+ body.hp .hiw .eye{display:block}
+ .beats{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:18px}
+ .beats li{grid-template-columns:auto 1fr;gap:14px;align-items:start}
+ .beats .st{grid-column:1/-1;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px rgba(20,18,17,.35);margin-bottom:22px}
+ .beats b{font-size:2.6rem}.beats span{font-size:1.5rem;line-height:1.3}
+ /* 6 COACH: photo runs to the page edge, words beside */
+ .coach{padding:0}
+ .coach .wrap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0!important;align-items:stretch}
+ .coach .ph{height:auto;min-height:760px;border-radius:0;background-position:center 18%}.coach .ph:after{display:none}
+ .coach .wrap>div:last-child{padding:120px max(64px,calc((100vw - 1280px)/2 + 64px)) 120px 80px!important;display:flex;flex-direction:column;justify-content:center}
+ .coach p{font-size:1.55rem;line-height:1.45;margin-top:24px;max-width:30ch}
+ .sig{font-size:1.1rem}
+ .figs{display:flex;gap:64px;margin-top:44px;padding-top:30px;border-top:1px solid rgba(241,239,230,.18)}
+ .figs span{display:block;font-size:1rem;color:var(--mut);margin-bottom:10px}.figs b{display:block;font:800 4.4rem/1 LS;color:var(--or)}
+ /* 3 QUOTES: one centred moment, big type */
+ .qs{grid-template-columns:1fr 1fr;gap:72px;margin-top:56px}
+ blockquote{font-size:2rem;line-height:1.28;padding-left:28px;border-left-width:6px}
+ blockquote cite,.cream blockquote cite{font-size:1.1rem;margin-top:18px}
+ /* 4 WHY: a statement, centred, the biggest type on the page */
+ .why .wrap{max-width:1180px;text-align:center}
+ .why h2{font-size:clamp(5rem,7vw,7.6rem);line-height:.88}
+ .why .wt{max-width:640px;margin:40px auto 0}
+ .why p{font-size:1.5rem}.why .wt p:first-child{margin-top:0}
+ .why .btn{width:360px;margin:40px auto 0}
+ /* 5 FUEL: heading left, cards */
+ .items{gap:28px;margin-top:52px}.item{padding:36px 32px 38px;border-radius:22px}.item .nm{font-size:1.6rem}.item p{font-size:1.2rem;margin-top:14px}
+ .frow{display:flex;align-items:center;justify-content:space-between;margin-top:48px}.frow .free{margin:0;font-size:2.8rem}.frow .btn{margin:0;width:360px}
+ /* 7 GO DEEPER: a narrow reading column */
+ .fold{padding:96px 0}.fold .wrap{max-width:960px}
+ summary{font-size:1.7rem;padding:30px 0}details .bd p{font-size:1.15rem}
+ /* 8 CLOSE: the line across the top, then two paths side by side */
+ .close{padding:140px 0 120px}
+ .cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h h" "b f";column-gap:0;row-gap:56px;max-width:1180px}
+ .cg .first{display:contents}
+ .cg .hungry{grid-area:h;margin:0;font-size:clamp(4rem,5.6vw,6rem);text-align:center}
+ .cg .first .btn{grid-area:b;align-self:center;justify-self:center;width:400px;height:72px;font-size:17px}
+ .cg>div:last-child{grid-area:f;padding-left:72px;border-left:1px solid rgba(241,239,230,.18)}
+ form{margin:0}.close form .btn,.close .done .btn{width:100%}
+ label{font-size:.8rem}input{height:56px;font-size:1.05rem}
+ .fine{font-size:.95rem}
+ footer{font-size:.95rem}footer .wrap{max-width:1280px}
+ /* ALT HERO: the player is the hero (body.hp) */
+ body.hp .hero{padding-bottom:0;min-height:min(100vh,940px)}
+ body.hp .hero .bg,body.hp .hero .gr{display:none}
+ body.hp .hero{background:radial-gradient(70% 90% at 75% 50%,#2a201b 0%,var(--ink) 70%)}
+ body.hp .hero .txt{position:absolute;left:max(64px,calc((100vw - 1280px)/2 + 64px));top:50%;transform:translateY(-50%);margin:0;width:min(600px,42vw);padding:0}
+ body.hp .player{display:block;position:absolute;right:max(90px,calc((100vw - 1280px)/2 + 110px));top:50%;transform:translateY(-50%);height:min(84vh,780px);aspect-ratio:393/852;border-radius:58px;background:#1b1a19;padding:11px;box-shadow:0 0 0 2px #3a3735,0 0 0 3px #0c0b0b,0 50px 100px rgba(0,0,0,.65)}
+ .ph-btn{position:absolute;width:4px;border-radius:2px;background:#3a3735}.ph-btn.a{left:-5px;top:18%;height:5%}.ph-btn.b{left:-5px;top:26%;height:9%}.ph-btn.c{right:-5px;top:24%;height:13%}
+ .scrn{position:relative;display:block;width:100%;height:100%;border-radius:47px;overflow:hidden;background:#0d0c0c}
+ .isl{position:absolute;left:50%;top:2.2%;width:31%;height:3.6%;transform:translateX(-50%);background:#000;border-radius:20px;z-index:3}
+ .scrn .f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fin .7s ease forwards}
+ .scrn .f1{opacity:1;animation:none}.scrn .f2{animation-delay:2.2s}.scrn .f3{animation-delay:4.2s}.scrn .f4{animation-delay:6.2s}.scrn .f5{animation-delay:8.2s}
+ .scrn .pbtn{position:absolute;left:7%;right:7%;bottom:7%;height:7%;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--or);color:#fff;font:700 clamp(13px,1.15vw,16px) Body;letter-spacing:1.6px;text-transform:uppercase;z-index:2;opacity:0;animation:fin .6s ease 9.2s forwards}
+ body.hp .player:hover .pbtn{background:#E64A00}
+ @keyframes fin{to{opacity:1}}
+ @media (prefers-reduced-motion:reduce){.scrn .f{animation:none}.scrn .f5,.scrn .pbtn{opacity:1}}
+ body.hp .hiw .wrap{margin-top:0}
+ body.hp .hiw{padding-top:120px}
+ body.hp .why{padding:170px 0}
+}
+
+.err{color:#ff8a50}
+.btn[disabled]{opacity:.6;cursor:default}
+footer a{color:inherit}
+.soc{display:flex;gap:16px;margin:14px 0 4px}.soc a{display:block;width:22px;height:22px;color:var(--mut)}.soc svg{width:100%;height:100%;fill:currentColor}
 </style>
-<link rel="stylesheet" href="/daily-fuel/one/one.css?v=13ad00a11f">
+<link rel="stylesheet" href="/daily-fuel/one/one.css?v=5d4ca74050">
 </head><body>
-<div class="draft">PREVIEW · NOT LIVE</div>
+<div class="sbar" id="sbar"><img src="wm.png" alt="Fit for the Cross"><a class="btn" href="/start/" data-pos="sbar">Try a fuel session &rarr;</a></div>
 
 <!-- 1 HERO -->
 <div class="hero">
@@ -127,18 +248,22 @@ footer img{height:16px;margin-bottom:12px;display:block}
  <div class="txt">
   <h1>Nutrition for your <em>soul.</em></h1>
   <p class="s">Your body needs fuel every day. So does your soul. DAILY&nbsp;FUEL is how you feed it: a devotional you do, not just read.</p>
-  <a class="btn" href="/start/">Try a fuel session &rarr;</a>
+  <a class="btn" href="/start/" data-pos="hero">Try a fuel session &rarr;</a>
   <span class="lk"><a href="#signup">Or send me tomorrow&rsquo;s fuel</a></span>
  </div>
+ <a class="player" href="/start/" data-pos="hero_phone" aria-label="Try a fuel session"><span class="ph-btn a"></span><span class="ph-btn b"></span><span class="ph-btn c"></span><span class="scrn">
+  <img class="f f1" src="pv_open.jpg" alt="" fetchpriority="high"><img class="f f2" src="pv_n1.jpg" alt=""><img class="f f3" src="pv_n2.jpg" alt=""><img class="f f4" src="pv_n3.jpg" alt=""><img class="f f5" src="pv_fedB.jpg" alt="">
+  <span class="pbtn">Try a fuel session &rarr;</span><span class="isl"></span></span></a>
 </div>
 
 <!-- 2 THREE BEATS -->
-<section class="cream"><div class="wrap">
+<section class="cream hiw"><div class="wrap">
  <div class="eye">How it works</div>
+ <a class="mpv" id="mpv" href="/start/" data-pos="how_it_works" aria-label="Try a fuel session"><img class="f f1" src="pv_open.jpg" alt=""><img class="f f2" src="pv_n1.jpg" alt=""><img class="f f3" src="pv_n2.jpg" alt=""><img class="f f4" src="pv_n3.jpg" alt=""><img class="f f5" src="pv_fedB.jpg" alt=""><span class="pbtn">Try a fuel session &rarr;</span></a>
  <ol class="beats">
-  <li><b>1</b><span>Open today&rsquo;s session. Coach Trey gets you ready.</span></li>
-  <li><b>2</b><span>Then it&rsquo;s just you and God. Praying, giving thanks, sitting with a Bible&nbsp;verse.</span></li>
-  <li><b>3</b><span>Your soul is fed for the&nbsp;day.</span></li>
+  <li><img class="dk st" src="s_open.jpg" alt=""><b>1</b><span>Open today&rsquo;s session. Coach Trey gets you ready.</span></li>
+  <li><img class="dk st" src="s_grat.jpg" alt=""><b>2</b><span>Then it&rsquo;s just you and God. Praying, giving thanks, sitting with a Bible&nbsp;verse.</span></li>
+  <li><img class="dk st" src="s_close.jpg" alt=""><b>3</b><span>Your soul is fed for the&nbsp;day.</span></li>
  </ol>
 </div></section>
 
@@ -149,6 +274,7 @@ footer img{height:16px;margin-bottom:12px;display:block}
   <h2>Who&rsquo;s Coach&nbsp;Trey?</h2>
   <p>I&rsquo;m Trey. I&rsquo;ve been a coach since 2010, and I have a master&rsquo;s in Christian Leadership from Dallas Theological Seminary. I&rsquo;ve shipped more than 200,000 DAILY&nbsp;FUEL sessions, and I&rsquo;d love to send you one.</p>
   <div class="sig">Coach Trey</div>
+  <div class="figs dk"><div><span>Coaching since</span><b>2010</b></div><div><span>DAILY FUEL sessions shipped</span><b>200,000+</b></div></div>
  </div>
 </div></section>
 
@@ -162,11 +288,11 @@ footer img{height:16px;margin-bottom:12px;display:block}
 </div></section>
 
 <!-- 4 WHY -->
-<section class="why"><div class="wrap">
+<section class="why"><div class="wbg"></div><div class="wrap">
  <h2>The problem isn&rsquo;t access. It&rsquo;s&nbsp;structure.</h2>
- <p>You have 24/7, uninterrupted access to God. Access has never been the problem.</p>
+ <div class="wt"><p>You have 24/7, uninterrupted access to God. Access has never been the problem.</p>
  <p>Nobody gets fit by wandering around the gym. You need a plan and a coach. Your soul is no different. DAILY&nbsp;FUEL gives you both.</p>
- <a class="btn" href="/start/">Try a fuel session &rarr;</a>
+ <a class="btn" href="/start/" data-pos="after_structure">Try a fuel session &rarr;</a></div>
 </div></section>
 
 <!-- 5 WHAT ARRIVES -->
@@ -177,8 +303,8 @@ footer img{height:16px;margin-bottom:12px;display:block}
   <div class="item"><div class="nm"><i>Weekly</i> FUEL</div><p>Every Friday, Coach Trey writes to you. One letter to send you into the weekend encouraged.</p></div>
   <div class="item"><div class="nm"><i>Monthly</i> FUEL</div><p>At the start of each month, Coach Trey shows you the plan. One focus, like hope or grace, and a look at what&rsquo;s ahead.</p></div>
  </div>
- <div class="free">All of it. Free.</div>
- <a class="btn" href="/start/">Try a fuel session &rarr;</a>
+ <div class="frow"><div class="free">All of it. Free.</div>
+ <a class="btn" href="/start/" data-pos="after_fuel">Try a fuel session &rarr;</a></div>
 </div></section>
 
 <!-- 7 FOLDED -->
@@ -211,24 +337,24 @@ footer img{height:16px;margin-bottom:12px;display:block}
 </div></section>
 
 <!-- 8 CLOSE -->
-<section class="close" id="signup"><div class="wrap">
+<section class="close" id="signup"><div class="wrap cg">
  <div class="first">
-  <a class="btn" href="/start/" id="try">Try a fuel session &rarr;</a>
+  <a class="btn" href="/start/" data-pos="close">Try a fuel session &rarr;</a>
   <div class="hungry">Your soul will be hungry again tomorrow.</div>
  </div>
  <div>
-  <form id="f" onsubmit="event.preventDefault();this.style.display='none';document.getElementById('done').classList.add('on')">
-   <div><label for="fn">First name</label><input id="fn" autocomplete="given-name"></div>
-   <div><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div>
+  <form id="f" novalidate>
+   <div><label for="fn">First name</label><input id="fn" name="fname" autocomplete="given-name"></div>
+   <div><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email"></div>
    <button class="btn cr" style="margin-top:4px">Send me tomorrow&rsquo;s fuel</button>
    <p class="fine">One email each morning, plus a few extras from Coach Trey. Free. Unsubscribe anytime. <a href="/privacy/">Privacy policy</a></p>
-   <p class="fine" style="margin-top:0">Preview: nothing is sent.</p>
+   <p class="fine err" id="ferr" hidden>That didn&rsquo;t go through. Please check your email address and try again.</p>
   </form>
   <div class="done" id="done">
    <div class="yi">You&rsquo;re in.</div>
    <p>Look for Coach Trey in your inbox tomorrow morning.</p>
    <p>Can&rsquo;t wait? Try a fuel session now.</p>
-   <a class="btn" href="/start/">Try a fuel session &rarr;</a>
+   <a class="btn" href="/start/" data-pos="after_signup">Try a fuel session &rarr;</a>
   </div>
  </div>
 </div></section>
@@ -237,8 +363,20 @@ footer img{height:16px;margin-bottom:12px;display:block}
  <img src="wm.png" alt="Fit for the Cross">
  Fit for the Cross™ · Powered by The Hope Project<br>
  A free ministry of The Hope Project of Austin, a 501(c)(3) nonprofit<br>
- Contact: training@fitforthecross.com · <a href="/privacy/" style="color:inherit">Privacy</a><br><br>
+ Contact: <a href="mailto:training@fitforthecross.com">training@fitforthecross.com</a> · <a href="/privacy/">Privacy</a>
+ <div class="soc"><a href="https://instagram.com/thefitforthecross" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a><a href="https://tiktok.com/@fitforthecross" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.77-.39 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 107.13 6.29V8.69a8.19 8.19 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg></a><a href="https://youtube.com/@fitforthecross" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3 3 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3 3 0 00.5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3 3 0 002.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3 3 0 002.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a></div><br>
  Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.
 </div></footer>
-<script src="/daily-fuel/one/one.js?v=6a5034bb04" data-mode="home" data-id="9271d950fb6d4fa4a382c8f6343cbd6b" data-dur="772.17"></script>
+<script>{const m=document.getElementById('mpv');if(m&&'IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){m.classList.add('go');o.disconnect()}},{threshold:.6});o.observe(m)}else if(m)m.classList.add('go')}{const q=new URLSearchParams(location.search).get('hero');if(window.matchMedia('(min-width:1100px)').matches)document.body.classList.add('hp');}{const b=document.getElementById('sbar'),h=document.querySelector('.hero');if(b&&h&&'IntersectionObserver' in window){new IntersectionObserver(e=>b.classList.toggle('on',!e[0].isIntersecting),{threshold:0}).observe(h)}}</script>
+<script>
+/* GA4: which "Try a fuel session" was used (by position). No personal data. */
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-pos]');if(a&&typeof gtag==='function')gtag('event','try_session',{position:a.dataset.pos});},true);
+/* Real sign-up (Mailchimp, method home_bottom) */
+(function(){var f=document.getElementById('f'),n=document.getElementById('fn'),m=document.getElementById('em'),er=document.getElementById('ferr'),b=f.querySelector('button'),busy=false;
+f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var okN=n.value.trim().length>0,okE=FFTCSignup.okEmail(m.value.trim());
+n.style.borderColor=okN?'':'#FF5300';m.style.borderColor=okE?'':'#FF5300';if(!okN)return n.focus();if(!okE)return m.focus();
+busy=true;b.disabled=true;er.hidden=true;FFTCSignup.send(n.value.trim(),m.value.trim(),'home_bottom').then(function(ok){busy=false;b.disabled=false;if(ok){f.style.display='none';document.getElementById('done').classList.add('on');}else er.hidden=false;});});})();
+</script>
+<script src="/daily-fuel/one/signup.js?v=7ade9bcb83"></script>
+<script src="/daily-fuel/one/one.js?v=d1dadb4ed4" data-mode="home" data-live="1" data-id="9271d950fb6d4fa4a382c8f6343cbd6b" data-dur="772.2"></script>
 </body></html>
