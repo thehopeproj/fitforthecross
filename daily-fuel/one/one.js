@@ -1,0 +1,261 @@
+/* ONE VIDEO first session player (Dec 12).
+   One Stream video: warm-up → Gratitude → wrap-up → closing screen, all timed inside the video (VIDEO 14:30).
+   Page: X, captions, the 5A pill (play/pause, scrub, time, CC), then the sign-up form over the closing frame.
+   Two ways in: the home page (any link to /start/ opens this over the page, sound on the tap)
+   or /start/ itself (arrival screen 7, then the same player).
+   PROTOTYPE: the form posts nothing; no GA4. Time marks only go to the console until the real sign-up is wired. */
+(() => {
+  const ME = document.currentScript;
+  const CFG = {
+    stream: 'https://customer-jjfzxadb1d7p720a.cloudflarestream.com',
+    hls: 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js',
+    id: ME.dataset.id,
+    dur: parseFloat(ME.dataset.dur) || 772.17,
+    base: ME.src.replace(/[^/]*$/, ''),
+    mode: ME.dataset.mode || 'home', // 'home' (over the page) or 'start' (arrival first, X goes home)
+    // v0.19 time marks (VIDEO 14:30), anonymous
+    marks: { warmup_end: 370.73, practice_start: 370.73, chime: 550.73, wrapup_start: 553.23, closing_start: 763.17 }
+  };
+  const DESK = matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches && matchMedia('(hover:hover)').matches;
+  const ev = (name, p) => { try { console.log('[one]', name, p || {}); } catch (e) {} };
+  const IC = {
+    x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>'
+  };
+
+  /* ---------- build the layer ---------- */
+  const O = document.createElement('div');
+  O.className = 'o1';
+  O.setAttribute('role', 'dialog');
+  O.setAttribute('aria-label', 'Your first fuel session');
+  O.innerHTML =
+    '<div class="dimbg" data-a="close"></div>' +
+    '<div class="box">' +
+      '<video playsinline webkit-playsinline preload="none" poster="' + CFG.base + 'poster.jpg"></video>' +
+      '<div class="post" style="background-image:url(' + CFG.base + 'poster.jpg)"></div>' +
+      '<div class="hit" data-a="tap"></div>' +
+      '<button class="snd" data-a="unmute">' + (DESK ? 'Click' : 'Tap') + ' for sound</button>' +
+      '<div class="cap" aria-live="off"><p><span></span></p></div>' +
+      '<div class="pill"><button class="pp" data-a="toggle" aria-label="Pause">' + IC.pause + '</button>' +
+        '<div class="tk" role="slider" aria-label="Position"><b></b></div><span class="rem">0:00 / ' + fmt(CFG.dur) + '</span>' +
+        '<button class="ccb" data-a="cc" aria-label="Captions">CC</button></div>' +
+      '<div class="lay" id="o1form">' +
+        '<h2>Your soul will be hungry again tomorrow.</h2>' +
+        '<form novalidate>' +
+          '<div><label for="o1n">First name</label><input id="o1n" name="fname" autocomplete="given-name"></div>' +
+          '<div><label for="o1e">Email</label><input id="o1e" name="email" type="email" autocomplete="email" inputmode="email"></div>' +
+          '<button class="btn" type="submit" style="margin-top:4px">Send me tomorrow’s fuel</button>' +
+        '</form>' +
+        '<p class="fine">One email each morning, plus a few extras from Coach Trey. Free. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>' +
+        '<button class="wa" data-a="again">Watch again</button>' +
+        '<p class="proto">Prototype: nothing is sent.</p>' +
+      '</div>' +
+      '<div class="lay" id="o1done">' +
+        '<div class="yi">You’re in.</div><div class="dr"></div>' +
+        '<p class="msg">Look for Coach Trey in your inbox tomorrow morning.</p>' +
+        '<button class="btn cr" data-a="done" style="margin-top:28px">Done</button>' +
+      '</div>' +
+    '</div>' +
+    '<button class="x" data-a="close" aria-label="Close">' + IC.x + '</button>';
+  const $ = s => O.querySelector(s);
+  const V = $('video'), POST = $('.post'), PP = $('.pp'), TK = $('.tk'), TB = $('.tk b'), REM = $('.rem'), CCB = $('.ccb'), CAP = $('.cap'), CAPT = $('.cap span');
+  const FORM = $('#o1form'), DONE = $('#o1done');
+  function mount() { if (!O.isConnected) document.body.appendChild(O); }
+
+  function fmt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  const dur = () => (V.duration && isFinite(V.duration)) ? V.duration : CFG.dur;
+
+  /* ---------- video source (Stream HLS; Safari plays it natively) ---------- */
+  const NATIVE = !!V.canPlayType('application/vnd.apple.mpegurl');
+  let hls = null, srcSet = false, hlsP = null;
+  const URL_ = () => CFG.stream + '/' + CFG.id + '/manifest/video.m3u8';
+  function loadHls() { return hlsP || (hlsP = new Promise((ok, no) => { if (window.Hls) return ok(); const s = document.createElement('script'); s.src = CFG.hls; s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
+  function prepare() {
+    if (srcSet || !CFG.id) return Promise.resolve();
+    srcSet = true; mount();
+    V.preload = 'auto';
+    const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('local'); // preview only: Stream plays on fitforthecross.com only
+    if (LOCAL) { V.src = LOCAL; return Promise.resolve(); }
+    if (NATIVE) { V.src = URL_(); return Promise.resolve(); }
+    return loadHls().then(() => {
+      if (!window.Hls || !Hls.isSupported()) { V.src = URL_(); return; }
+      hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
+      hls.on(Hls.Events.ERROR, (_, e) => { if (e.fatal) ev('video_error', { type: e.type }); });
+      hls.loadSource(URL_()); hls.attachMedia(V);
+    }).catch(() => ev('video_error', { type: 'hls_load' }));
+  }
+
+  /* ---------- captions: phones ON, computers OFF, remembered (fftc_cc, shared with GUIDED) ---------- */
+  let CC = !DESK, CAPS = [];
+  try { const c = localStorage.getItem('fftc_cc'); if (c) CC = c !== '0'; } catch (e) {}
+  function vttTime(t) { const p = t.trim().split(':').map(parseFloat); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; }
+  fetch(CFG.base + 'first-session.vtt').then(r => r.ok ? r.text() : '').then(txt => {
+    txt.replace(/\r/g, '').split(/\n\n+/).forEach(b => {
+      const L = b.split('\n'), i = L.findIndex(l => l.includes('-->'));
+      if (i < 0) return;
+      const [a, z] = L[i].split('-->'), text = L.slice(i + 1).join('\n').replace(/<[^>]+>/g, '').trim();
+      if (text) CAPS.push({ a: vttTime(a), z: vttTime(z.trim().split(/\s+/)[0]), text });
+    });
+  }).catch(() => {});
+  function drawCap(t) {
+    const c = CC && CAPS.find(c => t >= c.a && t < c.z), text = c ? c.text : '';
+    if (CAPT.textContent !== text) CAPT.textContent = text;
+    CAP.classList.toggle('on', !!text);
+  }
+  CCB.classList.toggle('on', CC);
+
+  /* ---------- controls: the pill shows while paused, and for 3.5 s after a tap while playing ---------- */
+  let hideT = null;
+  function ctl(on) {
+    clearTimeout(hideT);
+    O.classList.toggle('ctl', on);
+    if (on && !V.paused) hideT = setTimeout(() => O.classList.remove('ctl'), 3500);
+  }
+  function setPP() { PP.innerHTML = V.paused ? IC.play : IC.pause; PP.setAttribute('aria-label', V.paused ? 'Play' : 'Pause'); }
+  function draw() {
+    const t = V.currentTime || 0, d = dur();
+    TB.style.width = Math.min(100, t / d * 100) + '%';
+    REM.textContent = fmt(t) + ' / ' + fmt(d);
+    drawCap(t);
+  }
+
+  /* ---------- play with sound; fall back to muted + TAP FOR SOUND; then to the paused pill ---------- */
+  function play() {
+    POST.classList.add('off');
+    V.muted = false;
+    const p = V.play();
+    if (!p) return;
+    p.then(() => { O.classList.remove('muted'); setPP(); }).catch(() => {
+      V.muted = true;
+      V.play().then(() => { O.classList.add('muted'); setPP(); }).catch(() => { setPP(); ctl(true); });
+    });
+  }
+  function unmute() { V.muted = false; O.classList.remove('muted'); if (V.currentTime < 10) V.currentTime = 0; V.play().catch(() => {}); ev('control', { control: 'unmute' }); }
+
+  /* ---------- the end: the form fades in over the closing frame ---------- */
+  let atForm = false, signed = false;
+  function showForm(how) {
+    if (atForm) return;
+    atForm = true; V.pause(); ctl(false);
+    O.classList.add('form'); O.classList.remove('muted');
+    (signed ? DONE : FORM).classList.add('on');
+    ev('form_shown', { how });
+  }
+  function again() {
+    atForm = false;
+    FORM.classList.remove('on'); DONE.classList.remove('on'); O.classList.remove('form');
+    V.currentTime = 0; play(); ev('control', { control: 'watch_again' });
+  }
+
+  /* ---------- time marks (v0.19, anonymous; console only in the prototype) ---------- */
+  const hit = {};
+  V.addEventListener('timeupdate', () => {
+    draw();
+    const t = V.currentTime;
+    for (const k in CFG.marks) if (!hit[k] && t >= CFG.marks[k] && t < CFG.marks[k] + 5) { hit[k] = 1; ev('mark', { mark: k, captions_on: CC, sound_on: !V.muted }); }
+    if (t >= dur() - 0.35) showForm('end');
+  });
+  V.addEventListener('ended', () => showForm('end'));
+  V.addEventListener('play', setPP);
+  V.addEventListener('pause', setPP);
+  V.addEventListener('loadedmetadata', draw);
+
+  /* ---------- scrub (drag or tap the orange line); scrubbing to the last second = the form ---------- */
+  let drag = false;
+  function seekX(x) {
+    const r = TK.getBoundingClientRect(), d = dur();
+    const to = Math.max(0, Math.min(d, (x - r.left) / r.width * d));
+    TB.style.width = to / d * 100 + '%'; REM.textContent = fmt(to) + ' / ' + fmt(d);
+    return to;
+  }
+  TK.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); drag = true; TK.classList.add('drag'); TK.setPointerCapture(e.pointerId); seekX(e.clientX); clearTimeout(hideT); });
+  TK.addEventListener('pointermove', e => { if (drag) { e.preventDefault(); const to = seekX(e.clientX); if (V.fastSeek) V.fastSeek(Math.min(to, dur() - 0.5)); } });
+  const endDrag = e => {
+    if (!drag) return; drag = false; TK.classList.remove('drag');
+    const to = seekX(e.clientX);
+    ev('control', { control: 'scrub' });
+    if (to >= dur() - 1) { V.currentTime = Math.max(0, dur() - 0.2); showForm('scrub'); return; }
+    V.currentTime = to; ctl(true);
+  };
+  TK.addEventListener('pointerup', endDrag);
+  TK.addEventListener('pointercancel', endDrag);
+
+  /* ---------- open / close ---------- */
+  let opened = false;
+  function open(src) {
+    if (!CFG.id) return false;
+    mount();
+    O.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+    ev(opened ? 'reopen' : 'open', { from: src, at: Math.round(V.currentTime || 0) });
+    opened = true;
+    if (atForm) return true;
+    if (srcSet && (NATIVE || hls || V.src)) play(); // inside the tap, so sound is allowed
+    else prepare().then(play); // not loaded yet (fast tap): Safari attaches at once; Chrome keeps the tap's permission
+    ctl(false);
+    return true;
+  }
+  function close(why) {
+    V.pause();
+    ev('close', { why, at: Math.round(V.currentTime || 0), form: atForm, signed });
+    if (CFG.mode === 'start') { location.href = '/?utm_source=first_session&utm_medium=referral&utm_campaign=front_door&utm_content=' + why; return; }
+    O.classList.remove('on');
+    document.documentElement.style.overflow = '';
+    if (signed) { atForm = false; signed = false; O.classList.remove('signed'); DONE.classList.remove('on'); O.classList.remove('form'); V.currentTime = 0; } // next open starts fresh
+  }
+
+  O.addEventListener('click', e => {
+    const a = e.target.closest('[data-a]'); if (!a) return;
+    switch (a.dataset.a) {
+      case 'tap': if (O.classList.contains('muted')) unmute(); else if (O.classList.contains('ctl') || V.paused) { if (V.paused) play(); else ctl(false); } else ctl(true); break;
+      case 'toggle': if (V.paused) { play(); ctl(true); } else { V.pause(); ctl(true); ev('control', { control: 'pause' }); } break;
+      case 'unmute': unmute(); break;
+      case 'cc': CC = !CC; try { localStorage.setItem('fftc_cc', CC ? '1' : '0'); } catch (_) {} CCB.classList.toggle('on', CC); drawCap(V.currentTime || 0); ctl(true); ev('control', { control: CC ? 'captions_on' : 'captions_off' }); break;
+      case 'again': again(); break;
+      case 'done': close('done'); break;
+      case 'close': if (a.classList.contains('dimbg') && !DESK) break; close('x'); break;
+    }
+  });
+  addEventListener('keydown', e => {
+    if (!O.classList.contains('on') || /INPUT|TEXTAREA/.test(document.activeElement && document.activeElement.tagName)) return;
+    if (e.key === 'Escape') close('x');
+    else if (e.key === ' ' && !atForm) { e.preventDefault(); $('.pp').click(); }
+  });
+  // leaving the tab pauses it with the pill showing
+  document.addEventListener('visibilitychange', () => { if (document.hidden && O.classList.contains('on') && !V.paused && !atForm) { V.pause(); ctl(true); } });
+
+  /* ---------- the form (PROTOTYPE: validates, posts nothing) ---------- */
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('#o1n'), m = $('#o1e');
+    const okN = n.value.trim().length > 0, okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());
+    n.classList.toggle('bad', !okN); m.classList.toggle('bad', !okE);
+    if (!okN) return n.focus();
+    if (!okE) return m.focus();
+    document.activeElement && document.activeElement.blur();
+    signed = true; O.classList.add('signed'); FORM.classList.remove('on'); DONE.classList.add('on');
+    ev('signup_prototype', {}); // nothing is sent anywhere
+  });
+
+  /* ---------- wiring ---------- */
+  if (CFG.mode === 'start') {
+    const A = document.createElement('div');
+    A.className = 'a1';
+    A.innerHTML = '<div class="ph"></div><div class="gr"></div><div class="wm">DAILY FUEL</div>' +
+      '<div class="b"><div class="eyb">Your first fuel session</div><h1>Grateful</h1><div class="tl">God is so good.</div><div class="dr"></div>' +
+      '<button class="btn" id="a1go">Let’s get started →</button></div>';
+    document.body.appendChild(A);
+    prepare(); // load while they read, so the tap starts it with sound
+    A.querySelector('#a1go').addEventListener('click', () => open('arrival'));
+  } else {
+    // home page: every "Try a fuel session" link to /start/ opens the player over the page
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="/start/"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      if (open('home')) e.preventDefault();
+    });
+    const warm = () => setTimeout(prepare, 600); // after the page has shown
+    if (document.readyState === 'complete') warm(); else addEventListener('load', warm);
+  }
+})();
