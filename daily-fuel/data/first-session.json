@@ -18,10 +18,10 @@
    "role": "warmup",
    "video": {
     "provider": "stream",
-    "id": "e82f61b0dabbc975486363db9086a135"
+    "id": "4930cd8ab97b9f0378b9d48b2357c115"
    },
-   "seconds": 227.64,
-   "placeholder": true
+   "seconds": 370.77,
+   "draft_backdrop": true
   },
   {
    "type": "nutrient",
@@ -37,10 +37,10 @@
    "role": "wrapup",
    "video": {
     "provider": "stream",
-    "id": "6e8d9474ef6b66b265bf0e9983269027"
+    "id": "30712b819bd57879bf993b625efe38b1"
    },
-   "seconds": 78.74,
-   "placeholder": true
+   "seconds": 210.37,
+   "draft_backdrop": true
   }
  ],
  "signup": {
