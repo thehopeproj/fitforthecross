@@ -33,3 +33,5 @@
   Content-Disposition: inline; filename="Fit for the Cross.vcf"
 /start/*
   X-Robots-Tag: noindex
+/home-preview/*
+  X-Robots-Tag: noindex

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A daily devotional you do, not just read · DAILY FUEL</title>
+<meta name="description" content="Nutrition for your soul. A free daily devotional you do, not just read. Try a fuel session now, no sign-up needed.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/images/icons/favicon.png">
+<style>
+@font-face{font-family:LS;src:url(/daily-fuel/guided/ls-800.ttf);font-weight:800}
+@font-face{font-family:Body;src:url(/daily-fuel/guided/nh-500.otf);font-weight:500}
+@font-face{font-family:Body;src:url(/daily-fuel/guided/nh-700.otf);font-weight:700}
+:root{--ink:#141211;--ink2:#292727;--cr:#f1efe6;--cr2:#e8e4d8;--or:#FF5300;--mut:rgba(241,239,230,.72)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cr);font:500 17px/1.45 Body,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2{font-family:LS;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:2.55rem;line-height:.92}h1 em{font-style:normal;color:var(--or)}
+h2{font-size:2.05rem;line-height:.95}
+.eye{font:700 11px Body;letter-spacing:2.6px;text-transform:uppercase;color:var(--or)}
+p{text-wrap:pretty}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:var(--or);color:#fff;font:700 15px Body;letter-spacing:1.6px;text-transform:uppercase;text-decoration:none;width:100%;border:0;cursor:pointer}
+.btn:hover{background:#E64A00}
+.rule{height:9px;width:72px;position:relative;border-top:1px dashed currentColor;border-bottom:1px dashed currentColor;opacity:.75;margin-top:22px}.rule:before{content:"";position:absolute;left:0;right:0;top:2px;border-top:3px solid currentColor}
+.cream{background:var(--cr);color:var(--ink2)}
+.cream .eye{color:var(--or)}
+section{padding:64px 0}
+.draft{position:fixed;right:10px;bottom:10px;z-index:99;background:var(--or);color:#fff;font:700 10px Body;letter-spacing:1.6px;padding:4px 8px;border-radius:4px}
+.fpo{text-decoration:underline dotted rgba(255,83,0,.9);text-decoration-thickness:2px;text-underline-offset:4px}
+/* header + hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(hero.jpg) 46% 20%/cover}
+.hero .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,17,.65) 0%,rgba(20,18,17,0) 16%,rgba(20,18,17,0) 36%,rgba(20,18,17,.88) 58%,var(--ink) 70%)}
+header{position:relative;padding:16px 20px}header img{height:19px;display:block}
+.hero .txt{position:relative;margin-top:auto;padding:0 22px 26px}
+.hero p.s{font-size:1.15rem;line-height:1.3;margin-top:12px}
+.hero .btn{margin-top:20px}
+.lk{display:block;text-align:center;font-size:.92rem;margin-top:14px;color:var(--mut)}.lk a{color:inherit;text-underline-offset:3px}
+/* beats */
+.beats{list-style:none;display:grid;gap:26px;margin-top:22px}
+.beats li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.beats b{font:800 1.6rem/1 LS;color:var(--or);padding-top:2px}
+.beats span{font-size:1.2rem;line-height:1.35;font-weight:500}
+.beats strong{display:block;font-weight:700}
+/* quotes */
+.qs{display:grid;gap:18px;margin-top:22px}
+blockquote{border-left:4px solid var(--or);padding:4px 0 4px 18px;font-size:1.25rem;line-height:1.35;font-weight:700}
+.cream blockquote cite{color:#6f6b66}
+blockquote cite{display:block;font:500 .85rem Body;font-style:normal;color:var(--mut);margin-top:10px;letter-spacing:.02em}
+/* why */
+.why p{font-size:1.15rem;margin-top:16px}
+.why .btn,.what .btn{margin-top:28px}
+/* what arrives */
+.items{display:grid;gap:14px;margin-top:24px}
+.item{background:#fff;border-radius:16px;padding:20px 20px 22px;border:1px solid rgba(41,39,39,.08)}
+.item .nm{font:800 1.15rem LS;letter-spacing:.01em;text-transform:uppercase}
+.item .nm i{font-style:normal;color:var(--or)}
+.item p{margin-top:8px;font-size:1.05rem;line-height:1.4}
+.free{font:800 1.6rem LS;text-transform:uppercase;margin-top:26px}
+/* coach */
+.coach{padding:0 0 64px}
+.coach .ph{height:440px;background:url(coach.jpg) center 20%/cover;position:relative}
+.coach .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,17,0) 55%,var(--ink) 98%)}
+.coach p{font-size:1.12rem;line-height:1.45;margin-top:16px}
+.sig{font:800 1rem LS;letter-spacing:.04em;text-transform:uppercase;margin-top:18px}.sig span{display:block;font:500 .85rem Body;letter-spacing:0;text-transform:none;color:var(--mut);margin-top:3px}
+/* folded */
+.fold{padding:40px 0}
+.fold .hd{font:700 11px Body;letter-spacing:2.6px;text-transform:uppercase;color:#6f6b66;margin-bottom:10px}
+details{border-top:1px solid rgba(41,39,39,.18)}details:last-of-type{border-bottom:1px solid rgba(41,39,39,.18)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;font:800 1.2rem/1.05 LS;text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:500 1.8rem/1 Body;color:var(--or);flex:none}
+details[open] summary:after{content:"–"}
+details .bd{padding:0 0 24px}details .bd p{margin-top:12px;font-size:1.02rem}
+details h3{font:800 1rem LS;text-transform:uppercase;margin-top:18px}
+details .n{color:var(--or);font:800 .9rem LS;margin-right:6px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.skills span{border:1.5px solid rgba(41,39,39,.35);border-radius:999px;padding:6px 12px;font:700 .8rem Body;letter-spacing:1.4px;text-transform:uppercase}
+.gal{font-style:italic;margin-top:14px}
+/* close */
+.close{padding:72px 0 56px}
+.close .hungry{font:800 2.1rem/.95 LS;text-transform:uppercase;text-wrap:balance;margin-top:40px}
+form{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+label{display:block;font:700 .7rem Body;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+input{width:100%;height:52px;border-radius:12px;border:1.5px solid rgba(241,239,230,.35);background:rgba(241,239,230,.06);color:var(--cr);font:500 1rem Body;padding:0 14px}
+.btn.cr{background:var(--cr);color:var(--ink)}
+.fine{font-size:.82rem;color:var(--mut);margin-top:12px;line-height:1.45}.fine a{color:inherit}
+.done{display:none}.done.on{display:block}.done .yi{font:800 2.4rem LS;color:var(--or);text-transform:uppercase}
+.done p{font-size:1.15rem;margin-top:14px}.done .btn{margin-top:22px}
+footer{border-top:1px solid rgba(241,239,230,.12);padding:28px 0 60px;font-size:.82rem;color:var(--mut);line-height:1.6}
+footer img{height:16px;margin-bottom:12px;display:block}
+/* computer */
+@media (min-width:900px){
+ body{font-size:18px}
+ section{padding:96px 0}
+ h2{font-size:2.9rem}
+ .hero{flex-direction:row;min-height:min(100vh,860px)}
+ .hero .bg{right:auto;width:60%;background-position:42% 30%}
+ .hero .gr{background:linear-gradient(90deg,rgba(20,18,17,0) 42%,rgba(20,18,17,.9) 57%,var(--ink) 61%)}
+ header{position:absolute;left:40px;top:28px}
+ .hero .txt{margin:auto 6vw auto auto;width:440px;padding:0}
+ h1{font-size:4.2rem}
+ .hero .btn{width:320px}.lk{text-align:left}
+ .btn{width:320px}
+ .beats{grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+ .beats li{grid-template-columns:1fr;gap:12px}.beats span{font-size:1.35rem}.beats b{font-size:2.4rem}
+ .qs{grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
+ .why .wrap{max-width:760px}
+ .items{grid-template-columns:repeat(3,1fr);gap:20px}
+ .coach{padding:96px 0}
+ .coach .wrap{display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:center}
+ .coach .ph{height:520px;border-radius:20px;overflow:hidden}.coach .ph:after{display:none}
+ .fold .wrap{max-width:860px}
+ .close .wrap{display:grid;grid-template-columns:1fr 440px;gap:80px;align-items:start}
+ .close .hungry{margin-top:36px;font-size:3.2rem}
+ form{margin-top:0}
+ .close form .btn,.close .done .btn{width:100%}
+ .close .first{grid-column:1}
+}
+</style></head><body>
+<div class="draft">PREVIEW · NOT LIVE</div>
+
+<!-- 1 HERO -->
+<div class="hero">
+ <div class="bg"></div><div class="gr"></div>
+ <header><img src="wm.png" alt="Fit for the Cross"></header>
+ <div class="txt">
+  <h1>Nutrition for your <em>soul.</em></h1>
+  <p class="s">Your body needs fuel every day. So does your soul. DAILY&nbsp;FUEL is how you feed it: a devotional you do, not just read.</p>
+  <a class="btn" href="/start/">Try a fuel session &rarr;</a>
+  <span class="lk"><a href="#signup">Or send me tomorrow&rsquo;s fuel</a></span>
+ </div>
+</div>
+
+<!-- 2 THREE BEATS -->
+<section class="cream"><div class="wrap">
+ <div class="eye">How it works</div>
+ <ol class="beats">
+  <li><b>1</b><span>Open today&rsquo;s session. Coach Trey gets you ready.</span></li>
+  <li><b>2</b><span>Then it&rsquo;s just you and God. Praying, giving thanks, sitting with a Bible&nbsp;verse.</span></li>
+  <li><b>3</b><span>Your soul is fed for the&nbsp;day.</span></li>
+ </ol>
+</div></section>
+
+<!-- 6 COACH -->
+<section class="coach"><div class="wrap" style="padding:0">
+ <div class="ph" role="img" aria-label="Coach Trey"></div>
+ <div style="padding:4px 22px 0">
+  <h2>Who&rsquo;s Coach&nbsp;Trey?</h2>
+  <p>I&rsquo;m Trey. I&rsquo;ve been a coach since 2010, and I have a master&rsquo;s in Christian Leadership from Dallas Theological Seminary. I&rsquo;ve shipped more than 200,000 DAILY&nbsp;FUEL sessions, and I&rsquo;d love to send you one.</p>
+  <div class="sig">Coach Trey</div>
+ </div>
+</div></section>
+
+<!-- 3 QUOTES -->
+<section class="cream"><div class="wrap">
+ <h2>What it&rsquo;s like.</h2>
+ <div class="qs">
+  <blockquote>&ldquo;It&rsquo;s easy to find, doesn&rsquo;t take too much time, gets you engaged with God, and right to the point. Love it!&rdquo;<cite>Casey, Austin</cite></blockquote>
+  <blockquote>&ldquo;I am trying to find an easy way to share this on social media to give to my friends too.&rdquo;<cite>Jeri Lyn, College Station</cite></blockquote>
+ </div>
+</div></section>
+
+<!-- 4 WHY -->
+<section class="why"><div class="wrap">
+ <h2>The problem isn&rsquo;t access. It&rsquo;s&nbsp;structure.</h2>
+ <p>You have 24/7, uninterrupted access to God. Access has never been the problem.</p>
+ <p>Nobody gets fit by wandering around the gym. You need a plan and a coach. Your soul is no different. DAILY&nbsp;FUEL gives you both.</p>
+ <a class="btn" href="/start/">Try a fuel session &rarr;</a>
+</div></section>
+
+<!-- 5 WHAT ARRIVES -->
+<section class="cream what"><div class="wrap">
+ <h2>Fuel for every day, every week, every&nbsp;month.</h2>
+ <div class="items">
+  <div class="item"><div class="nm"><i>Daily</i> FUEL</div><p>A fresh session in your inbox every morning. About 15 minutes. Open it whenever your day allows.</p></div>
+  <div class="item"><div class="nm"><i>Weekly</i> FUEL</div><p>Every Friday, Coach Trey writes to you. One letter to send you into the weekend encouraged.</p></div>
+  <div class="item"><div class="nm"><i>Monthly</i> FUEL</div><p>At the start of each month, Coach Trey shows you the plan. One focus, like hope or grace, and a look at what&rsquo;s ahead.</p></div>
+ </div>
+ <div class="free">All of it. Free.</div>
+ <a class="btn" href="/start/">Try a fuel session &rarr;</a>
+</div></section>
+
+<!-- 7 FOLDED -->
+<section class="cream fold" style="background:var(--cr2)"><div class="wrap">
+ <div class="hd">Go deeper</div>
+ <details><summary>Spiritual growth is not random.</summary><div class="bd">
+  <p>It follows a process — the same kind of process that produces physical transformation. After years of spiritual training and more than 200,000 sessions shipped to people around the world, we understand what you need for spiritual growth and what it can produce.</p>
+  <h3><span class="n">01</span>Fuel</h3><p>What you put in your body affects what your body can do — and spiritually, the same is true. You need spiritual nutrition, and we deliver that through DAILY FUEL: a structured training session designed to nourish your soul.</p>
+  <h3><span class="n">02</span>Life</h3><p>God has a workout for you every day — and life is the gym. The difficult conversation you didn't see coming. The moment you have to choose patience when frustration is winning. The day you have to find joy even though nothing is going your way. Life is where your spiritual capacity is revealed and refined.</p>
+  <h3><span class="n">03</span>Adaptation</h3><p>The evidence that your spiritual training is working. A gradual, measurable shift in how you respond, who you are becoming, and what your life actually looks like. Adaptations are the first-fruits of the Spirit's transformation.</p>
+  <h3><span class="n">04</span>Transformation</h3><p>When the changes God is doing on the inside become visible on the outside. Transformation is the result of many spiritual training cycles faithfully overseen by the Holy Spirit.</p>
+  <p><strong>You create the conditions. The Spirit does what only He can do.</strong></p>
+ </div></details>
+ <details><summary>Train your soul every day.</summary><div class="bd">
+  <p>At its core, Fit for the Cross™ is all about daily spiritual training — delivered through DAILY FUEL. Drawing on the principles of strength training and the methodology of functional fitness, every DAILY FUEL session is designed to supply the spiritual nourishment you need for the challenges of life.</p>
+  <p>Every morning, a FUEL session lands in your inbox. One day it's Bible study. The next it's prayer, or stillness, or journaling, or worship. These are the same practices the ancient church used.</p>
+  <p>But we mix it up. Because the same exercise repeated the same way produces the same result — and eventually, little or no result at all. Variety prevents the plateau that can lead to a spiritual rut. Plus it keeps it fresh, keeps it fun, and keeps you from having to figure out what you're going to do.</p>
+  <p>Each month follows a training focus that shapes everything — the books of the Bible you study, the verses of the day, and the monthly capstone sessions, which build in duration throughout the month. Think 4 minutes of silence in week one, growing to 12 minutes of silence by week four.</p>
+  <p>That's progressive overload applied to the soul.</p>
+ </div></details>
+ <details><summary>This is what spiritual fitness looks like.</summary><div class="bd">
+  <p>If you want to look like a bodybuilder, you need to train like a bodybuilder. The same is true for any sport. So what does it look like to train for godliness?</p>
+  <p>If you want to look like a follower of Jesus, you need to train like He did. He fasted. He prayed. He went into solitude. He read and memorized Scripture. He worshipped. He did the disciplines.</p>
+  <p>But what people often miss isn't what He did — it's what it produced. The Bible doesn't describe Jesus' shoulders or quads. It describes His kindness, His faithfulness, His love. Scripture calls these the fruits of the Spirit — the visible evidence of a life trained in godliness.</p>
+  <p>At Fit for the Cross™, we call them spiritual skills. Not because they're easy. Because they can be trained. And like any great training program, over time they become proof that something real is happening — that the training is working.</p>
+  <div class="skills"><span>Love</span><span>Joy</span><span>Peace</span><span>Patience</span><span>Kindness</span><span>Goodness</span><span>Faithfulness</span><span>Gentleness</span><span>Self-control</span></div>
+  <p class="gal">&ldquo;But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control.&rdquo; Galatians 5:22–23</p>
+  <p>The world doesn't see your spiritual training. They see the evidence of it.</p>
+ </div></details>
+</div></section>
+
+<!-- 8 CLOSE -->
+<section class="close" id="signup"><div class="wrap">
+ <div class="first">
+  <a class="btn" href="/start/" id="try">Try a fuel session &rarr;</a>
+  <div class="hungry">Your soul will be hungry again tomorrow.</div>
+ </div>
+ <div>
+  <form id="f" onsubmit="event.preventDefault();this.style.display='none';document.getElementById('done').classList.add('on')">
+   <div><label for="fn">First name</label><input id="fn" autocomplete="given-name"></div>
+   <div><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div>
+   <button class="btn cr" style="margin-top:4px">Send me tomorrow&rsquo;s fuel</button>
+   <p class="fine">One email each morning, plus a few extras from Coach Trey. Free. Unsubscribe anytime. <a href="/privacy/">Privacy policy</a></p>
+   <p class="fine" style="margin-top:0">Preview: nothing is sent.</p>
+  </form>
+  <div class="done" id="done">
+   <div class="yi">You&rsquo;re in.</div>
+   <p>Look for Coach Trey in your inbox tomorrow morning.</p>
+   <p>Can&rsquo;t wait? Try a fuel session now.</p>
+   <a class="btn" href="/start/">Try a fuel session &rarr;</a>
+  </div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <img src="wm.png" alt="Fit for the Cross">
+ Fit for the Cross™ · Powered by The Hope Project<br>
+ A free ministry of The Hope Project of Austin, a 501(c)(3) nonprofit<br>
+ Contact: training@fitforthecross.com · <a href="/privacy/" style="color:inherit">Privacy</a><br><br>
+ Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.
+</div></footer>
+</body></html>
