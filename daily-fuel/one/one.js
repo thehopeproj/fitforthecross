@@ -125,7 +125,8 @@
   }
   function setPP() { PP.innerHTML = V.paused ? IC.play : IC.pause; PP.setAttribute('aria-label', V.paused ? 'Play' : 'Pause'); }
   function draw() {
-    const t = V.currentTime || 0, d = dur();
+    if (drag) return; // while dragging, the finger/mouse owns the scrubber (Trey, Dec 13: it was snapping back)
+    const t = pend != null ? pend : (V.currentTime || 0), d = dur();
     TB.style.width = Math.min(100, t / d * 100) + '%';
     REM.textContent = fmt(t) + ' / ' + fmt(d);
     drawCap(t);
@@ -173,7 +174,8 @@
   V.addEventListener('loadedmetadata', draw);
 
   /* ---------- scrub (drag or tap the orange line); scrubbing to the last second = the form ---------- */
-  let drag = false;
+  let drag = false, pend = null; // pend = where a drag let go, until the video has got there
+  V.addEventListener('seeked', () => { pend = null; draw(); });
   function seekX(x) {
     const r = TK.getBoundingClientRect(), d = dur();
     const to = Math.max(0, Math.min(d, (x - r.left) / r.width * d));
@@ -187,7 +189,7 @@
     const to = seekX(e.clientX);
     ev('control', { control: 'scrub' });
     if (to >= dur() - 1) { V.currentTime = Math.max(0, dur() - 0.2); showForm('scrub'); return; }
-    V.currentTime = to; ctl(true);
+    pend = to; V.currentTime = to; ctl(true);
   };
   TK.addEventListener('pointerup', endDrag);
   TK.addEventListener('pointercancel', endDrag);
