@@ -111,11 +111,17 @@
   CCB.classList.toggle('on', CC);
 
   /* ---------- controls: the pill shows while paused, and for 3.5 s after a tap while playing ---------- */
-  let hideT = null;
+  // inside the hero phone (computers): 2 s, and it stays while the mouse is on the pill (Trey, Dec 13)
+  let hideT = null, onPill = false;
   function ctl(on) {
     clearTimeout(hideT);
     O.classList.toggle('ctl', on);
-    if (on && !V.paused) hideT = setTimeout(() => O.classList.remove('ctl'), 3500);
+    if (on && !V.paused && !onPill) hideT = setTimeout(() => O.classList.remove('ctl'), HOST ? 2000 : 3500);
+  }
+  if (HOST) {
+    const P = O.querySelector('.pill');
+    P.addEventListener('mouseenter', () => { onPill = true; if (O.classList.contains('ctl')) clearTimeout(hideT); });
+    P.addEventListener('mouseleave', () => { onPill = false; if (O.classList.contains('ctl')) ctl(true); });
   }
   function setPP() { PP.innerHTML = V.paused ? IC.play : IC.pause; PP.setAttribute('aria-label', V.paused ? 'Play' : 'Pause'); }
   function draw() {
