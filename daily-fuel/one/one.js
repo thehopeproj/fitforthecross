@@ -10,11 +10,11 @@
     stream: 'https://customer-jjfzxadb1d7p720a.cloudflarestream.com',
     hls: 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js',
     id: ME.dataset.id,
-    dur: parseFloat(ME.dataset.dur) || 772.17,
+    dur: parseFloat(ME.dataset.dur) || 766.5,
     base: ME.src.replace(/[^/]*$/, ''),
     mode: ME.dataset.mode || 'home', // 'home' (over the page) or 'start' (arrival first, X goes home)
     // v0.19 time marks (VIDEO 14:30), anonymous
-    marks: { warmup_end: 370.73, practice_start: 370.73, chime: 550.73, wrapup_start: 553.23, closing_start: 763.17 }
+    marks: { warmup_end: 370.4, practice_start: 371.9, chime: 551.9, wrapup_start: 553.7, amen: 764.5, fade_out: 765.5 }
   };
   const DESK = matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches && matchMedia('(hover:hover)').matches;
   // INSIDE THE PHONE (home page, computers, Dec 13): data-inline = the hero phone's screen; the player lives there instead of over the page
