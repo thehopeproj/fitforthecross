@@ -92,7 +92,9 @@
 .o1.inl video,.o1.inl .post{inset:auto;left:0;right:0;top:50%;width:100%;height:auto;aspect-ratio:9/16;transform:translateY(-50%)}
 .o1.inl .x,.o1.inl.form .x{left:4.1%;right:auto;top:3.4%;width:13.2%;height:auto;aspect-ratio:1} /* same spot as GUIDED's X on a 393x852 phone: 16 px left, 29 px down, 52 px (Trey, Dec 13) */
 .o1.inl .x svg{width:42%;height:42%}
-.o1.inl .pill{left:4%;right:4%;bottom:2.2%;height:52px;background:rgba(30,28,27,.95)}
+.o1.inl .pill{left:4%;right:4%;bottom:2%;height:5.4%;min-height:34px;gap:10px;padding:0 8px 0 4px;background:rgba(30,28,27,.95)} /* slimmer, sized with the phone screen so it stays in the strip under the video (Trey, Dec 13) */
+.o1.inl .pp{width:34px;height:34px}.o1.inl .pp svg{width:20px;height:20px}
+.o1.inl .rem{font-size:12px}.o1.inl .ccb{height:22px;min-width:32px;font-size:11px;border-radius:6px}
 .o1.inl .cap{bottom:calc(9% + 14px)}.o1.inl.ctl .cap{transform:none}
 .o1.inl .cap span{font-size:18px}
 .o1.inl .snd{top:calc(9% + 12px)}
