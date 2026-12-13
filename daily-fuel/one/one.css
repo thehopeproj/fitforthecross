@@ -85,3 +85,15 @@
  .a1 h1{font-size:84px}
 }
 .o1 .err{color:#ff8a50}
+/* INSIDE THE PHONE (home page hero on computers, SOCIAL MEDIA 07:12, Dec 13): the layer fills the hero phone's screen */
+.o1.inl{position:absolute;inset:0;z-index:4;border-radius:inherit;overflow:hidden}
+.o1.inl .dimbg{display:none}
+.o1.inl .box{inset:0;left:0;top:0;width:auto;height:auto;transform:none;border-radius:0;box-shadow:none}
+.o1.inl .x,.o1.inl.form .x{left:18px;right:auto;top:48px;width:40px;height:40px}
+.o1.inl .x svg{width:18px;height:18px}
+.o1.inl .pill{left:14px;right:14px;bottom:16px;height:54px}
+.o1.inl .cap{bottom:30px}.o1.inl.ctl .cap{transform:translateY(-62px)}
+.o1.inl .cap span{font-size:19px}
+.o1.inl .snd{top:52px}
+.o1.inl .lay{padding:24% 28px 28px}
+.o1.inl .lay h2{font-size:36px}

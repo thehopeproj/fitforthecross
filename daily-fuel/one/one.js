@@ -17,6 +17,8 @@
     marks: { warmup_end: 370.73, practice_start: 370.73, chime: 550.73, wrapup_start: 553.23, closing_start: 763.17 }
   };
   const DESK = matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches && matchMedia('(hover:hover)').matches;
+  // INSIDE THE PHONE (home page, computers, Dec 13): data-inline = the hero phone's screen; the player lives there instead of over the page
+  const HOST = ME.dataset.inline && matchMedia('(min-width:1100px)').matches ? document.querySelector(ME.dataset.inline) : null;
   const ev = (name, p) => { try { console.log('[one]', name, p || {}); } catch (e) {} };
   const IC = {
     x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -62,7 +64,9 @@
   const $ = s => O.querySelector(s);
   const V = $('video'), POST = $('.post'), PP = $('.pp'), TK = $('.tk'), TB = $('.tk b'), REM = $('.rem'), CCB = $('.ccb'), CAP = $('.cap'), CAPT = $('.cap span');
   const FORM = $('#o1form'), DONE = $('#o1done');
-  function mount() { if (!O.isConnected) document.body.appendChild(O); }
+  if (HOST) O.classList.add('inl');
+  function mount() { if (!O.isConnected) (HOST || document.body).appendChild(O); }
+  const state = () => { document.body.classList.toggle('one-on', O.classList.contains('on')); };
 
   function fmt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   const dur = () => (V.duration && isFinite(V.duration)) ? V.duration : CFG.dur;
@@ -135,10 +139,10 @@
   function unmute() { V.muted = false; O.classList.remove('muted'); if (V.currentTime < 10) V.currentTime = 0; V.play().catch(() => {}); ev('control', { control: 'unmute' }); }
 
   /* ---------- the end: the form fades in over the closing frame ---------- */
-  let atForm = false, signed = false;
+  let atForm = false, signed = false, formHow = '';
   function showForm(how) {
     if (atForm) return;
-    atForm = true; V.pause(); ctl(false);
+    atForm = true; formHow = how; V.pause(); ctl(false);
     O.classList.add('form'); O.classList.remove('muted');
     (signed ? DONE : FORM).classList.add('on');
     ev('form_shown', { how });
@@ -187,8 +191,11 @@
   function open(src) {
     if (!CFG.id) return false;
     mount();
-    O.classList.add('on');
-    document.documentElement.style.overflow = 'hidden';
+    O.classList.add('on'); state();
+    if (HOST) { if (scrollY > 0) scrollTo({ top: 0, behavior: 'smooth' }); } // lower buttons: back up to the hero phone
+    else document.documentElement.style.overflow = 'hidden';
+    if (atForm && formHow === 'button' && !signed) { atForm = false; FORM.classList.remove('on'); O.classList.remove('form'); } // came for the form, now wants the video
+    if (!atForm && V.currentTime >= dur() - 1) V.currentTime = 0;
     ev(opened ? 'reopen' : 'open', { from: src, at: Math.round(V.currentTime || 0) });
     opened = true;
     if (atForm) return true;
@@ -201,8 +208,9 @@
     V.pause();
     ev('close', { why, at: Math.round(V.currentTime || 0), form: atForm, signed });
     if (CFG.mode === 'start') { location.href = '/?utm_source=first_session&utm_medium=referral&utm_campaign=front_door&utm_content=' + why; return; }
-    O.classList.remove('on');
+    O.classList.remove('on'); state();
     document.documentElement.style.overflow = '';
+    if (HOST && atForm && !signed) { atForm = false; FORM.classList.remove('on'); O.classList.remove('form'); } // X on the form = back to the demo
     if (signed) { atForm = false; signed = false; O.classList.remove('signed'); DONE.classList.remove('on'); O.classList.remove('form'); V.currentTime = 0; } // next open starts fresh
   }
 
@@ -218,6 +226,20 @@
       case 'close': if (a.classList.contains('dimbg') && !DESK) break; close('x'); break;
     }
   });
+  // the sign-up form on its own (the cream "Sign up for DAILY FUEL" buttons)
+  function formOnly() {
+    if (!CFG.id) return false;
+    mount(); O.classList.add('on'); state();
+    if (HOST) { if (scrollY > 0) scrollTo({ top: 0, behavior: 'smooth' }); } else document.documentElement.style.overflow = 'hidden';
+    if (!atForm) showForm('button');
+    return true;
+  }
+  window.FFTCOne = { open, form: formOnly };
+  // inside the phone: scrolling the hero out of view pauses it
+  if (HOST && 'IntersectionObserver' in window) {
+    let seen = false;
+    new IntersectionObserver(e => { const v = e[0].isIntersecting; if (seen && !v && O.classList.contains('on') && !V.paused && !atForm) { V.pause(); ctl(true); } seen = v; }, { threshold: .3 }).observe(HOST);
+  }
   addEventListener('keydown', e => {
     if (!O.classList.contains('on') || /INPUT|TEXTAREA/.test(document.activeElement && document.activeElement.tagName)) return;
     if (e.key === 'Escape') close('x');
@@ -264,6 +286,11 @@
       const a = e.target.closest('a[href^="/start/"]');
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       if (open('home')) e.preventDefault();
+    });
+    document.addEventListener('click', e => {
+      const a = e.target.closest('[data-one="form"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      if (formOnly()) e.preventDefault();
     });
     const warm = () => setTimeout(prepare, 600); // after the page has shown
     if (document.readyState === 'complete') warm(); else addEventListener('load', warm);
