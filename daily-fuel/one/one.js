@@ -235,6 +235,8 @@
     return true;
   }
   window.FFTCOne = { open, form: formOnly };
+  // inside the phone: moving the mouse over it brings the pill up
+  if (HOST) O.addEventListener('mousemove', () => { if (O.classList.contains('on') && !atForm) ctl(true); });
   // inside the phone: scrolling the hero out of view pauses it
   if (HOST && 'IntersectionObserver' in window) {
     let seen = false;
