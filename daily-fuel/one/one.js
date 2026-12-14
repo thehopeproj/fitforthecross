@@ -92,8 +92,8 @@
     }).catch(() => ev('video_error', { type: 'hls_load' }));
   }
 
-  /* ---------- captions: phones ON, computers OFF, remembered (fftc_cc, shared with GUIDED) ---------- */
-  let CC = !DESK, CAPS = [];
+  /* ---------- captions: ON by default everywhere, remembered (fftc_cc, shared with GUIDED) ---------- */
+  let CC = true, CAPS = [];
   try { const c = localStorage.getItem('fftc_cc'); if (c) CC = c !== '0'; } catch (e) {}
   function vttTime(t) { const p = t.trim().split(':').map(parseFloat); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; }
   fetch(CFG.base + 'first-session.vtt').then(r => r.ok ? r.text() : '').then(txt => {
