@@ -86,11 +86,17 @@ window.FFTCSignup = (() => {
      After step 1 the form is hidden and a .nx block takes its place (data-stage ask|done);
      every mounted form on the page follows along, so the hero, bar and bottom always agree. */
   const boxes = [];
+  const BAD = 'Please enter a valid email address.';
+  // default look, so every page that mounts a form shows it; pages can restyle .vmsg
+  const css = document.createElement('style');
+  css.textContent = '.vmsg{margin-top:10px;font-weight:700;font-size:15px;line-height:1.35;color:#FF5300}.vmsg[hidden]{display:none!important}form.bad input[type=email]{border-color:#FF5300!important}';
+  document.head.appendChild(css);
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MSG = 'Look for Coach Trey in your inbox tomorrow morning.';
   function render(box, stage, fname) {
     box.form.hidden = true;
     if (box.err) box.err.hidden = true;
+    if (box.vm) box.vm.hidden = true;
     let nx = box.nx;
     if (!nx) { nx = box.nx = document.createElement('div'); nx.className = 'nx'; box.form.after(nx); }
     nx.dataset.stage = stage;
@@ -112,17 +118,26 @@ window.FFTCSignup = (() => {
     const box = { form, err: o.err, onstage: o.onstage };
     boxes.push(box);
     const m = form.querySelector('input[type=email]'), b = form.querySelector('button');
+    // a bad or empty email: orange border + one message (Trey, Dec 14 2:38 PM). "That didn't go through" stays for failed sends only.
+    let vm = o.vmsg;
+    if (!vm) { vm = document.createElement('p'); vm.className = 'vmsg'; form.after(vm); }
+    vm.id = vm.id || 'vm' + boxes.length; vm.hidden = true; vm.setAttribute('role', 'alert');
+    vm.textContent = BAD; box.vm = vm;
+    m.setAttribute('aria-describedby', vm.id);
+    const bad = on => { form.classList.toggle('bad', on); m.setAttribute('aria-invalid', on ? 'true' : 'false'); vm.hidden = !on; if (on && box.err) box.err.hidden = true; };
+    m.addEventListener('input', () => { if (form.classList.contains('bad')) bad(false); });
     let busy = false;
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (busy) return;
       const v = m.value.trim();
-      if (!okEmail(v)) { form.classList.add('bad'); m.focus(); return; }
-      form.classList.remove('bad');
+      if (!okEmail(v)) { bad(true); m.focus(); return; }
+      bad(false);
       busy = true; b.disabled = true; if (box.err) box.err.hidden = true;
       const r = await join(v, o.method);
       busy = false; b.disabled = false;
       if (r === 'ok') { const f = box.nx && box.nx.querySelector('input'); if (f) f.focus({ preventScroll: true }); }
+      else if (r === 'bad') { bad(true); m.focus(); }
       else if (box.err) box.err.hidden = false;
     });
   }

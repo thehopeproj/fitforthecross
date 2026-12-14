@@ -371,6 +371,75 @@ footer a{color:inherit}
  /* one headline size across the page (consultant: 72 / 64 / 100.8 / 57.6 before) */
  body.hp section h2,body.hp .hiw h2.dk,body.hp .why h2,body.hp .coach h2{font-size:64px;line-height:.92}
 }
+/* phones keep their look for the new desktop-only bits */
+.fold{background:var(--cr2)}.free em{font-style:normal}.what .hb2,.close .or,.close .tc{display:none}
+.btn.cr:hover,.nx-f button:hover{background:#fff}
+footer a:hover,.soc a:hover{color:var(--cr)}
+@media (min-width:1100px){
+ /* ===== WHAT YOU GET (SOCIAL MEDIA 2:35 PM, Trey 1:54 Dec 14) ===== */
+ body.hp .what{padding:0}
+ body.hp .what .wrap{max-width:1280px;padding:120px 80px}
+ body.hp .what .eb,body.hp .fold .hd{color:#B83A00;margin-bottom:18px}body.hp .what .eb:before,body.hp .fold .hd:before{background:#B83A00}
+ body.hp .what h2{max-width:1100px}
+ body.hp .items{grid-template-columns:1.45fr 1fr 1fr;gap:28px;margin-top:56px}
+ body.hp .item{border:1px solid rgba(20,18,17,.12);border-radius:20px;padding:34px 32px 38px}
+ body.hp .item .nm{font-size:30px}body.hp .item .nm i{color:#B83A00}body.hp .item p{font:500 19px/1.48 Body;margin-top:16px}
+ body.hp .item.lead{background:#141211;border-color:#141211;color:var(--cr);padding:40px 40px 44px}
+ body.hp .item.lead .nm{font-size:36px}body.hp .item.lead .nm i{color:var(--or)}body.hp .item.lead p{font-size:22px;color:rgba(241,239,230,.92);max-width:28ch}
+ body.hp .frow{margin-top:56px}body.hp .frow .free{font:800 64px/1 LS;text-transform:uppercase}body.hp .frow .free em{color:#B83A00}
+ body.hp .what .mb{display:none}
+ body.hp .what .hb2{display:inline-flex;gap:14px;width:auto;height:64px;padding:0 32px;margin:0;font-size:19px;letter-spacing:1.2px;box-shadow:0 10px 30px rgba(255,83,0,.22)}
+ /* ===== GO DEEPER ===== */
+ body.hp .fold{padding:0;background:var(--cr);border-top:1px solid rgba(20,18,17,.14)}
+ body.hp .fold .wrap{max-width:1280px;padding:96px 80px 120px}
+ body.hp .fold .hd{display:flex;align-items:center;gap:16px;font:700 13px Body;letter-spacing:2.8px}body.hp .fold .hd:before{content:"";width:36px;height:2px}
+ body.hp details{border-top:1px solid rgba(20,18,17,.14)}body.hp details:last-of-type{border-bottom:1px solid rgba(20,18,17,.14)}
+ body.hp summary{font:800 26px/1.05 LS;padding:28px 0}
+ body.hp summary:after{content:"";width:24px;height:24px;background:linear-gradient(#B83A00,#B83A00) center/24px 2.5px no-repeat,linear-gradient(#B83A00,#B83A00) center/2.5px 24px no-repeat}
+ body.hp details[open] summary:after{content:"";background:linear-gradient(#B83A00,#B83A00) center/24px 2.5px no-repeat}
+ body.hp details .bd{max-width:720px;padding:4px 0 48px}body.hp details .bd p{font:500 19px/1.55 Body;margin-top:16px}body.hp details .bd p:first-child{margin-top:0}
+ body.hp details h3{position:relative;font:800 30px/1 LS;margin-top:36px;padding:6px 0 0 104px}
+ body.hp details .n{position:absolute;left:0;top:0;margin:0;font:800 56px/.9 LS;color:#B83A00}
+ body.hp details h3+p{padding-left:104px;margin-top:10px!important}
+ body.hp details h3~p:last-child{margin-top:32px}
+ /* ===== CLOSE (SOCIAL MEDIA 2:58 PM, version B, Trey 2:43/2:45 Dec 14): sign-up left, OR, Try right ===== */
+ body.hp .close{padding:0}
+ body.hp .close .wrap.cg{max-width:1280px;padding:120px 80px;grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr);grid-template-areas:"h h h" "f o t";column-gap:0;row-gap:64px;align-items:start}
+ body.hp .cg .hg{grid-area:h;font:800 64px/.92 LS;text-transform:uppercase;text-align:left}
+ body.hp .cg .hungry,body.hp .cg .first .btn,body.hp .close .done{display:none!important}
+ body.hp .cg>div:nth-of-type(2){grid-area:f;padding:0;border:0;min-height:var(--clh,290px)}
+ body.hp .close label{font:700 13px Body;letter-spacing:2.4px;margin-bottom:10px}
+ body.hp .close input{height:64px;border:1.5px solid rgba(241,239,230,.55);border-radius:14px;background:rgba(241,239,230,.05);padding:0 20px;font:500 18px Body}
+ body.hp .close input::placeholder{color:rgba(241,239,230,.55)}
+ body.hp .close form.bad input[type=email]{border-color:var(--or)!important}
+ body.hp .close .vmsg{margin-top:10px;font:700 15px Body;color:var(--or)}
+ body.hp .close form .btn{height:64px;margin-top:14px!important;background:var(--or);color:#141211;font-size:17px;letter-spacing:1.4px;box-shadow:0 10px 30px rgba(255,83,0,.2)}
+ body.hp .close form .btn:hover{background:#E64A00}
+ body.hp .close .fine{margin-top:14px;font:500 15px/1.5 Body}
+ body.hp .close .nx-q{font:500 20px Body;margin-bottom:12px}
+ body.hp .close .nx-f{margin:0}body.hp .close .nx-f input{border-color:rgba(241,239,230,.8)}
+ body.hp .close .nx-f button{width:100%;height:64px;margin-top:14px;font-size:17px;letter-spacing:1.4px}
+ body.hp .close .nx-m{margin-top:14px;font:500 16px/1.5 Body;color:rgba(241,239,230,.85)}
+ body.hp .close .cw{font:800 40px/1 LS;text-transform:uppercase;color:var(--cr)}body.hp .close .cw em{font-style:normal;color:var(--or)}
+ body.hp .close .dr{width:64px;height:8px;margin:16px 0 4px;border-top:1px dashed rgba(241,239,230,.8);border-bottom:1px dashed rgba(241,239,230,.8);position:relative}body.hp .close .dr:after{content:"";position:absolute;left:0;right:0;top:1.5px;border-top:2.5px solid var(--cr)}
+ body.hp .close .cw~.nx-m{font-size:20px;line-height:1.45;color:rgba(241,239,230,.92)}
+ body.hp .close .or{display:block;grid-area:o;position:relative;align-self:stretch;min-height:var(--clh,290px)}
+ body.hp .close .or:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(241,239,230,.16)}
+ body.hp .close .or span{position:absolute;left:50%;top:59px;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--ink);border:1px solid rgba(241,239,230,.3);display:grid;place-items:center;font:700 12px Body;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}
+ body.hp .close .tc{display:block;grid-area:t;padding:25px 0 0;border:0}body.hp .close #f,body.hp .close .nx{max-width:none;width:100%}
+ body.hp .close .tc .btn{display:inline-flex;gap:14px;width:auto;height:64px;padding:0 32px;font-size:19px;letter-spacing:1.2px}
+ body.hp .close .tc .free{margin-top:16px;gap:12px}body.hp .close .tc .free b{font-size:30px}body.hp .close .tc .free span{font-size:18px}
+ /* the bar's bad-email message hangs under the bar */
+ .sbar .sb{position:relative}.sbar .vmsg{position:absolute;left:0;top:calc(100% + 12px);margin:0;padding:8px 14px;border-radius:10px;background:#141211;border:1px solid rgba(255,83,0,.5);font:700 14px Body;white-space:nowrap}
+ body.hp .hfw .vmsg{font:700 15px Body}
+ /* ===== FOOTER (APP ROADMAP 2:45 PM, all six) ===== */
+ body.hp footer{border-top:1px solid rgba(241,239,230,.24);padding:48px 0 64px;font-size:15px;line-height:1.65}
+ body.hp footer .wrap{max-width:1280px;padding:0 80px}
+ body.hp footer img{height:22px;width:auto;margin-bottom:14px}
+ body.hp footer a{text-decoration:underline;text-underline-offset:3px}
+ body.hp .soc{gap:4px;margin:10px 0 0 -10px}body.hp .soc a{width:44px;height:44px;display:grid;place-items:center;text-decoration:none}body.hp .soc svg{width:24px;height:24px}
+ body.hp footer .niv{max-width:760px;font-size:14px;line-height:1.6;margin-top:14px}
+}
 </style>
 <link rel="stylesheet" href="/daily-fuel/one/one.css?v=e2dd5ace62">
 </head><body>
@@ -457,18 +526,20 @@ footer a{color:inherit}
 
 <!-- 5 WHAT ARRIVES -->
 <section class="cream what"><div class="wrap">
+ <div class="eb dk">What you get</div>
  <h2>Fuel for every day, every week, every&nbsp;month.</h2>
  <div class="items">
-  <div class="item"><div class="nm"><i>Daily</i> FUEL</div><p>A fresh session in your inbox every morning. About 15 minutes. Open it whenever your day allows.</p></div>
+  <div class="item lead"><div class="nm"><i>Daily</i> FUEL</div><p>A fresh session in your inbox every morning. About 15 minutes. Open it whenever your day allows.</p></div>
   <div class="item"><div class="nm"><i>Weekly</i> FUEL</div><p>Every Friday, Coach Trey writes to you. One letter to send you into the weekend encouraged.</p></div>
   <div class="item"><div class="nm"><i>Monthly</i> FUEL</div><p>At the start of each month, Coach Trey shows you the plan. One focus, like hope or grace, and a look at what&rsquo;s ahead.</p></div>
  </div>
- <div class="frow"><div class="free">All of it. Free.</div>
- <a class="btn" href="/start/" data-pos="after_fuel">Try a fuel session &rarr;</a></div>
+ <div class="frow"><div class="free">All of it. <em>Free.</em></div>
+ <a class="btn mb" href="/start/" data-pos="after_fuel">Try a fuel session &rarr;</a>
+ <a class="btn hb2" href="/start/" data-pos="after_fuel"><span class="pl"></span>Try a fuel session</a></div>
 </div></section>
 
 <!-- 7 FOLDED -->
-<section class="cream fold" style="background:var(--cr2)"><div class="wrap">
+<section class="cream fold"><div class="wrap">
  <div class="hd">Go deeper</div>
  <details><summary>Spiritual growth is not random.</summary><div class="bd">
   <p>It follows a process — the same kind of process that produces physical transformation. After years of spiritual training and more than 200,000 sessions shipped to people around the world, we understand what you need for spiritual growth and what it can produce.</p>
@@ -498,13 +569,15 @@ footer a{color:inherit}
 
 <!-- 8 CLOSE -->
 <section class="close" id="signup"><div class="wrap cg">
+ <h2 class="hg dk">Your soul will be hungry<br>again tomorrow.</h2>
  <div class="first">
   <a class="btn" href="/start/" data-pos="close">Try a fuel session &rarr;</a>
   <div class="hungry">Your soul will be hungry again tomorrow.</div>
  </div>
  <div>
   <form id="f" novalidate>
-   <div><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email"></div>
+   <div><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address"></div>
+   <p class="vmsg" id="fvm" hidden></p>
    <button class="btn cr" style="margin-top:4px">Sign up for DAILY&nbsp;FUEL</button>
    <p class="fine">One email each morning, plus a few extras from Coach Trey. Free. Unsubscribe anytime. <a href="/privacy/">Privacy policy</a></p>
    <p class="fine err" id="ferr" hidden>That didn&rsquo;t go through. Please check your email address and try again.</p>
@@ -513,6 +586,8 @@ footer a{color:inherit}
    <a class="btn" href="/start/" data-pos="after_signup">Try a fuel session &rarr;</a>
   </div>
  </div>
+ <div class="or dk" aria-hidden="true"><span>or</span></div>
+ <div class="tc dk"><a class="btn cr" href="/start/" data-pos="close"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -521,19 +596,23 @@ footer a{color:inherit}
  A free ministry of The Hope Project of Austin, a 501(c)(3) nonprofit<br>
  Contact: <a href="mailto:training@fitforthecross.com">training@fitforthecross.com</a> · <a href="/privacy/">Privacy</a>
  <div class="soc"><a href="https://instagram.com/thefitforthecross" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a><a href="https://tiktok.com/@fitforthecross" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.77-.39 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 107.13 6.29V8.69a8.19 8.19 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg></a><a href="https://youtube.com/@fitforthecross" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3 3 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3 3 0 00.5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3 3 0 002.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3 3 0 002.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a></div><br>
- Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.
+ <p class="niv">Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>
 </div></footer>
 <script>{const m=document.getElementById('mpv');if(m&&'IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){m.classList.add('go');o.disconnect()}},{threshold:.6});o.observe(m)}else if(m)m.classList.add('go')}{const q=new URLSearchParams(location.search).get('hero');if(window.matchMedia('(min-width:1100px)').matches)document.body.classList.add('hp');}{const b=document.getElementById('sbar'),h=document.querySelector('.hero');if(b&&h&&'IntersectionObserver' in window){new IntersectionObserver(e=>b.classList.toggle('on',!e[0].isIntersecting),{threshold:0}).observe(h)}}</script>
 <script>
 /* GA4: which "Try a fuel session" was used (by position). No personal data. */
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-pos]');if(a&&typeof gtag==='function')gtag('event','try_session',{position:a.dataset.pos});},true);
 </script>
-<script src="/daily-fuel/one/signup.js?v=6cebebd493"></script>
+<script src="/daily-fuel/one/signup.js?v=869980b56a"></script>
 <script src="/daily-fuel/one/one.js?v=16691b8567" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
 <script>
 /* Sign-up, one field everywhere (Dec 14): hero, slim bar, bottom. signup.js handles Mailchimp, the name step and GA4 (sign_up / name_given by method; no personal data). */
 FFTCSignup.mount(document.getElementById('hf'),{method:'home_hero',err:document.getElementById('hfm')});
 FFTCSignup.mount(document.getElementById('bf'),{method:'home_bar'});
-FFTCSignup.mount(document.getElementById('f'),{method:'home_bottom',err:document.getElementById('ferr'),onstage:function(st){if(st==='done')document.getElementById('done').classList.add('on')}});
+FFTCSignup.mount(document.getElementById('f'),{method:'home_bottom',err:document.getElementById('ferr'),vmsg:document.getElementById('fvm'),onstage:function(st,nx,fn){if(st!=='done')return;document.getElementById('done').classList.add('on');
+ /* computers: the close's welcome as the mock (League Spartan, name in orange, double rule) */
+ if(document.body.classList.contains('hp')){var e=document.createElement('em');e.textContent=fn?fn+'.':'DAILY\u00a0FUEL.';nx.innerHTML='<div class="cw">'+(fn?'Welcome, ':'Welcome to ')+'</div><div class="dr"></div><p class="nx-m">Look for Coach Trey in your inbox tomorrow morning.</p>';nx.firstChild.appendChild(e)}}});
+/* GA4: each "Go deeper" row opened, once per row per page view. Anonymous. */
+document.querySelectorAll('.fold details').forEach(function(d,i){var s=0;d.addEventListener('toggle',function(){if(d.open&&!s){s=1;if(typeof gtag==='function')gtag('event','go_deeper_open',{row:i+1})}})});
 </script>
 </body></html>
