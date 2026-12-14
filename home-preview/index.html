@@ -303,6 +303,37 @@ body.hp .why .wrap{position:relative}
 .btn[disabled]{opacity:.6;cursor:default}
 footer a{color:inherit}
 .soc{display:flex;gap:16px;margin:14px 0 4px}.soc a{display:block;width:22px;height:22px;color:var(--mut)}.soc svg{width:100%;height:100%;fill:currentColor}
+@media (min-width:1100px){
+ /* ===== HOW IT WORKS, three phones (SOCIAL MEDIA 12:38, Trey 12:36 Dec 14) ===== */
+ body.hp .hiw .wrap{padding:0 80px}
+ body.hp .hiw .eye,body.hp .hiw .beats{display:none}
+ .hiw h2.dk{font-size:clamp(56px,5vw,76px);line-height:.9;color:var(--ink)}
+ .hw3.dk{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px;list-style:none}
+ .hw3 li{display:flex;flex-direction:column;align-items:center}.hw3 li:first-child{align-items:flex-start}.hw3 li:last-child{align-items:flex-end}
+ .sph{display:block;position:relative;width:290px;height:calc(290px * 19.5 / 9);border-radius:15%/7%;padding:2.6%;background:#050505;box-shadow:0 0 0 2px #1d1c1b,0 0 0 3px #3a3836,0 0 0 4px #121111,0 0 0 5px #050505,0 34px 60px rgba(20,18,17,.28),0 10px 22px rgba(20,18,17,.18);transition:transform .2s}
+ .sph:hover{transform:translateY(-4px)}.sph:focus-visible{outline:3px solid var(--or);outline-offset:8px}
+ .sph i.bt{position:absolute;width:3px;background:linear-gradient(90deg,#141312,#3a3836);border-radius:2px}
+ .sph .b1{left:-7px;top:19%;height:4%}.sph .b2{left:-7px;top:25.5%;height:7.5%}.sph .b3{left:-7px;top:34.5%;height:7.5%}.sph .b4{right:-7px;top:28%;height:11%;background:linear-gradient(270deg,#141312,#3a3836)}
+ .sph .hsc{display:block}.sph .isl{display:block}.sph .hsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .hw3 .cap{display:flex;gap:14px;align-items:flex-start;width:290px;margin-top:34px}
+ .hw3 .cap b{font:800 44px/.8 LS;color:#B83A00;flex:none;width:30px}
+ .hw3 .cap span{font:500 20px/1.36 Body;color:var(--ink);text-wrap:pretty}
+ .hwc.dk{display:flex;flex-direction:column;align-items:center;margin-top:70px}
+ .hwc .btn{display:inline-flex;gap:14px;width:auto;height:64px;padding:0 34px;font-size:19px;letter-spacing:1.2px;box-shadow:0 10px 30px rgba(255,83,0,.25)}
+ .hwc .free{margin-top:16px;gap:12px}.hwc .free b{font-size:30px;color:#B83A00}.hwc .free span{font-size:18px;color:#3a3633}
+ /* ===== COACH PROOF BLOCK (SOCIAL MEDIA 12:55, Trey 12:50–12:53 Dec 14) ===== */
+ body.hp .coach .ph{background:url(coach-action.jpg) 38% 30%/cover}
+ body.hp .coach .wrap>div:last-child{padding:110px max(80px,calc((100vw - 1280px)/2 + 80px)) 110px 80px!important}
+ body.hp .coach h2{font-size:64px;line-height:.92}
+ body.hp .coach p{font-size:22px;margin-top:24px}
+ body.hp .coach .sig{font-size:16px;letter-spacing:.08em}
+ body.hp .figs{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:34px;padding-top:26px;border-top-color:rgba(241,239,230,.16)}
+ body.hp .figs span{font-size:15px;margin-bottom:0}body.hp .figs b{font-size:64px;margin-top:8px;white-space:nowrap}
+ .cqs.dk{display:flex;flex-direction:column;gap:22px;margin-top:34px}
+ .cqs blockquote{border-left:4px solid var(--or);padding:2px 0 2px 18px;font:700 19px/1.38 Body;color:var(--cr);text-wrap:pretty}
+ .cqs blockquote cite{font:500 14px Body;margin-top:8px;letter-spacing:0}
+ body.hp .wil{display:none}
+}
 </style>
 <link rel="stylesheet" href="/daily-fuel/one/one.css?v=78bdb86d04">
 </head><body>
@@ -337,6 +368,13 @@ footer a{color:inherit}
 <!-- 2 THREE BEATS -->
 <section class="cream hiw"><div class="wrap">
  <div class="eye">How it works</div>
+ <h2 class="dk">How it works</h2>
+ <ol class="hw3 dk">
+  <li><a class="sph" href="/start/" data-pos="how_it_works"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><span class="hsc"><img src="hiw-coach.jpg" alt="Coach Trey welcomes you to today&rsquo;s DAILY FUEL session" width="660" height="1472" loading="lazy"><span class="isl"></span></span></a><div class="cap"><b>1</b><span>Open today&rsquo;s session. Coach Trey gets you ready.</span></div></li>
+  <li><a class="sph" href="/start/" data-pos="how_it_works"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><span class="hsc"><img src="hiw-grat.jpg" alt="The Gratitude screen: Psalm 107:1 and a prompt to thank God" width="660" height="1472" loading="lazy"><span class="isl"></span></span></a><div class="cap"><b>2</b><span>Then it&rsquo;s just you and God. Praying, giving thanks, sitting with a Bible&nbsp;verse.</span></div></li>
+  <li><a class="sph" href="/start/" data-pos="how_it_works"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><span class="hsc"><img src="hiw-fed.jpg" alt="Your soul is fed for the day, with Psalm 107:1" width="660" height="1472" loading="lazy"><span class="isl"></span></span></a><div class="cap"><b>3</b><span>Your soul is fed for the&nbsp;day.</span></div></li>
+ </ol>
+ <div class="hwc dk"><a class="btn" href="/start/" data-pos="how_it_works"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div>
  <a class="mpv" id="mpv" href="/start/" data-pos="how_it_works" aria-label="Try a fuel session"><img class="f f1" src="pv_open.jpg" alt=""><img class="f f2" src="pv_n1.jpg" alt=""><img class="f f3" src="pv_n2.jpg" alt=""><img class="f f4" src="pv_n3.jpg" alt=""><img class="f f5" src="pv_fedB.jpg" alt=""><span class="pbtn">Try a fuel session &rarr;</span></a>
  <ol class="beats">
   <li><img class="dk st" src="s_open.jpg" alt=""><b>1</b><span>Open today&rsquo;s session. Coach Trey gets you ready.</span></li>
@@ -353,11 +391,16 @@ footer a{color:inherit}
   <p>I&rsquo;m Trey. I&rsquo;ve been a coach since 2010, and I have a master&rsquo;s in Christian Leadership from Dallas Theological Seminary. I&rsquo;ve shipped more than 200,000 DAILY&nbsp;FUEL sessions, and I&rsquo;d love to send you one.</p>
   <div class="sig">Coach Trey</div>
   <div class="figs dk"><div><span>Coaching since</span><b>2010</b></div><div><span>DAILY FUEL sessions shipped</span><b>200,000+</b></div></div>
+  <div class="cqs dk">
+   <blockquote>&ldquo;It&rsquo;s easy to find, doesn&rsquo;t take too much time, gets you engaged with God, and right to the point. Love it!&rdquo;<cite>Casey, Austin</cite></blockquote>
+   <blockquote>&ldquo;I am trying to find an easy way to share this on social media to give to my friends too.&rdquo;<cite>Jeri Lyn, College Station</cite></blockquote>
+   <blockquote>&ldquo;I love the variety and the structure. It adds quality to my quality time with God.&rdquo;<cite>Zach, Alamogordo, NM</cite></blockquote>
+  </div>
  </div>
 </div></section>
 
-<!-- 3 QUOTES -->
-<section class="cream"><div class="wrap">
+<!-- 3 QUOTES (phones only; on computers the quotes live in the Coach block) -->
+<section class="cream wil"><div class="wrap">
  <h2>What it&rsquo;s like.</h2>
  <div class="qs">
   <blockquote>&ldquo;It&rsquo;s easy to find, doesn&rsquo;t take too much time, gets you engaged with God, and right to the point. Love it!&rdquo;<cite>Casey, Austin</cite></blockquote>
@@ -431,7 +474,6 @@ footer a{color:inherit}
   <div class="done" id="done">
    <div class="yi">You&rsquo;re in.</div>
    <p>Look for Coach Trey in your inbox tomorrow morning.</p>
-   <p>Can&rsquo;t wait? Try a fuel session now.</p>
    <a class="btn" href="/start/" data-pos="after_signup">Try a fuel session &rarr;</a>
   </div>
  </div>
