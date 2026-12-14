@@ -198,12 +198,21 @@
 
   /* ---------- open / close ---------- */
   let opened = false, scrubbed = false;
+  // phones and tablets (full-screen player on the home page): the phone's Back gesture closes it (APP ROADMAP 4:30 PM, Dec 14)
+  const BACK = !HOST && CFG.mode !== 'start';
+  function hist(on) {
+    if (!BACK) return;
+    if (on && !(history.state && history.state.o1)) history.pushState({ o1: 1 }, '');
+    else if (!on && history.state && history.state.o1) history.back();
+  }
+  if (BACK) addEventListener('popstate', () => { if (O.classList.contains('on')) close('back'); });
   function open(src) {
     if (!CFG.id) return false;
     mount();
     O.classList.add('on'); state();
     if (HOST) { if (scrollY > 0) scrollTo({ top: 0, behavior: 'smooth' }); } // lower buttons: back up to the hero phone
     else document.documentElement.style.overflow = 'hidden';
+    hist(true);
     if (atForm && formHow === 'button' && !signed) { atForm = false; FORM.classList.remove('on'); O.classList.remove('form'); } // came for the form, now wants the video
     if (!atForm && V.currentTime >= dur() - 1) V.currentTime = 0;
     ev(opened ? 'reopen' : 'open', { from: src, at: Math.round(V.currentTime || 0) });
@@ -220,6 +229,7 @@
     if (CFG.mode === 'start') { location.href = '/?utm_source=first_session&utm_medium=referral&utm_campaign=front_door&utm_content=' + why; return; }
     O.classList.remove('on'); state();
     document.documentElement.style.overflow = '';
+    hist(false);
     if (HOST && atForm && !signed) { atForm = false; FORM.classList.remove('on'); O.classList.remove('form'); } // X on the form = back to the demo
     if (signed) { atForm = false; signed = false; O.classList.remove('signed'); DONE.classList.remove('on'); O.classList.remove('form'); V.currentTime = 0; } // next open starts fresh
   }
@@ -241,6 +251,7 @@
     if (!CFG.id) return false;
     mount(); O.classList.add('on'); state();
     if (HOST) { if (scrollY > 0) scrollTo({ top: 0, behavior: 'smooth' }); } else document.documentElement.style.overflow = 'hidden';
+    hist(true);
     if (!atForm) showForm('button');
     return true;
   }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141211">
 <title>A daily devotional you do, not just read · DAILY FUEL</title>
 <meta name="description" content="Nutrition for your soul. A free daily devotional you do, not just read. Try a fuel session now, no sign-up needed.">
 <meta name="robots" content="noindex, nofollow">
@@ -407,7 +407,7 @@ footer a:hover,.soc a:hover{color:var(--cr)}
  body.hp .close .wrap.cg{max-width:1280px;padding:120px 80px;grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr);grid-template-areas:"h h h" "f o t";column-gap:0;row-gap:64px;align-items:start}
  body.hp .cg .hg{grid-area:h;font:800 64px/.92 LS;text-transform:uppercase;text-align:left}
  body.hp .cg .hungry,body.hp .cg .first .btn,body.hp .close .done{display:none!important}
- body.hp .cg>div:nth-of-type(2){grid-area:f;padding:0;border:0;min-height:var(--clh,290px)}
+ body.hp .cg>div:nth-of-type(1){grid-area:f;padding:0;border:0;min-height:var(--clh,290px)}
  body.hp .close label{font:700 13px Body;letter-spacing:2.4px;margin-bottom:10px}
  body.hp .close input{height:64px;border:1.5px solid rgba(241,239,230,.55);border-radius:14px;background:rgba(241,239,230,.05);padding:0 20px;font:500 18px Body}
  body.hp .close input::placeholder{color:rgba(241,239,230,.55)}
@@ -468,10 +468,190 @@ footer a:hover,.soc a:hover{color:var(--cr)}
 }
 /* How it works eyebrow (APP ROADMAP 3:45 PM, Trey 3:40 PM) */
 @media (min-width:1100px){body.hp .hiw .hwe{display:flex;color:#B83A00;margin-bottom:16px}body.hp .hiw .hwe:before{background:#B83A00}}
+/* ================= PHONES + TABLETS (< 1100 px), APP ROADMAP 4:30 PM + consultant's mobile plan, Dec 14. Computers never get body.mo. ================= */
+.hcard,.stk{display:none}
+@media (max-width:1099px){
+ body.mo{--g:20px;--pad:72px;--ctl:56px;--h1:clamp(36px,calc(4px + 10vw),48px);--h2:clamp(30px,calc(6px + 7.2vw),38px);--ocr:#B83A00;--mu2:#bdbab0;--bd:#e6e3d9;-webkit-tap-highlight-color:transparent}
+ body.mo .wrap{max-width:none;margin:0;padding:0 max(var(--g),env(safe-area-inset-right)) 0 max(var(--g),env(safe-area-inset-left))}
+ body.mo h2{font-size:var(--h2);line-height:.95;text-wrap:balance}
+ body.mo .dk{display:block}
+ body.mo .eb{display:flex;align-items:center;gap:10px;font:700 12px Body;letter-spacing:.18em;text-transform:uppercase;color:var(--or);margin-bottom:12px}
+ body.mo .eb:before{content:"";flex:none;width:28px;height:2px;background:currentColor}
+ body.mo .cream .eb,body.mo .fold .hd{color:var(--ocr)}
+ /* buttons + FREE line */
+ body.mo .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:var(--ctl);margin:0;padding:0 20px;border-radius:14px;font:700 16px Body;letter-spacing:1.2px;box-shadow:none}
+ body.mo .btn .pl{margin:0;border-left-width:11px;border-top-width:7px;border-bottom-width:7px}
+ body.mo .btn:active{background:#E64A00;transform:scale(.98)}body.mo .btn.cr:active{background:#fff}
+ body.mo .free{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:12px;white-space:normal}
+ body.mo .free b{font:800 20px LS;color:var(--or)}body.mo .free span{font:500 15px Body;color:var(--bd)}
+ body.mo .cream .free b{color:var(--ocr)}body.mo .cream .free span{color:#595650}
+ /* HERO */
+ body.mo .hero{display:block;min-height:0;padding:0 0 40px;overflow:hidden;background:var(--ink)}
+ body.mo .hero .bg{display:block;inset:0;background:url(hero-arena-1280.jpg) center 30%/cover;opacity:.16;filter:blur(6px)}
+ body.mo .hero .gr{background:linear-gradient(180deg,rgba(20,18,17,.4),var(--ink) 85%)}
+ body.mo .hero .hdim,body.mo .hero .hcol,body.mo .hero .hb{display:none!important}
+ body.mo .hero header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 max(var(--g),env(safe-area-inset-right)) 0 max(var(--g),env(safe-area-inset-left));margin-top:env(safe-area-inset-top)}
+ body.mo .hero header img{height:24px}
+ body.mo .hero header .min{display:block;max-width:150px;font:500 12px/1.3 Body;color:var(--mu2);text-align:right;text-wrap:balance}
+ body.mo .hero .txt{margin:0;width:auto;padding:8px max(var(--g),env(safe-area-inset-right)) 0 max(var(--g),env(safe-area-inset-left))}
+ body.mo .hero h1{font-size:var(--h1);line-height:.95}
+ body.mo .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0)}
+ body.mo .hero .s{margin-top:14px;font:500 17px/1.45 Body;color:var(--bd);max-width:600px}
+ body.mo .hcard{display:block;position:relative;margin-top:22px;height:clamp(200px,calc(100svh - 440px),384px);border-radius:20px;overflow:hidden;background:#0d0c0c;box-shadow:0 0 60px rgba(255,83,0,.18)}
+ body.mo .hcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+ body.mo .hcg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,12,0) 30%,rgba(13,12,12,.78) 62%,rgba(13,12,12,.95) 100%)}
+ body.mo .hcc{position:absolute;left:18px;right:96px;bottom:16px;display:block;color:var(--cr)}
+ body.mo .hcc .k{display:block;font:700 12px Body;letter-spacing:.16em;text-transform:uppercase;color:var(--or)}
+ body.mo .hcc .t{display:block;font:800 26px/1 LS;text-transform:uppercase;margin-top:4px}
+ body.mo .hcc .bar{display:block;height:3px;margin-top:12px;border-radius:2px;background:linear-gradient(90deg,var(--or) 6%,rgba(241,239,230,.25) 6%)}
+ body.mo .hcc .tm{display:flex;justify-content:space-between;margin-top:6px;font:500 12px Body;color:var(--mu2)}
+ body.mo .hcard .play{position:absolute;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:var(--or);box-shadow:0 0 0 6px rgba(255,83,0,.25)}
+ body.mo .hcard .play:after{content:"";position:absolute;left:26px;top:21px;border-left:17px solid #141211;border-top:11px solid transparent;border-bottom:11px solid transparent}
+ body.mo .hero .b1{margin-top:20px;box-shadow:0 10px 30px rgba(255,83,0,.25)}
+ body.mo .hfw{min-height:0;margin-top:36px}
+ body.mo .hf{display:flex;flex-direction:column;gap:10px;width:100%;height:auto;margin:0;border:0;border-radius:0;overflow:visible;background:none}
+ body.mo .hf input{width:100%;height:var(--ctl);border:1.5px solid rgba(241,239,230,.55);border-radius:14px;background:rgba(241,239,230,.06);padding:0 16px;font:500 16px Body;color:var(--cr)}
+ body.mo .hf input::placeholder{color:#a9a69c}
+ body.mo .hf button{height:var(--ctl);border:0;border-radius:14px;background:var(--cr);color:var(--ink);font:700 16px Body;letter-spacing:1.2px;text-transform:uppercase}
+ body.mo .hf.bad input{border-color:var(--or)}
+ body.mo .hfw .vmsg,body.mo .close .vmsg{min-height:36px;margin:0;padding-top:8px;font:700 14px Body;color:var(--or)}
+ body.mo .hfw .vmsg[hidden],body.mo .close .vmsg[hidden]{display:block!important;visibility:hidden}
+ body.mo .hfm{margin-top:8px;font:500 14px Body;color:var(--mut)}
+ body.mo .hfw .nx-q{font:500 17px/1.4 Body;color:var(--cr)}body.mo .hfw .nx-q b{font-weight:700}
+ body.mo .nx-f{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+ body.mo .nx-f input{width:100%;height:var(--ctl);border:1.5px solid rgba(241,239,230,.8);border-radius:14px;background:rgba(241,239,230,.06);padding:0 16px;font:500 16px Body;color:var(--cr)}
+ body.mo .nx-f button{width:100%;height:var(--ctl);font-size:16px;letter-spacing:1.2px}
+ body.mo .nx-m{font:500 15px/1.45 Body;color:var(--mut);margin-top:12px}
+ body.mo .proof{display:flex;margin-top:28px;max-width:600px;gap:14px;padding-top:20px}
+ body.mo .proof{border-top:1px solid rgba(241,239,230,.16);align-items:center}
+ body.mo .proof img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid rgba(241,239,230,.25)}
+ body.mo .proof p{font:500 15px/1.45 Body;color:var(--mut)}body.mo .proof b{color:var(--cr)}
+ /* HOW IT WORKS: three stacked rows */
+ body.mo .hiw{padding:var(--pad) 0}
+ body.mo .hiw .wrap{margin:0}
+ body.mo .hiw h2{color:var(--ink)}
+ body.mo .hw3{display:flex;flex-direction:column;gap:24px;margin:28px 0 0;padding:0;list-style:none}
+ body.mo .hw3 li{display:grid;grid-template-columns:128px 1fr;gap:20px;align-items:center}
+ body.mo .sph{display:block;position:relative;width:128px;height:276px;border-radius:24px;padding:4px;background:#050505;box-shadow:0 0 0 1px #3a3836,0 16px 32px rgba(20,18,17,.28)}
+ body.mo .sph i.bt{display:none}
+ body.mo .sph .hsc{display:block;position:relative;width:120px;height:268px;border-radius:20px;overflow:hidden}
+ body.mo .sph .hsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ body.mo .sph .isl{display:block;position:absolute;left:35.5%;top:1.6%;width:29%;height:3.5%;border-radius:99px;background:#000}
+ body.mo .hw3 .cap{display:block;width:auto;margin:0}
+ body.mo .hw3 .cap b{display:block;font:800 40px/.9 LS;color:var(--ocr);width:auto}
+ body.mo .hw3 .cap span{display:block;margin-top:8px;font:500 18px/1.4 Body;color:#292727}
+ body.mo .hwc{display:block;margin-top:40px}
+ /* COACH TREY */
+ body.mo .coach{padding:0 0 var(--pad)}
+ body.mo .coach .wrap{display:block!important;padding:0!important}
+ body.mo .coach .ph{height:300px;background:url(coach-action-m780.jpg) center/cover;position:relative}
+ body.mo .coach .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,17,0) 55%,var(--ink))}
+ body.mo .coach .wrap>div:last-child{position:relative;margin-top:-28px;padding:0 max(var(--g),env(safe-area-inset-right)) 0 max(var(--g),env(safe-area-inset-left))!important;display:block}
+ body.mo .coach p{font:500 17px/1.55 Body;color:var(--bd);margin-top:20px}
+ body.mo .cred{list-style:none;margin:20px 0 0;padding:0}
+ body.mo .cred li{display:flex;align-items:center;gap:12px;font:700 16px/1.35 Body;color:var(--cr)}body.mo .cred li+li{margin-top:10px}
+ body.mo .cred li:before{content:"";flex:none;width:16px;height:2px;background:var(--or)}
+ body.mo .figs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;padding:20px 0;border-top:1px solid rgba(241,239,230,.14);border-bottom:1px solid rgba(241,239,230,.14)}
+ body.mo .figs span{display:block;font:500 13px Body;color:var(--mu2)}body.mo .figs b{display:block;margin-top:6px;font:800 34px/1 LS;color:var(--or)}
+ body.mo .cqs{display:flex;flex-direction:column;gap:24px;margin-top:28px}
+ body.mo .cqs blockquote{margin:0;padding-left:16px;border-left:3px solid var(--or);font:700 17px/1.45 Body;color:var(--cr)}
+ body.mo .cqs cite{display:block;margin-top:8px;font:500 14px Body;font-style:normal;color:var(--mu2)}
+ body.mo .ctc{margin-top:36px}
+ /* WHY */
+ body.mo .why{padding:0 0 var(--pad);background:#0d0c0c;border-top:1px solid rgba(241,239,230,.12);text-align:left;min-height:0}
+ body.mo .why .wbg{position:relative;inset:auto;display:block;width:auto;height:300px;opacity:1;background:url(why-runner-m780.jpg) center/cover}
+ body.mo .why .wbg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,12,0) 55%,#0d0c0c)}
+ body.mo .why .wrap{position:relative;margin-top:-28px;max-width:none;text-align:left}
+ body.mo .why h2 span{display:block}
+ body.mo .why .wt{max-width:640px;margin:0}
+ body.mo .why p{font:500 17px/1.55 Body;color:var(--bd);margin-top:16px}
+ body.mo .why .wyc{margin-top:36px}
+ /* WHAT YOU GET */
+ body.mo .what{padding:var(--pad) 0}
+ body.mo .items{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+ body.mo .item{border-radius:16px;padding:22px 20px;background:#fff;border:1px solid rgba(20,18,17,.12)}
+ body.mo .item .nm{font:800 19px LS}body.mo .item .nm i{color:var(--ocr)}
+ body.mo .item p{font:500 16px/1.5 Body;color:#292727;margin-top:8px}
+ body.mo .item.lead{background:#141211;border-color:#141211;color:var(--cr)}body.mo .item.lead .nm i{color:var(--or)}body.mo .item.lead p{color:var(--bd)}
+ body.mo .frow{display:block;margin-top:36px}
+ body.mo .frow .free{display:block;margin:0 0 24px;font:800 var(--h2)/.95 LS;text-transform:uppercase;color:var(--ink)}
+ body.mo .frow .free em{color:var(--ocr)}
+ body.mo .frow .hb2{display:flex}
+ /* GO DEEPER */
+ body.mo .fold{padding:var(--pad) 0;background:var(--cr);border-top:1px solid rgba(20,18,17,.12)}
+ body.mo .fold .hd{display:flex;align-items:center;gap:10px;font:700 12px Body;letter-spacing:.18em;margin-bottom:12px}
+ body.mo .fold .hd:before{content:"";width:28px;height:2px;background:currentColor}
+ body.mo details{border-top:1px solid rgba(20,18,17,.14)}body.mo details:last-of-type{border-bottom:1px solid rgba(20,18,17,.14)}
+ body.mo summary{min-height:64px;padding:12px 0;font:800 18px/1.15 LS;gap:12px}
+ body.mo summary:after{content:"";flex:none;width:44px;height:44px;background:linear-gradient(var(--ocr),var(--ocr)) center/18px 2.5px no-repeat,linear-gradient(var(--ocr),var(--ocr)) center/2.5px 18px no-repeat}
+ body.mo details[open] summary:after{background:linear-gradient(var(--ocr),var(--ocr)) center/18px 2.5px no-repeat}
+ body.mo summary:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+ body.mo details .bd{padding:4px 0 32px}body.mo details .bd p{font:500 17px/1.6 Body;margin-top:16px}body.mo details .bd p:first-child{margin-top:0}
+ body.mo details h3{font:800 22px/1 LS;margin-top:28px}body.mo details .n{display:block;font:800 40px/.9 LS;color:var(--ocr);margin:0 0 6px}
+ /* CLOSE */
+ body.mo .close{padding:var(--pad) 0}
+ body.mo .close .wrap.cg{display:block}
+ body.mo .close .hg{margin:0 0 28px;font-size:var(--h2);line-height:.95;text-align:left}
+ body.mo .close .hg br{display:none}
+ body.mo .close .done{display:none!important}
+ body.mo .close .cg>div{padding:0;border:0}
+ body.mo .close label{display:block;font:700 12px Body;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;color:var(--cr)}
+ body.mo .close input{height:var(--ctl);border:1.5px solid rgba(241,239,230,.55);border-radius:14px;background:rgba(241,239,230,.06);padding:0 16px;font:500 16px Body}
+ body.mo .close input::placeholder{color:#a9a69c}
+ body.mo .close form.bad input[type=email]{border-color:var(--or)!important}
+ body.mo .close form .btn{margin-top:0!important;background:var(--or);color:#141211}
+ body.mo .close .fine{margin-top:14px;font:500 14px/1.45 Body;color:rgba(241,239,230,.72)}
+ body.mo .close .fine a{display:inline-block;padding:10px 0;margin:-10px 0}
+ body.mo .close .nx-q{font:500 18px/1.4 Body;color:var(--cr)}body.mo .close .nx-q b{font-weight:700}
+ body.mo .close .or{display:flex;align-items:center;gap:14px;margin:28px 0}
+ body.mo .close .or:before,body.mo .close .or:after{content:"";flex:1;height:1px;background:rgba(241,239,230,.16)}
+ body.mo .close .or span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(241,239,230,.3);font:700 12px Body;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}
+ body.mo .close .tc{display:block;padding:0}
+ /* FOOTER */
+ body.mo footer{border-top:1px solid rgba(241,239,230,.24);padding:40px 0 calc(32px + env(safe-area-inset-bottom));font:500 14px/1.6 Body;color:var(--mu2)}
+ body.mo footer img{height:22px;width:auto;margin-bottom:12px}
+ body.mo footer .wrap>a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+ body.mo .soc{gap:4px;margin:4px 0 0 -10px}body.mo .soc a{width:44px;height:44px;display:grid;place-items:center}body.mo .soc svg{width:24px;height:24px}
+ body.mo footer .niv{max-width:36em;margin-top:12px;font-size:13px;line-height:1.55}
+ /* STICKY BAR */
+ body.mo .stk{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:14px max(var(--g),env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(var(--g),env(safe-area-inset-left));background:linear-gradient(180deg,rgba(20,18,17,0),rgba(20,18,17,.92) 22%,#141211);transform:translateY(100%);opacity:0;pointer-events:none;transition:transform .2s ease-out,opacity .2s ease-out}
+ body.mo .stk.on{transform:none;opacity:1;pointer-events:auto}
+ body.mo .stk .free{margin-top:8px}body.mo .stk .free b{font-size:17px}body.mo .stk .free span{font-size:14px}
+ @media (max-width:339px){body.mo{--g:16px}}
+ @media (prefers-reduced-motion:reduce){body.mo .stk{transition:none}body.mo .btn:active{transform:none}}
+}
+/* TABLETS 700-1099 */
+@media (min-width:700px) and (max-width:1099px){
+ body.mo{--g:40px;--pad:96px;--h1:clamp(56px,calc(8px + 7vw),72px);--h2:48px}
+ body.mo .eb,body.mo .fold .hd{font-size:13px;letter-spacing:2.8px;gap:16px;margin-bottom:16px}body.mo .eb:before,body.mo .fold .hd:before{width:36px}
+ body.mo .hero .txt{max-width:680px}
+ body.mo .hcard{max-width:560px;height:420px}
+ body.mo .hero .b1,body.mo .hwc .btn,body.mo .ctc .btn,body.mo .wyc .btn,body.mo .frow .hb2{width:auto;display:inline-flex;padding:0 32px}
+ body.mo .hero .free,body.mo .ctc .free,body.mo .wyc .free{justify-content:flex-start}
+ body.mo .hf{flex-direction:row;gap:0;max-width:600px;border:1.5px solid rgba(241,239,230,.55);border-radius:14px;overflow:hidden;background:rgba(241,239,230,.06)}
+ body.mo .hf input{flex:1;min-width:0;border:0;border-radius:0;background:none}body.mo .hf button{border-radius:0;padding:0 22px}
+ body.mo .hf.bad{border-color:var(--or)}
+ body.mo .hw3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+ body.mo .hw3 li{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+ body.mo .sph{width:208px;height:454px;border-radius:34px}body.mo .sph .hsc{width:200px;height:446px;border-radius:30px}
+ body.mo .hwc{text-align:center}body.mo .hwc .free{justify-content:center}
+ body.mo .coach .ph,body.mo .why .wbg{height:auto;aspect-ratio:16/9}
+ body.mo .coach .ph{background-image:url(coach-action.jpg);background-position:38% 30%}
+ body.mo .why .wbg{background-image:url(hero.jpg);background-position:30% 28%}
+ body.mo .coach .wrap>div:last-child,body.mo .why .wt{max-width:720px}
+ body.mo .items{display:grid;grid-template-columns:1fr 1fr}body.mo .item.lead{grid-column:1/-1}
+ body.mo .frow{display:flex;align-items:center;justify-content:space-between;gap:24px}body.mo .frow .free{margin:0}
+ body.mo .close .wrap.cg{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);grid-template-areas:"h h h" "f o t";align-items:start}
+ body.mo .close .hg{grid-area:h}body.mo .close .cg>div:nth-of-type(1){grid-area:f}
+ body.mo .close .or{grid-area:o;flex-direction:column;margin:0;align-self:stretch;padding-top:26px}
+ body.mo .close .or:before{flex:none;height:0}body.mo .close .or:after{width:1px;height:auto}
+ body.mo .close .tc{grid-area:t;padding-top:26px}
+ body.mo .stk .btn{max-width:420px;margin:0 auto}
+}
 </style>
 <link rel="stylesheet" href="/daily-fuel/one/one.css?v=e2dd5ace62">
 </head><body>
-<script>if(matchMedia('(min-width:1100px)').matches)document.body.classList.add('hp')</script>
+<script>document.body.classList.add(matchMedia('(min-width:1100px)').matches?'hp':'mo')</script>
 <div class="sbar" id="sbar"><img src="wm.png" alt="Fit for the Cross"><span class="sb"><form class="bf" id="bf" novalidate><input type="email" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Email"><button type="submit">Sign up for DAILY&nbsp;FUEL</button></form><a class="btn" href="/start/" data-pos="sbar"><span class="pl"></span>Try a fuel session</a></span></div>
 
 <!-- 1 HERO -->
@@ -482,13 +662,13 @@ footer a:hover,.soc a:hover{color:var(--cr)}
   <div class="eb dk">Introducing DAILY&nbsp;FUEL</div>
   <h1>A devotional<br>you <em>do,</em><br>not&nbsp;just&nbsp;read.</h1>
   <p class="s">Your body needs fuel every day. So does your soul. DAILY&nbsp;FUEL is nutrition for your&nbsp;soul.</p>
+  <a class="hcard" href="/start/" data-pos="hero_card" aria-label="Try a fuel session"><picture><source media="(min-width:1100px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source type="image/webp" srcset="poster-m700.webp 700w, poster-m1050.webp 1050w" sizes="(min-width:700px) 560px, 92vw"><img src="poster-m700.jpg" srcset="poster-m700.jpg 700w, poster-m1050.jpg 1050w" sizes="(min-width:700px) 560px, 92vw" alt="" width="700" height="856" fetchpriority="high"></picture><span class="hcg"></span><span class="hcc"><span class="k">DAILY FUEL session</span><span class="t">Gratitude</span><span class="bar"></span><span class="tm"><span>0:46</span><span>12:47</span></span></span><span class="play"></span></a>
   <div class="hb"><a class="btn" href="/start/" data-pos="hero"><span class="pl"></span>Try a fuel session</a><a class="btn cr dk" href="#signup" data-one="form">Sign up for DAILY FUEL</a></div>
   <a class="btn b1 dk" href="/start/" data-pos="hero"><span class="pl"></span>Try a fuel session</a>
   <p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p>
-  <div class="hfw dk"><form class="hf" id="hf" novalidate><label class="vh" for="hfe">Email</label><input id="hfe" type="email" autocomplete="email" inputmode="email" placeholder="Your email address"><button type="submit">Sign up for DAILY&nbsp;FUEL</button></form>
+  <div class="hfw dk"><form class="hf" id="hf" novalidate><label class="vh" for="hfe">Email</label><input id="hfe" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Your email address"><button type="submit">Sign up for DAILY&nbsp;FUEL</button></form>
   <p class="hfm" id="hfm" hidden>That didn&rsquo;t go through. Please check your email address and try again.</p></div>
   <div class="proof dk"><img src="coach-104.jpg" alt="" width="52" height="52"><p><b>Led by Coach Trey,</b> an ordained pastor and fitness coach with over 15&nbsp;years of experience. M.A.&nbsp;in Christian Leadership, Dallas Theological&nbsp;Seminary.</p></div>
-  <span class="lk"><a href="#signup">Or send me tomorrow&rsquo;s fuel</a></span>
  </div>
  <div class="hdim l"></div><div class="hdim r"></div>
  <div class="hcol dk"><div class="glow"></div>
@@ -501,21 +681,14 @@ footer a:hover,.soc a:hover{color:var(--cr)}
 
 <!-- 2 THREE BEATS -->
 <section class="cream hiw"><div class="wrap">
- <div class="eye">How it works</div>
  <div class="eb dk hwe">A fuel session</div>
  <h2 class="dk">How it works</h2>
  <ol class="hw3 dk">
-  <li><a class="sph" href="/start/" data-pos="how_it_works"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><span class="hsc"><img src="hiw-coach.jpg" alt="Coach Trey welcomes you to today&rsquo;s DAILY FUEL session" width="660" height="1472" loading="lazy"><span class="isl"></span></span></a><div class="cap"><b>1</b><span>Open today&rsquo;s session. Coach Trey gets you ready.</span></div></li>
-  <li><a class="sph" href="/start/" data-pos="how_it_works"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><span class="hsc"><img src="hiw-grat.jpg" alt="The Gratitude screen: Psalm 107:1 and a prompt to thank God" width="660" height="1472" loading="lazy"><span class="isl"></span></span></a><div class="cap"><b>2</b><span>Then it&rsquo;s just you and God. Praying, giving thanks, sitting with a Bible&nbsp;verse.</span></div></li>
-  <li><a class="sph" href="/start/" data-pos="how_it_works"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><span class="hsc"><img src="hiw-fed.jpg" alt="Your soul is fed for the day, with Psalm 107:1" width="660" height="1472" loading="lazy"><span class="isl"></span></span></a><div class="cap"><b>3</b><span>Your soul is fed for the&nbsp;day.</span></div></li>
+  <li><a class="sph" href="/start/" data-pos="how_it_works"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><span class="hsc"><img src="hiw-coach.jpg" srcset="hiw-coach-400.jpg 400w, hiw-coach.jpg 660w" sizes="(min-width:1100px) 660px, (min-width:700px) 400px, 120px" decoding="async" alt="Coach Trey welcomes you to today&rsquo;s DAILY FUEL session" width="660" height="1472" loading="lazy"><span class="isl"></span></span></a><div class="cap"><b>1</b><span>Open today&rsquo;s session. Coach Trey gets you ready.</span></div></li>
+  <li><a class="sph" href="/start/" data-pos="how_it_works"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><span class="hsc"><img src="hiw-grat.jpg" srcset="hiw-grat-400.jpg 400w, hiw-grat.jpg 660w" sizes="(min-width:1100px) 660px, (min-width:700px) 400px, 120px" decoding="async" alt="The Gratitude screen: Psalm 107:1 and a prompt to thank God" width="660" height="1472" loading="lazy"><span class="isl"></span></span></a><div class="cap"><b>2</b><span>Then it&rsquo;s just you and God. Praying, giving thanks, sitting with a Bible&nbsp;verse.</span></div></li>
+  <li><a class="sph" href="/start/" data-pos="how_it_works"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><span class="hsc"><img src="hiw-fed.jpg" srcset="hiw-fed-400.jpg 400w, hiw-fed.jpg 660w" sizes="(min-width:1100px) 660px, (min-width:700px) 400px, 120px" decoding="async" alt="Your soul is fed for the day, with Psalm 107:1" width="660" height="1472" loading="lazy"><span class="isl"></span></span></a><div class="cap"><b>3</b><span>Your soul is fed for the&nbsp;day.</span></div></li>
  </ol>
  <div class="hwc dk"><a class="btn" href="/start/" data-pos="how_it_works"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div>
- <a class="mpv" id="mpv" href="/start/" data-pos="how_it_works" aria-label="Try a fuel session"><img class="f f1" src="pv_open.jpg" alt=""><img class="f f2" src="pv_n1.jpg" alt=""><img class="f f3" src="pv_n2.jpg" alt=""><img class="f f4" src="pv_n3.jpg" alt=""><img class="f f5" src="pv_fedB.jpg" alt=""><span class="pbtn">Try a fuel session</span></a>
- <ol class="beats">
-  <li><img class="dk st" src="s_open.jpg" alt=""><b>1</b><span>Open today&rsquo;s session. Coach Trey gets you ready.</span></li>
-  <li><img class="dk st" src="s_grat.jpg" alt=""><b>2</b><span>Then it&rsquo;s just you and God. Praying, giving thanks, sitting with a Bible&nbsp;verse.</span></li>
-  <li><img class="dk st" src="s_close.jpg" alt=""><b>3</b><span>Your soul is fed for the&nbsp;day.</span></li>
- </ol>
 </div></section>
 
 <!-- 6 COACH -->
@@ -525,7 +698,6 @@ footer a:hover,.soc a:hover{color:var(--cr)}
   <div class="eb dk">Your coach</div>
   <h2>Who&rsquo;s Coach&nbsp;Trey?</h2>
   <p>I&rsquo;m Trey. I&rsquo;ve been a coach since 2010, and I have a master&rsquo;s in Christian Leadership from Dallas Theological Seminary. I&rsquo;ve shipped more than 200,000 DAILY&nbsp;FUEL sessions, and I&rsquo;d love to send you one.</p>
-  <div class="sig">Coach Trey</div>
   <ul class="cred dk"><li>Ordained Pastor</li><li>CrossFit Level 2 Trainer</li><li>Founder and Director of The Hope Project</li></ul>
   <div class="figs dk"><div><span>Coaching since</span><b>2010</b></div><div><span>DAILY FUEL sessions shipped</span><b>200,000+</b></div></div>
   <div class="cqs dk">
@@ -537,22 +709,12 @@ footer a:hover,.soc a:hover{color:var(--cr)}
  </div>
 </div></section>
 
-<!-- 3 QUOTES (phones only; on computers the quotes live in the Coach block) -->
-<section class="cream wil"><div class="wrap">
- <h2>What it&rsquo;s like.</h2>
- <div class="qs">
-  <blockquote>&ldquo;It&rsquo;s easy to find, doesn&rsquo;t take too much time, gets you engaged with God, and right to the point. Love it!&rdquo;<cite>Casey, Austin</cite></blockquote>
-  <blockquote>&ldquo;I am trying to find an easy way to share this on social media to give to my friends too.&rdquo;<cite>Jeri Lyn, College Station</cite></blockquote>
- </div>
-</div></section>
-
 <!-- 4 WHY -->
 <section class="why"><div class="wbg"></div><div class="wrap">
  <div class="eb dk">Why DAILY&nbsp;FUEL</div>
  <h2><span>The problem isn&rsquo;t</span> <span>access.</span> <span>It&rsquo;s&nbsp;structure.</span></h2>
  <div class="wt"><p>You have 24/7, uninterrupted access to God. Access has never been the problem.</p>
  <p>Nobody gets fit by wandering around the gym. You need a plan and a coach. Your soul is no different. DAILY&nbsp;FUEL gives you both.</p>
- <a class="btn mb" href="/start/" data-pos="after_structure"><span class="pl"></span>Try a fuel session</a>
  <div class="wyc dk"><a class="btn" href="/start/" data-pos="after_structure"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div></div>
 </div></section>
 
@@ -566,7 +728,6 @@ footer a:hover,.soc a:hover{color:var(--cr)}
   <div class="item"><div class="nm"><i>Monthly</i> FUEL</div><p>At the start of each month, Coach Trey shows you the plan. One focus, like hope or grace, and a look at what&rsquo;s ahead.</p></div>
  </div>
  <div class="frow"><div class="free">All of it. <em>Free.</em></div>
- <a class="btn mb" href="/start/" data-pos="after_fuel"><span class="pl"></span>Try a fuel session</a>
  <a class="btn hb2" href="/start/" data-pos="after_fuel"><span class="pl"></span>Try a fuel session</a></div>
 </div></section>
 
@@ -601,14 +762,10 @@ footer a:hover,.soc a:hover{color:var(--cr)}
 
 <!-- 8 CLOSE -->
 <section class="close" id="signup"><div class="wrap cg">
- <h2 class="hg dk">Your soul will be hungry<br>again tomorrow.</h2>
- <div class="first">
-  <a class="btn" href="/start/" data-pos="close"><span class="pl"></span>Try a fuel session</a>
-  <div class="hungry">Your soul will be hungry again tomorrow.</div>
- </div>
+ <h2 class="hg dk">Your soul will be hungry <br>again tomorrow.</h2>
  <div>
   <form id="f" novalidate>
-   <div><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address"></div>
+   <div><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Your email address"></div>
    <p class="vmsg" id="fvm" hidden></p>
    <button class="btn cr" style="margin-top:4px">Sign up for DAILY&nbsp;FUEL</button>
    <p class="fine">One email each morning, plus a few extras from Coach Trey. Free. Unsubscribe anytime. <a href="/privacy/">Privacy policy</a></p>
@@ -630,13 +787,34 @@ footer a:hover,.soc a:hover{color:var(--cr)}
  <div class="soc"><a href="https://instagram.com/thefitforthecross" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a><a href="https://tiktok.com/@fitforthecross" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.77-.39 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 107.13 6.29V8.69a8.19 8.19 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg></a><a href="https://youtube.com/@fitforthecross" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3 3 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3 3 0 00.5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3 3 0 002.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3 3 0 002.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a></div><br>
  <p class="niv">Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>
 </div></footer>
+<div class="stk" id="stk" aria-hidden="true" inert><a class="btn" href="/start/" data-pos="sticky" tabindex="-1"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div>
 <script>{const m=document.getElementById('mpv');if(m&&'IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){m.classList.add('go');o.disconnect()}},{threshold:.6});o.observe(m)}else if(m)m.classList.add('go')}{const q=new URLSearchParams(location.search).get('hero');if(window.matchMedia('(min-width:1100px)').matches)document.body.classList.add('hp');}{const b=document.getElementById('sbar'),h=document.querySelector('.hero');if(b&&h&&'IntersectionObserver' in window){new IntersectionObserver(e=>b.classList.toggle('on',!e[0].isIntersecting),{threshold:0}).observe(h)}}</script>
 <script>
 /* GA4: which "Try a fuel session" was used (by position). No personal data. */
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-pos]');if(a&&typeof gtag==='function')gtag('event','try_session',{position:a.dataset.pos});},true);
 </script>
+<script>
+/* Phones + tablets: the bottom "Try a fuel session" bar. Shows once the hero button has scrolled off the top; hides while any other
+   Try button or the hero card is on screen, from the close down, while a field has focus (keyboard), and while the session is open. */
+(function(){if(!document.body.classList.contains('mo'))return;
+ var bar=document.getElementById('stk'),hb=document.querySelector('.hero .b1'),cl=document.getElementById('signup');if(!bar||!hb||!cl)return;
+ var others=[].slice.call(document.querySelectorAll('a[href^="/start/"]')).filter(function(a){return !bar.contains(a)});
+ var foc=false,ft=0,vh0=window.visualViewport?visualViewport.height:innerHeight,on=false,q=0;
+ function vis(e){var r=e.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight}
+ function upd(){q=0;var H=innerHeight,show=hb.getBoundingClientRect().bottom<0&&cl.getBoundingClientRect().top>H&&!foc&&!document.body.classList.contains('one-on')&&!others.some(vis);
+  if(window.visualViewport&&vh0-visualViewport.height>150)show=false;
+  if(show!==on){on=show;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.inert=!on;bar.querySelector('a').tabIndex=on?0:-1}}
+ function sch(){upd()}
+ addEventListener('scroll',sch,{passive:true});addEventListener('resize',sch);if(window.visualViewport)visualViewport.addEventListener('resize',sch);
+ document.addEventListener('focusin',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){clearTimeout(ft);foc=true;sch()}});
+ document.addEventListener('focusout',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){clearTimeout(ft);ft=setTimeout(function(){foc=false;sch()},300)}});
+ new MutationObserver(sch).observe(document.body,{attributes:true,attributeFilter:['class']});
+ /* with the keyboard up, keep the field and its button in view */
+ document.addEventListener('focusin',function(e){if(e.target.type==='email'||e.target.name==='fname'){setTimeout(function(){var f=e.target.closest('form');if(f&&document.activeElement===e.target&&f.scrollIntoView)f.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},350)}});
+ upd();})();
+</script>
 <script src="/daily-fuel/one/signup.js?v=869980b56a"></script>
-<script src="/daily-fuel/one/one.js?v=16691b8567" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
+<script src="/daily-fuel/one/one.js?v=9809120e0a" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
 <script>
 /* Sign-up, one field everywhere (Dec 14): hero, slim bar, bottom. signup.js handles Mailchimp, the name step and GA4 (sign_up / name_given by method; no personal data). */
 FFTCSignup.mount(document.getElementById('hf'),{method:'home_hero',err:document.getElementById('hfm')});
