@@ -108,7 +108,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tmr .tt{font-family:LS;font-weight:800;font-size:30px;letter-spacing:-1px;color:var(--orange);line-height:.95;margin-top:6px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;background:var(--ink);color:#f1efe6;font-weight:700;font-size:15px;letter-spacing:1.6px;text-transform:uppercase;width:100%;padding:0 16px;text-align:center}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-.btn.o{background:var(--orange);color:#fff}
+.btn.o{background:var(--orange);color:#141211}
 .pray{margin-top:22px}
 .pray .lead{font-weight:500;font-size:16px;line-height:1.4;margin-bottom:10px}
 .copy{display:none;margin-top:10px;align-items:center;gap:10px;font-weight:700;font-size:14px}
@@ -313,7 +313,7 @@ html,body{overscroll-behavior:none}
  .bar.off .dnav{display:none}
  .hint{left:var(--pl);right:auto;align-items:flex-start}
  .hint .m{display:none}.hint .d{display:inline}.desk .hint span.d{display:inline}
- .bar.ready .dnav button:last-child{background:var(--orange);border-color:var(--orange);color:#fff;animation:readyPulse 1.8s ease-in-out infinite}
+ .bar.ready .dnav button:last-child{background:var(--orange);border-color:var(--orange);color:#141211;animation:readyPulse 1.8s ease-in-out infinite}
  @keyframes readyPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,83,0,.55)}50%{box-shadow:0 0 0 8px rgba(255,83,0,0)}}
  /* BEGIN bottom right of the page */
  .start{align-items:flex-end;padding-bottom:24px}
@@ -575,7 +575,7 @@ html.tabp .app{height:900px;max-height:none}
 .spin i{width:30px;height:30px;box-sizing:border-box;border-radius:50%;border:3px solid rgba(241,239,230,.25);border-top-color:#FF5300;border-right-color:#FF5300;animation:fspin .9s linear infinite}
 @keyframes fspin{to{transform:rotate(360deg)}}
 /* Dec 10, Trey 7:51 (SOCIAL MEDIA option 2): orange button right under the session list on one-column screens */
-.start .dk{background:#FF5300;color:#fff}
+.start .dk{background:#FF5300;color:#141211}
 .start .dk:hover,.start .dk:active{background:#E64A00}
 html:not(.desk) .start{margin-top:30px}
 @media (max-height:620px){html:not(.desk) .start{margin-top:auto}}
@@ -591,7 +591,7 @@ html:not(.desk) .start .tbh{text-align:center}
 html:not(.desk) .start .dk{width:100%;padding:0 16px;align-self:stretch}
 @media (min-width:900px) and (min-aspect-ratio:1/1){html:not(.desk) .start .dk{width:240px;padding:0 16px;align-self:auto}}
 /* Dec 10 share with a friend (SOCIAL MEDIA option A): orange, under the prayer button, same width as it */
-.endpad .pray .btn.shr{margin-top:12px;background:#FF5300;color:#fff;gap:10px}
+.endpad .pray .btn.shr{margin-top:12px;background:#FF5300;color:#141211;gap:10px}
 .endpad .pray .btn.shr.copied{background:#f1efe6;color:var(--ink)}
 .btn .shic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* Dec 11, POSITION C (Trey 11:36 AM, SOCIAL MEDIA): every nutrient step starts the eyebrow + title at ONE fixed spot,
@@ -613,7 +613,7 @@ html:not(.desk) .start .dk{width:100%;padding:0 16px;align-self:stretch}
 .fstl{font:500 21px/1.3 NH;margin-top:10px}
 .fsrule{height:11px;border-top:1px dashed rgba(241,239,230,.7);border-bottom:1px dashed rgba(241,239,230,.7);position:relative;margin:20px 0 22px}
 .fsrule::before{content:'';position:absolute;left:0;right:0;top:3px;border-top:3px solid #f1efe6}
-.fsbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;background:var(--orange);color:#fff;font:800 14px/1.2 LS;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:6px 18px;text-wrap:balance;border:0;cursor:pointer}
+.fsbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;background:var(--orange);color:#141211;font:800 14px/1.2 LS;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:6px 18px;text-wrap:balance;border:0;cursor:pointer}
 .fsbtn.ol{background:transparent;border:2px solid #f1efe6;color:#f1efe6}
 .fschips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .fschips span{font:700 11px/1 LS;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid rgba(241,239,230,.45);border-radius:20px;padding:7px 10px 5px}
@@ -640,3 +640,4 @@ html:not(.desk) .start .dk{width:100%;padding:0 16px;align-self:stretch}
  .fsin::after{content:'';flex:1.2}
  .fs.end .fsgap:not(.s){display:none}
 }
+.cuebtn .cdot svg{stroke:#141211}.cuebtn .cdot svg .tri{fill:#141211} /* Dec 14: ink on every orange button and play circle (Trey 1:36 PM) */

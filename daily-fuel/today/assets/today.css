@@ -54,7 +54,7 @@ a{color:inherit}
 .sign h2 em{font-style:normal;color:var(--red)}
 .sign .sub{font-size:16px;color:rgba(247,248,230,.75);margin-top:10px}
 .sign .cta{margin-top:20px}
-.cta{display:flex;align-items:center;justify-content:center;gap:12px;height:58px;border:0;border-radius:29px;background:var(--red);color:#fff;font-family:NH;font-weight:700;font-size:16px;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;width:100%}
+.cta{display:flex;align-items:center;justify-content:center;gap:12px;height:58px;border:0;border-radius:29px;background:var(--red);color:#141211;font-family:NH;font-weight:700;font-size:16px;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;width:100%}
 .cta:hover{background:var(--red-d)}
 .cta svg{width:26px;height:14px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* closing copy + FFTC link */
