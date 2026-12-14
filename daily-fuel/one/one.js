@@ -19,7 +19,12 @@
   const DESK = matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches && matchMedia('(hover:hover)').matches;
   // INSIDE THE PHONE (home page, computers, Dec 13): data-inline = the hero phone's screen; the player lives there instead of over the page
   const HOST = ME.dataset.inline && matchMedia('(min-width:1100px)').matches ? document.querySelector(ME.dataset.inline) : null;
-  const ev = (name, p) => { try { console.log('[one]', name, p || {}); } catch (e) {} };
+  // GA4 (v0.19/v0.20): anonymous only. Never put names, emails or form text in here.
+  const ev = (name, p) => {
+    const q = Object.assign({ session_id: 'first-session', entry: CFG.mode === 'start' ? 'direct' : 'home' }, p || {});
+    try { if (typeof gtag === 'function') gtag('event', 'guided_' + name, q); } catch (e) {}
+    try { console.log('[one]', name, q); } catch (e) {}
+  };
   const IC = {
     x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     play: '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',
@@ -73,19 +78,20 @@
 
   /* ---------- video source (Stream HLS; Safari plays it natively) ---------- */
   const NATIVE = !!V.canPlayType('application/vnd.apple.mpegurl');
-  let hls = null, srcSet = false, hlsP = null;
+  let hls = null, srcSet = false, hlsP = null, prepP = null;
   const URL_ = () => CFG.stream + '/' + CFG.id + '/manifest/video.m3u8';
   function loadHls() { return hlsP || (hlsP = new Promise((ok, no) => { if (window.Hls) return ok(); const s = document.createElement('script'); s.src = CFG.hls; s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
   function prepare() {
-    if (srcSet || !CFG.id) return Promise.resolve();
+    if (prepP) return prepP;
+    if (!CFG.id) return Promise.resolve();
     srcSet = true; mount();
     V.preload = 'auto';
     const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('local'); // preview only: Stream plays on fitforthecross.com only
-    if (LOCAL) { V.src = LOCAL; return Promise.resolve(); }
-    if (NATIVE) { V.src = URL_(); return Promise.resolve(); }
-    return loadHls().then(() => {
+    if (LOCAL) { V.src = LOCAL; return (prepP = Promise.resolve()); }
+    if (NATIVE) { V.src = URL_(); return (prepP = Promise.resolve()); }
+    return prepP = loadHls().then(() => {
       if (!window.Hls || !Hls.isSupported()) { V.src = URL_(); return; }
-      hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
+      hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1, maxBufferLength: 6 }); // small head start until they press play
       hls.on(Hls.Events.ERROR, (_, e) => { if (e.fatal) ev('video_error', { type: e.type }); });
       hls.loadSource(URL_()); hls.attachMedia(V);
     }).catch(() => ev('video_error', { type: 'hls_load' }));
@@ -136,6 +142,7 @@
   function play() {
     POST.classList.add('off');
     V.muted = false;
+    if (hls) hls.config.maxBufferLength = 30;
     const p = V.play();
     if (!p) return;
     p.then(() => { O.classList.remove('muted'); setPP(); }).catch(() => {
@@ -168,7 +175,7 @@
     for (const k in CFG.marks) if (!hit[k] && t >= CFG.marks[k] && t < CFG.marks[k] + 5) { hit[k] = 1; ev('mark', { mark: k, captions_on: CC, sound_on: !V.muted }); }
     if (t >= dur() - 0.35) showForm('end');
   });
-  V.addEventListener('ended', () => showForm('end'));
+  V.addEventListener('ended', () => { ev('finished', { how: scrubbed ? 'scrubbed' : 'played' }); showForm('end'); });
   V.addEventListener('play', setPP);
   V.addEventListener('pause', setPP);
   V.addEventListener('loadedmetadata', draw);
@@ -187,7 +194,7 @@
   const endDrag = e => {
     if (!drag) return; drag = false; TK.classList.remove('drag');
     const to = seekX(e.clientX);
-    ev('control', { control: 'scrub' });
+    scrubbed = true; ev('control', { control: 'scrub' });
     if (to >= dur() - 1) { V.currentTime = Math.max(0, dur() - 0.2); showForm('scrub'); return; }
     pend = to; V.currentTime = to; ctl(true);
   };
@@ -195,7 +202,7 @@
   TK.addEventListener('pointercancel', endDrag);
 
   /* ---------- open / close ---------- */
-  let opened = false;
+  let opened = false, scrubbed = false;
   function open(src) {
     if (!CFG.id) return false;
     mount();
@@ -302,7 +309,11 @@
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       if (formOnly()) e.preventDefault();
     });
-    const warm = () => setTimeout(prepare, 600); // after the page has shown
-    if (document.readyState === 'complete') warm(); else addEventListener('load', warm);
+    // load the session only on intent (pointer or finger on a way in, or the demo has run its course), not on every page view
+    const INTENT = 'a[href^="/start/"],[data-one]' + (ME.dataset.inline ? ',' + ME.dataset.inline : '');
+    const want = e => { if (e.target.closest && e.target.closest(INTENT)) { prepare(); off(); } };
+    const off = () => ['pointerover', 'touchstart', 'focusin'].forEach(t => document.removeEventListener(t, want, true));
+    ['pointerover', 'touchstart', 'focusin'].forEach(t => document.addEventListener(t, want, { capture: true, passive: true }));
+    if (HOST) setTimeout(() => { if (document.visibilityState === 'visible') { prepare(); off(); } }, 25000); // demo ends on the button
   }
 })();
