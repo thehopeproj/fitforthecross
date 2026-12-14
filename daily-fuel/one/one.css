@@ -13,7 +13,7 @@
 .o1 .post.off{opacity:0;pointer-events:none}
 .o1 .hit{position:absolute;inset:0;z-index:2}
 /* X (GUIDED glass button) */
-.o1 .x{position:absolute;left:16px;top:calc(env(safe-area-inset-top) + 16px);width:46px;height:46px;border-radius:50%;background:rgba(24,20,18,.42);display:grid;place-items:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:8}
+.o1 .x{position:absolute;right:calc(env(safe-area-inset-right) + 16px);top:calc(env(safe-area-inset-top) + 16px);width:46px;height:46px;border-radius:50%;background:rgba(24,20,18,.42);display:grid;place-items:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:8}
 .o1 .x svg{width:20px;height:20px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round}
 .o1.form .x{left:auto;right:16px}
 .o1.signed .x{display:none} /* screen 4 has only Done */
