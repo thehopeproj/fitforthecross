@@ -250,6 +250,53 @@ body.hp .why .wrap{position:relative}
  body.hp .hiw .wrap{margin-top:0}
  body.hp .hiw{padding-top:120px}
  body.hp .why{padding:170px 0}
+ /* ===== POSTER HERO (SOCIAL MEDIA 10:55, Trey 10:42–10:54 Dec 14): one dark field, poster phone, inline email ===== */
+ body.hp .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center;padding:104px max(80px,calc((100vw - 1280px)/2 + 80px)) 36px;min-height:100vh;background:var(--ink);isolation:isolate}
+ body.hp .hero .bg{display:block;inset:0;background:url(hero-arena.jpg) center 35%/cover;opacity:.7;z-index:-2}
+ body.hp .hero .gr{display:block;z-index:-1;background:linear-gradient(90deg,rgba(20,18,17,.92) 0%,rgba(20,18,17,.80) 38%,rgba(20,18,17,.35) 62%,rgba(20,18,17,.25) 100%),linear-gradient(180deg,rgba(20,18,17,.35),rgba(20,18,17,0) 30%,rgba(20,18,17,0) 70%,rgba(20,18,17,.6))}
+ body.hp header{padding:0;position:absolute;left:max(80px,calc((100vw - 1280px)/2 + 80px));right:max(80px,calc((100vw - 1280px)/2 + 80px));top:40px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+ body.hp header .min{display:block;font:500 14px Body;color:var(--mut)}
+ body.hp .hero .txt{position:static;transform:none;width:auto;max-width:680px;margin:0;padding:0}
+ .eb{display:flex;align-items:center;gap:16px;font:700 13px Body;letter-spacing:2.8px;text-transform:uppercase;color:var(--or)}.eb:before{content:"";width:36px;height:2px;background:var(--or)}
+ body.hp .hero h1{font-size:clamp(68px,6.2vw,92px);line-height:.9;margin-top:18px}
+ body.hp .hero p.s{font-size:20px;line-height:1.42;margin-top:22px;max-width:31ch;color:rgba(241,239,230,.9)}
+ body.hp .hero .hb{display:none}
+ body.hp .hero .btn.b1{display:inline-flex;gap:14px;width:auto;height:64px;padding:0 32px;font-size:19px;letter-spacing:1.2px;margin-top:28px;box-shadow:0 10px 30px rgba(255,83,0,.28)}
+ .btn .pl{width:0;height:0;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+ body.hp .hero .free{margin-top:16px}
+ .hf{display:flex;flex-direction:row;gap:0;padding:0;margin-top:22px;width:min(560px,100%);height:58px;border:1.5px solid rgba(241,239,230,.28);border-radius:14px;overflow:hidden;background:rgba(241,239,230,.05)}
+ .hf:focus-within{border-color:rgba(241,239,230,.6)}
+ .hf input{flex:1;min-width:0;width:auto;height:100%;margin:0;border-radius:0;box-shadow:none;border:0;background:none;padding:0 20px;font:500 17px Body;color:var(--cr);outline:none}.hf input::placeholder{color:rgba(241,239,230,.55)}
+ .hf button{width:auto;height:100%;margin:0;border-radius:0;flex:none;border:0;padding:0 22px;background:var(--cr);color:var(--ink);font:700 14px Body;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap;cursor:pointer}.hf button:hover{background:#fff}.hf button[disabled]{opacity:.6}
+ .hf.bad{border-color:var(--or)}
+ .hfm{margin-top:10px;font:500 15px Body;color:var(--mut)}.hfm b{color:var(--cr)}
+ .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .proof{margin-top:34px;max-width:640px;border-top:1px solid rgba(241,239,230,.14);padding-top:22px;display:flex;gap:18px;align-items:center}
+ .proof img{width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid rgba(241,239,230,.25)}
+ .proof p{font:500 15px/1.45 Body;color:var(--mut)}.proof p b{color:var(--cr);font-weight:700}
+ body.hp .hcol{position:relative;left:auto;top:auto;transform:none;margin-right:60px;isolation:isolate;display:block}
+ .glow{position:absolute;left:50%;top:52%;width:1000px;height:1000px;transform:translate(-38%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(255,83,0,.55),rgba(255,83,0,.22) 45%,rgba(255,83,0,.07) 75%,rgba(255,83,0,0));filter:blur(14px)}
+ body.hp .hph,body.hp.one-on .hph{--h:min(760px,calc(100vh - 150px));box-shadow:0 0 0 2.5px #1d1c1b,0 0 0 3.5px #3a3836,0 0 0 5px #121111,0 0 0 6px #050505,0 50px 90px rgba(0,0,0,.55)}
+ .poster{position:absolute;inset:0;display:block;color:var(--cr);text-decoration:none}
+ .poster .vid{position:absolute;left:0;right:0;top:0;height:68%;background:url(poster-trey.jpg) center 18%/cover}
+ .poster .vid:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,12,0) 50%,#0d0c0c 98%)}
+ .poster .play{position:absolute;left:50%;top:44%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--or);box-shadow:0 0 0 10px rgba(255,83,0,.22),0 12px 30px rgba(0,0,0,.4);transition:transform .2s}
+ .poster:hover .play{transform:scale(1.06)}
+ .poster .play:after{content:"";position:absolute;left:34px;top:27px;border-left:22px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}
+ .poster .card{position:absolute;left:7%;right:7%;bottom:6.5%;display:block}
+ .poster .k{display:block;font:700 11px Body;letter-spacing:2.4px;color:var(--or);text-transform:uppercase}
+ .poster .t{display:block;font:800 30px/.98 LS;text-transform:uppercase;margin-top:8px;text-wrap:balance}
+ .poster q{display:block;font:500 15px/1.42 Body;margin-top:12px;quotes:"\201C" "\201D";text-wrap:balance}
+ .poster .r{display:block;font:700 11px Body;letter-spacing:2px;color:var(--or);margin-top:6px}
+ .poster .bar{display:block;margin-top:18px;height:3px;background:rgba(241,239,230,.22);border-radius:2px;position:relative}.poster .bar:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6%;background:var(--or);border-radius:2px}
+ .poster .tm{display:flex;justify-content:space-between;font:500 12px Body;color:var(--mut);margin-top:8px}
+ .hph .pill{position:absolute;z-index:6;display:flex;align-items:center;gap:9px;background:var(--cr);color:var(--ink);font:700 14px Body;padding:11px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.35);white-space:nowrap;transition:opacity .4s}
+ .hph .pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
+ .hph .p1{left:-96px;top:52%}.hph .p2{right:-64px;top:19%}
+ body.one-on .hph .pill{opacity:0;pointer-events:none}
+ body.hp .hdim.l{width:100%}body.hp .hdim.r{display:none}
+ body.hp .intro{display:none}
+ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 }
 
 .err{color:#ff8a50}
@@ -259,24 +306,32 @@ footer a{color:inherit}
 </style>
 <link rel="stylesheet" href="/daily-fuel/one/one.css?v=78bdb86d04">
 </head><body>
+<script>if(matchMedia('(min-width:1100px)').matches)document.body.classList.add('hp')</script>
 <div class="sbar" id="sbar"><img src="wm.png" alt="Fit for the Cross"><span class="sb"><a class="btn" href="/start/" data-pos="sbar">Try a fuel session &rarr;</a><a class="btn cr" href="#signup" data-one="form">Sign up for DAILY FUEL</a></span></div>
 
 <!-- 1 HERO -->
 <div class="hero">
  <div class="bg"></div><div class="gr"></div>
- <header><img src="wm.png" alt="Fit for the Cross"></header>
+ <header><img src="wm.png" alt="Fit for the Cross"><span class="min dk">A free ministry of The Hope Project</span></header>
  <div class="txt">
+  <div class="eb dk">Introducing DAILY&nbsp;FUEL</div>
   <h1>A devotional<br>you <em>do,</em><br>not&nbsp;just&nbsp;read.</h1>
   <p class="s">Your body needs fuel every day. So does your soul. DAILY&nbsp;FUEL is nutrition for your&nbsp;soul.</p>
   <div class="hb"><a class="btn" href="/start/" data-pos="hero">Try a fuel session &rarr;</a><a class="btn cr dk" href="#signup" data-one="form">Sign up for DAILY FUEL</a></div>
+  <a class="btn b1 dk" href="/start/" data-pos="hero"><span class="pl"></span>Try a fuel session &rarr;</a>
   <p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p>
+  <form class="hf dk" id="hf" novalidate><label class="vh" for="hfe">Email</label><input id="hfe" type="email" autocomplete="email" inputmode="email" placeholder="Your email address"><button type="submit">Sign up for DAILY&nbsp;FUEL</button></form>
+  <p class="hfm dk" id="hfm" hidden></p>
+  <div class="proof dk"><img src="coach.jpg" alt=""><p><b>Led by Coach Trey,</b> an ordained pastor and fitness coach with over 15&nbsp;years of experience. M.A.&nbsp;in Christian Leadership, Dallas Theological&nbsp;Seminary.</p></div>
   <span class="lk"><a href="#signup">Or send me tomorrow&rsquo;s fuel</a></span>
  </div>
  <div class="hdim l"></div><div class="hdim r"></div>
- <div class="hcol dk"><div class="intro">Introducing DAILY&nbsp;<em>FUEL</em></div>
+ <div class="hcol dk"><div class="glow"></div>
   <div class="hph"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><div class="hsc" id="hsc">
-   <a class="demo" href="/start/" data-pos="hero_phone" aria-label="Try a fuel session"><span class="f f1 dc"><img src="demo-clip.jpg?v=2" alt=""><video muted playsinline preload="none" aria-hidden="true"></video></span><img class="f f2" src="pv_n1.jpg" alt="" loading="lazy"><img class="f f3" src="pv_n2.jpg" alt="" loading="lazy"><img class="f f4" src="pv_n3.jpg" alt="" loading="lazy"><img class="f f5" src="pv_fedB.jpg" alt="" loading="lazy"><span class="pbtn">Try a fuel session &rarr;</span></a>
-   <span class="isl"></span></div></div></div>
+   <a class="poster" href="/start/" data-pos="hero_phone" aria-label="Try a fuel session"><span class="vid"></span><span class="play"></span>
+    <span class="card"><span class="k">DAILY FUEL session</span><span class="t">Gratitude</span><q>Give thanks to the Lord, for he is good; his love endures&nbsp;forever.</q><span class="r">PSALM 107:1 NIV</span><span class="bar"></span><span class="tm"><span>0:46</span><span>12:47</span></span></span></a>
+   <span class="isl"></span></div>
+   <span class="pill p1">200,000+ sessions shipped</span><span class="pill p2">Guided by Coach Trey</span></div></div>
 </div>
 
 <!-- 2 THREE BEATS -->
@@ -402,7 +457,11 @@ busy=true;b.disabled=true;er.hidden=true;FFTCSignup.send(n.value.trim(),m.value.
 </script>
 <script src="/daily-fuel/one/signup.js?v=7ade9bcb83"></script>
 <script src="/daily-fuel/one/one.js?v=49cbd71054" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
-<script>/* demo clip: loads after the page has painted; computers only; reduce-motion keeps the still */
-addEventListener('load',function(){var v=document.querySelector('.demo .dc video');if(!v||!matchMedia('(min-width:1100px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-setTimeout(function(){v.src='demo-clip-720.mp4?v=2';v.addEventListener('playing',function(){v.classList.add('on')},{once:true});var p=v.play();if(p)p.catch(function(){})},300)});</script>
+<script>
+/* Hero inline sign-up (computers): email only, Mailchimp method home_hero, GA4 sign_up on success via signup.js. No personal data to GA4. */
+(function(){var f=document.getElementById('hf');if(!f)return;var m=document.getElementById('hfe'),msg=document.getElementById('hfm'),b=f.querySelector('button'),busy=false;
+f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var v=m.value.trim();if(!FFTCSignup.okEmail(v)){f.classList.add('bad');m.focus();return;}f.classList.remove('bad');
+busy=true;b.disabled=true;msg.hidden=true;FFTCSignup.send('',v,'home_hero').then(function(ok){busy=false;b.disabled=false;
+if(ok){f.style.display='none';msg.innerHTML='<b>You&rsquo;re in.</b> Look for Coach Trey in your inbox tomorrow morning.';}else{msg.textContent='That didn\u2019t go through. Please check your email address and try again.';}msg.hidden=false;});});})();
+</script>
 </body></html>
