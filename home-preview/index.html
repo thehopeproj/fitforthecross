@@ -41,6 +41,7 @@ section{padding:64px 0}
 header{position:relative;padding:16px 20px}header img{height:26px;display:block}
 .hero .txt{position:relative;margin-top:auto;padding:0 22px 26px}
 .hero p.s{font-size:1.15rem;line-height:1.3;margin-top:12px}
+.free{display:flex;align-items:baseline;gap:10px;margin-top:14px;white-space:nowrap}.free b{font:800 22px LS;text-transform:uppercase;color:var(--or)}.free span{font:500 15px Body;color:rgba(241,239,230,.9);text-transform:none;letter-spacing:0}
 .hero .btn{margin-top:20px}
 .lk{display:block;text-align:center;font-size:.92rem;margin-top:14px;color:var(--mut)}.lk a{color:inherit;text-underline-offset:3px}
 /* beats */
@@ -163,7 +164,8 @@ body.hp .why .wrap{position:relative}
  .hero .gr{background:linear-gradient(90deg,rgba(20,18,17,0) 30%,rgba(20,18,17,.55) 48%,rgba(20,18,17,.92) 62%)}
  header{left:64px;top:34px}header img{height:32px}
  .hero .txt{margin:auto max(64px,calc((100vw - 1280px)/2 + 64px)) auto auto;width:min(600px,44vw);padding-top:60px}
- h1{font-size:clamp(6rem,8.6vw,9.6rem);line-height:.86}
+ h1{font-size:clamp(4.6rem,5.6vw,5.6rem);line-height:.86}
+ .free{margin-top:20px}.free{gap:12px}.free b{font-size:30px}.free span{font-size:18px}
  .hero p.s{font-size:1.5rem;line-height:1.36;margin-top:28px;max-width:30ch}
  .hero .btn{width:360px;height:64px;font-size:16px;margin-top:36px}
  .lk{font-size:1.05rem;margin-top:18px;text-align:left}
@@ -264,9 +266,10 @@ footer a{color:inherit}
  <div class="bg"></div><div class="gr"></div>
  <header><img src="wm.png" alt="Fit for the Cross"></header>
  <div class="txt">
-  <h1>Nutrition for your <em>soul.</em></h1>
-  <p class="s">Your body needs fuel every day. So does your soul. DAILY&nbsp;FUEL is how you feed it. A&nbsp;devotional you do, not just read.</p>
+  <h1>A devotional<br>you <em>do,</em><br>not&nbsp;just&nbsp;read.</h1>
+  <p class="s">Your body needs fuel every day. So does your soul. DAILY&nbsp;FUEL is nutrition for your&nbsp;soul.</p>
   <div class="hb"><a class="btn" href="/start/" data-pos="hero">Try a fuel session &rarr;</a><a class="btn cr dk" href="#signup" data-one="form">Sign up for DAILY FUEL</a></div>
+  <p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p>
   <span class="lk"><a href="#signup">Or send me tomorrow&rsquo;s fuel</a></span>
  </div>
  <div class="hdim l"></div><div class="hdim r"></div>
@@ -398,7 +401,7 @@ n.style.borderColor=okN?'':'#FF5300';m.style.borderColor=okE?'':'#FF5300';if(!ok
 busy=true;b.disabled=true;er.hidden=true;FFTCSignup.send(n.value.trim(),m.value.trim(),'home_bottom').then(function(ok){busy=false;b.disabled=false;if(ok){f.style.display='none';document.getElementById('done').classList.add('on');}else er.hidden=false;});});})();
 </script>
 <script src="/daily-fuel/one/signup.js?v=7ade9bcb83"></script>
-<script src="/daily-fuel/one/one.js?v=b9b707dcde" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
+<script src="/daily-fuel/one/one.js?v=49cbd71054" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
 <script>/* demo clip: loads after the page has painted; computers only; reduce-motion keeps the still */
 addEventListener('load',function(){var v=document.querySelector('.demo .dc video');if(!v||!matchMedia('(min-width:1100px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 setTimeout(function(){v.src='demo-clip-720.mp4?v=2';v.addEventListener('playing',function(){v.classList.add('on')},{once:true});var p=v.play();if(p)p.catch(function(){})},300)});</script>
