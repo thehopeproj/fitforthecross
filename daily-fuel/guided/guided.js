@@ -511,7 +511,7 @@ V.addEventListener('ended', finishVideo);
 // Files live at daily-fuel/captions/YYYY-MM/DD-warmup.vtt (copied in by build_guided_pages.py).
 // No file yet = no captions, nothing breaks.
 let CC = true, CAPS = null, capKey = '';
-CC = true;
+CC = !DESKTOP;
 try { const c = localStorage.getItem('fftc_cc'); if (c) CC = c !== '0'; } catch (e) {}
 const capCache = {};
 function vttTime(t) { const p = t.trim().split(':').map(parseFloat); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; }
