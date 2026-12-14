@@ -39,7 +39,7 @@
   O.innerHTML =
     '<div class="dimbg" data-a="close"></div>' +
     '<div class="box">' +
-      '<video playsinline webkit-playsinline preload="none" poster="' + CFG.base + 'poster.jpg"></video>' +
+      '<video playsinline webkit-playsinline preload="none"' + (HOST ? ' poster="' + CFG.base + 'poster.jpg"' : '') + '></video>' +
       '<div class="post" style="background-image:url(' + CFG.base + 'poster.jpg)"></div>' +
       '<div class="hit" data-a="tap"></div>' +
       '<button class="snd" data-a="unmute">' + (DESK ? 'Click' : 'Tap') + ' for sound</button>' +
@@ -65,7 +65,7 @@
   const V = $('video'), POST = $('.post'), PP = $('.pp'), TK = $('.tk'), TB = $('.tk b'), REM = $('.rem'), CCB = $('.ccb'), CAP = $('.cap'), CAPT = $('.cap span');
   const FORM = $('#o1form'), DONE = $('#o1done');
   if (HOST) O.classList.add('inl');
-  function mount() { if (!O.isConnected) (HOST || document.body).appendChild(O); }
+  function mount() { if (!O.isConnected) { if (!V.poster) V.poster = CFG.base + 'poster.jpg'; (HOST || document.body).appendChild(O); } } // phones: the poster loads only when the session opens
   const state = () => { document.body.classList.toggle('one-on', O.classList.contains('on')); };
 
   function fmt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }

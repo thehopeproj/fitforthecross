@@ -269,14 +269,14 @@ body.hp .why .wrap{position:relative}
  body.hp .hero .btn.b1{display:inline-flex;gap:14px;width:auto;height:64px;padding:0 32px;font-size:19px;letter-spacing:1.2px;margin-top:28px;box-shadow:0 10px 30px rgba(255,83,0,.28)}
  .btn .pl{width:0;height:0;border-left:13px solid #141211;border-top:8px solid transparent;border-bottom:8px solid transparent}
  body.hp .hero .free{margin-top:16px}
- .hf{display:flex;flex-direction:row;gap:0;padding:0;margin-top:22px;width:min(560px,100%);height:58px;border:1.5px solid rgba(241,239,230,.28);border-radius:14px;overflow:hidden;background:rgba(241,239,230,.05)}
+ .hf{display:flex;flex-direction:row;gap:0;padding:0;margin-top:22px;width:min(560px,100%);height:64px;border:1.5px solid rgba(241,239,230,.28);border-radius:14px;overflow:hidden;background:rgba(241,239,230,.05)}
  .hf:focus-within{border-color:rgba(241,239,230,.6)}
  .hf input{flex:1;min-width:0;width:auto;height:100%;margin:0;border-radius:0;box-shadow:none;border:0;background:none;padding:0 20px;font:500 17px Body;color:var(--cr);outline:none}.hf input::placeholder{color:rgba(241,239,230,.55)}
  .hf button{width:auto;height:100%;margin:0;border-radius:0;flex:none;border:0;padding:0 22px;background:var(--cr);color:var(--ink);font:700 14px Body;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap;cursor:pointer}.hf button:hover{background:#fff}.hf button[disabled]{opacity:.6}
  .hf.bad{border-color:var(--or)}
  .hfm{margin-top:10px;font:500 15px Body;color:var(--mut)}.hfm b{color:var(--cr)}
  .hfw{min-height:146px;margin-top:22px}.hfw .hf{margin-top:0}.hfw+.proof{margin-top:0}
- .hfw .nx-q{font-size:18px}.hfw .nx-f{display:flex;flex-direction:row;gap:0;margin-top:12px;width:min(560px,100%);height:58px;border:1.5px solid rgba(241,239,230,.6);border-radius:14px;overflow:hidden;background:rgba(241,239,230,.05)}
+ .hfw .nx-q{font-size:18px}.hfw .nx-f{display:flex;flex-direction:row;gap:0;margin-top:12px;width:min(560px,100%);height:64px;border:1.5px solid rgba(241,239,230,.6);border-radius:14px;overflow:hidden;background:rgba(241,239,230,.05)}
  .hfw .nx-f input{flex:1;min-width:0;height:100%;border:0;border-radius:0;background:none;padding:0 20px;font:500 17px Body;outline:none}
  .hfw .nx-f button{height:100%;border-radius:0;padding:0 26px;font-size:14px;letter-spacing:1.4px}
  .hfw .nx-m{font-size:15px;margin-top:10px}.hfw .nx-w{font-size:18px;line-height:1.45;max-width:30ch;color:var(--mut)}
@@ -656,6 +656,26 @@ body.mo .frow .free{margin:0}
 body.mo .figs>div{display:flex;flex-direction:column;justify-content:flex-end}
 body.mo .fold summary{text-wrap:balance}
 body.mo .fold:has(details[open]){padding-bottom:120px}
+/* APP ROADMAP 5:30 PM (consultant's mobile audit, Trey's decisions) */
+/* Decision 1: phone hero = Try + FREE only; the email sign-up lives in the close and at the end of the session */
+body.mo .hfw{display:none!important}
+body.mo .hero .free{margin-top:14px}
+body.mo .hero .free b{font-size:22px}
+body.mo .hero .free span{font-size:17px}
+/* Decision 2: the bar is a frosted band that matches the section behind it (dark by default, .lt on cream) */
+html{background:#141211}
+body.mo .stk{background:rgba(20,18,17,.84);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-top:1px solid rgba(241,239,230,.1)}
+body.mo .stk .free b{font-size:20px;color:#FF5300}
+body.mo .stk .free span{font-size:16px;color:#e6e3d9}
+body.mo .stk.lt{background:rgba(241,239,230,.88);border-top-color:rgba(20,18,17,.1)}
+body.mo .stk.lt .free b{color:#B83A00}
+body.mo .stk.lt .free span{color:#595650}
+/* sharper photos on 3x phones, loaded only as they come near the screen */
+body.mo .coach .ph{background-image:-webkit-image-set(url(coach-action-m780.jpg) 1x,url(coach-action-m1170.jpg) 3x);background-image:image-set(url(coach-action-m780.jpg) 1x,url(coach-action-m1170.jpg) 3x)}
+body.mo .why .wbg{background-image:-webkit-image-set(url(why-runner-m780.jpg) 1x,url(why-runner-m1170.jpg) 3x);background-image:image-set(url(why-runner-m780.jpg) 1x,url(why-runner-m1170.jpg) 3x)}
+body.mo .coach .ph:not(.in),body.mo .why .wbg:not(.in){background-image:none}
+/* tap areas and small type */
+body.mo .close .fine a{padding:13px 0;margin:-13px 0}
 </style>
 <link rel="stylesheet" href="/daily-fuel/one/one.css?v=1d406a3554">
 </head><body>
@@ -813,20 +833,27 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-pos
  var KEEP=1,others=KEEP?[]:[].slice.call(document.querySelectorAll('a[href^="/start/"]')).filter(function(a){return !bar.contains(a)});
  var foc=false,ft=0,vh0=window.visualViewport?visualViewport.height:innerHeight,on=false,q=0;
  function vis(e){var r=e.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight}
+ var LT=['.hiw','.what','.fold'].map(function(q){return document.querySelector(q)}).filter(Boolean),tc=document.querySelector('meta[name=theme-color]'),tone='';
+ function setTone(){var y=innerHeight-50,lt=LT.some(function(e){var r=e.getBoundingClientRect();return r.top<=y&&r.bottom>y}),t=on&&lt?'lt':'dk';if(t!==tone){tone=t;bar.classList.toggle('lt',lt);if(tc)tc.setAttribute('content',t==='lt'?'#f1efe6':'#141211')}}
  function upd(){q=0;var H=innerHeight,show=hb.getBoundingClientRect().bottom<0&&cl.getBoundingClientRect().top>H&&!foc&&!document.body.classList.contains('one-on')&&!others.some(vis);
   if(window.visualViewport&&vh0-visualViewport.height>150)show=false;
   if(show!==on){on=show;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.inert=!on;bar.querySelector('a').tabIndex=on?0:-1}}
- function sch(){upd()}
+ function sch(){upd();setTone()}
  addEventListener('scroll',sch,{passive:true});addEventListener('resize',sch);if(window.visualViewport)visualViewport.addEventListener('resize',sch);
  document.addEventListener('focusin',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){clearTimeout(ft);foc=true;sch()}});
  document.addEventListener('focusout',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){clearTimeout(ft);ft=setTimeout(function(){foc=false;sch()},300)}});
  new MutationObserver(sch).observe(document.body,{attributes:true,attributeFilter:['class']});
  /* with the keyboard up, keep the field and its button in view */
  document.addEventListener('focusin',function(e){if(e.target.type==='email'||e.target.name==='fname'){setTimeout(function(){var f=e.target.closest('form');if(f&&document.activeElement===e.target&&f.scrollIntoView)f.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},350)}});
- upd();})();
+ upd();setTone();
+ /* Coach + Why photos: load as they come near the screen (checked on every scroll) */
+ var lz=[].slice.call(document.querySelectorAll('.coach .ph,.why .wbg'));
+ function near(){lz=lz.filter(function(e){if(e.getBoundingClientRect().top<innerHeight+800){e.classList.add('in');return false}return true})}
+ near();addEventListener('scroll',near,{passive:true});addEventListener('resize',near);
+})();
 </script>
 <script src="/daily-fuel/one/signup.js?v=869980b56a"></script>
-<script src="/daily-fuel/one/one.js?v=9809120e0a" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
+<script src="/daily-fuel/one/one.js?v=a4d93044d4" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
 <script>
 /* Sign-up, one field everywhere (Dec 14): hero, slim bar, bottom. signup.js handles Mailchimp, the name step and GA4 (sign_up / name_given by method; no personal data). */
 FFTCSignup.mount(document.getElementById('hf'),{method:'home_hero',err:document.getElementById('hfm')});
