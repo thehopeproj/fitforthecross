@@ -272,7 +272,7 @@ footer a{color:inherit}
  <div class="hdim l"></div><div class="hdim r"></div>
  <div class="hcol dk"><div class="intro">Introducing DAILY&nbsp;<em>FUEL</em></div>
   <div class="hph"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><div class="hsc" id="hsc">
-   <a class="demo" href="/start/" data-pos="hero_phone" aria-label="Try a fuel session"><span class="f f1 dc"><img src="demo-clip.jpg" alt=""><video muted playsinline preload="none" aria-hidden="true"></video></span><img class="f f2" src="pv_n1.jpg" alt="" loading="lazy"><img class="f f3" src="pv_n2.jpg" alt="" loading="lazy"><img class="f f4" src="pv_n3.jpg" alt="" loading="lazy"><img class="f f5" src="pv_fedB.jpg" alt="" loading="lazy"><span class="pbtn">Try a fuel session &rarr;</span></a>
+   <a class="demo" href="/start/" data-pos="hero_phone" aria-label="Try a fuel session"><span class="f f1 dc"><img src="demo-clip.jpg" alt=""><video muted loop playsinline preload="none" aria-hidden="true"></video></span><img class="f f2" src="pv_n1.jpg" alt="" loading="lazy"><img class="f f3" src="pv_n2.jpg" alt="" loading="lazy"><img class="f f4" src="pv_n3.jpg" alt="" loading="lazy"><img class="f f5" src="pv_fedB.jpg" alt="" loading="lazy"><span class="pbtn">Try a fuel session &rarr;</span></a>
    <span class="isl"></span></div></div></div>
 </div>
 
@@ -401,5 +401,5 @@ busy=true;b.disabled=true;er.hidden=true;FFTCSignup.send(n.value.trim(),m.value.
 <script src="/daily-fuel/one/one.js?v=b9b707dcde" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
 <script>/* demo clip: loads after the page has painted; computers only; reduce-motion keeps the still */
 addEventListener('load',function(){var v=document.querySelector('.demo .dc video');if(!v||!matchMedia('(min-width:1100px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-setTimeout(function(){v.src='demo-clip-720.mp4';v.addEventListener('playing',function(){v.classList.add('on')},{once:true});var p=v.play();if(p)p.catch(function(){})},300)});</script>
+setTimeout(function(){v.src='demo-clip-720.mp4';v.addEventListener('playing',function(){v.classList.add('on');setTimeout(function(){v.pause()},7000)},{once:true});var p=v.play();if(p)p.catch(function(){})},300)});</script>
 </body></html>
