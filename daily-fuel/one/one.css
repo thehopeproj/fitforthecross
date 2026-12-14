@@ -57,7 +57,22 @@
 .o1 .yi{font:800 48px/.9 LS,Impact,sans-serif;color:var(--or);text-transform:uppercase}
 .o1 .dr{height:9px;width:84px;margin-top:24px;border-top:1px dashed rgba(241,239,230,.75);border-bottom:1px dashed rgba(241,239,230,.75);position:relative;flex:none}
 .o1 .dr::before{content:"";position:absolute;left:0;right:0;top:2px;border-top:3px solid var(--cr)}
-.o1 .lay .msg{font:500 21px/1.35 NH,system-ui,sans-serif;margin-top:20px}
+.o1 .lay .msg{font:500 21px/1.38 NH,system-ui,sans-serif;margin-top:20px;color:rgba(241,239,230,.92)}
+/* Dec 14 restyle (SOCIAL MEDIA 12:05 mock): his face blurred and dark behind, orange glow low, one field */
+.o1 .lay{background:radial-gradient(closest-side at 50% 100%,rgba(255,83,0,.3),rgba(255,83,0,.08) 60%,rgba(255,83,0,0)) 50% calc(100% + 260px)/620px 520px no-repeat,linear-gradient(180deg,rgba(13,12,12,.78) 0%,rgba(13,12,12,.9) 35%,#0d0c0c 70%),url(face.jpg) center 20%/cover #0d0c0c}
+.o1 .lay h2 em{font-style:normal;color:var(--or)}
+.o1 .lay .dr{width:64px;margin-top:18px}
+.o1 .lay .ef,.o1 .lay .nf{margin-top:26px;gap:12px}
+.o1 .lay form.bad input,.o1 .lay input.bad{border-color:var(--or)}
+.o1 .lay input{height:56px;border-radius:14px;font-size:17px;padding:0 18px}
+.o1 .lay input::placeholder{color:rgba(241,239,230,.5)}
+.o1 .lay .btn{border:0;cursor:pointer}
+.o1 .lay .foot{margin-top:auto;padding-top:20px;color:rgba(241,239,230,.5);font-size:12px}
+.o1 .lay .eb{margin-top:-14px;display:flex;align-items:center;gap:12px;font:700 12px NH,system-ui,sans-serif;letter-spacing:2.6px;text-transform:uppercase;color:var(--or)}.o1 .lay .eb:before{content:"";width:28px;height:2px;background:var(--or)}
+.o1 .lay .eb+h2{margin-top:12px}
+.o1 .lay .m{margin-top:14px;font:500 15px/1.45 NH,system-ui,sans-serif;color:rgba(241,239,230,.72)}
+.o1 #o1done .wa{margin-top:auto}
+.o1 .wa{background:none;border:0;cursor:pointer}
 /* computer: 9:16 box hovering over the dimmed page, X just outside its top right */
 @media (min-width:900px) and (min-aspect-ratio:1/1){
  .o1 .dimbg{background:rgba(10,9,9,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}

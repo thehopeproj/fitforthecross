@@ -48,22 +48,17 @@
         '<div class="tk" role="slider" aria-label="Position"><b></b></div><span class="rem">0:00 / ' + fmt(CFG.dur) + '</span>' +
         '<button class="ccb" data-a="cc" aria-label="Captions">CC</button></div>' +
       '<div class="lay" id="o1form">' +
-        '<h2>Your soul will be hungry again tomorrow.</h2>' +
-        '<form novalidate>' +
-          '<div><label for="o1n">First name</label><input id="o1n" name="fname" autocomplete="given-name"></div>' +
-          '<div><label for="o1e">Email</label><input id="o1e" name="email" type="email" autocomplete="email" inputmode="email"></div>' +
-          '<button class="btn" type="submit" style="margin-top:4px">Send me tomorrow’s fuel</button>' +
+        '<h2>Your soul will be hungry again <em>tomorrow.</em></h2><div class="dr"></div>' +
+        '<form novalidate class="ef">' +
+          '<input id="o1e" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Email">' +
+          '<button class="btn" type="submit">Sign up for DAILY\u00a0FUEL</button>' +
         '</form>' +
-        '<p class="fine">One email each morning, plus a few extras from Coach Trey. Free. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>' +
-        '<button class="wa" data-a="again">Watch again</button>' +
-        '<p class="proto">Prototype: nothing is sent.</p>' +
         '<p class="fine err" hidden>That didn\u2019t go through. Please check your email address and try again.</p>' +
+        '<p class="proto">Prototype: nothing is sent.</p>' +
+        '<p class="fine foot">One email each morning, plus a few extras from Coach Trey. Free. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>' +
+        '<button class="wa" data-a="again">Watch again</button>' +
       '</div>' +
-      '<div class="lay" id="o1done">' +
-        '<div class="yi">You’re in.</div><div class="dr"></div>' +
-        '<p class="msg">Look for Coach Trey in your inbox tomorrow morning.</p>' +
-        '<button class="btn cr" data-a="done" style="margin-top:28px">Done</button>' +
-      '</div>' +
+      '<div class="lay" id="o1done"></div>' +
     '</div>' +
     '<button class="x" data-a="close" aria-label="Close">' + IC.x + '</button>';
   const $ = s => O.querySelector(s);
@@ -268,24 +263,36 @@
   /* ---------- the form: LIVE (data-live="1" + signup.js) posts to Mailchimp, method first_session; otherwise a prototype that sends nothing ---------- */
   const LIVE = ME.dataset.live === '1' && window.FFTCSignup;
   if (LIVE) { const p = $('.proto'); if (p) p.remove(); }
-  let sending = false;
-  $('form').addEventListener('submit', e => {
-    e.preventDefault();
-    if (sending) return;
-    const n = $('#o1n'), m = $('#o1e'), b = $('form .btn'), er = $('.err');
-    const okN = n.value.trim().length > 0, okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());
-    n.classList.toggle('bad', !okN); m.classList.toggle('bad', !okE);
-    if (!okN) return n.focus();
-    if (!okE) return m.focus();
-    document.activeElement && document.activeElement.blur();
-    const ok = () => { signed = true; O.classList.add('signed'); FORM.classList.remove('on'); DONE.classList.add('on'); };
-    if (!LIVE) { ok(); ev('signup_prototype', {}); return; }
-    sending = true; b.disabled = true; b.style.opacity = '.6'; er.hidden = true;
-    FFTCSignup.send(n.value.trim(), m.value.trim(), 'first_session').then(good => {
-      sending = false; b.disabled = false; b.style.opacity = '';
-      if (good) ok(); else er.hidden = false;
+  // after the email: name step, then welcome (SOCIAL MEDIA 12:05 words). Follows a sign-up from any form on the page.
+  const WA = '<button class="wa" data-a="again">Watch again</button>';
+  const MSG = 'Look for Coach Trey in your inbox tomorrow morning.';
+  const esc = t => t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function stage(st, fname) {
+    signed = true; O.classList.add('signed');
+    if (st === 'ask') {
+      DONE.innerHTML = '<div class="eb">Welcome to DAILY\u00a0FUEL.</div><h2>What’s your name?</h2><div class="dr"></div>' +
+        '<form novalidate class="nf"><input id="o1n" name="fname" autocomplete="given-name" placeholder="First name" aria-label="First name" maxlength="40"><button class="btn cr" type="submit">Done</button></form>' +
+        '<p class="m">' + MSG + '</p>' + WA;
+      DONE.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const v = e.target.fname.value; if (LIVE) FFTCSignup.name(v); else stage('done', v.trim()); });
+    } else {
+      DONE.innerHTML = '<h2>' + (fname ? 'Welcome, <em>' + esc(fname) + '.</em>' : 'Welcome to <em>DAILY\u00a0FUEL.</em>') + '</h2><div class="dr"></div>' +
+        '<p class="msg">' + MSG + '</p><button class="btn cr" data-a="done" style="margin-top:30px">Done</button>' + WA;
+    }
+    if (atForm) { FORM.classList.remove('on'); DONE.classList.add('on'); }
+    if (st === 'ask' && atForm && O.classList.contains('on')) { const f = $('#o1n'); if (f) f.focus({ preventScroll: true }); }
+  }
+  if (LIVE) {
+    document.addEventListener('fftc:joined', () => stage('ask'));
+    document.addEventListener('fftc:named', e => stage('done', e.detail.fname));
+    FFTCSignup.mount($('#o1form form'), { method: 'first_session', err: $('.err') });
+  } else {
+    $('#o1form form').addEventListener('submit', e => {
+      e.preventDefault();
+      const m = $('#o1e');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim())) { m.classList.add('bad'); return m.focus(); }
+      ev('signup_prototype', {}); stage('ask');
     });
-  });
+  }
 
   /* ---------- wiring ---------- */
   if (CFG.mode === 'start') {

@@ -92,7 +92,12 @@ label{display:block;font:700 .7rem Body;letter-spacing:.16em;text-transform:uppe
 input{width:100%;height:52px;border-radius:12px;border:1.5px solid rgba(241,239,230,.35);background:rgba(241,239,230,.06);color:var(--cr);font:500 1rem Body;padding:0 14px}
 .btn.cr{background:var(--cr);color:var(--ink)}
 .fine{font-size:.82rem;color:var(--mut);margin-top:12px;line-height:1.45}.fine a{color:inherit}
-.done{display:none}.done.on{display:block}.done .yi{font:800 2.4rem LS;color:var(--or);text-transform:uppercase}
+.done{display:none}.done.on{display:block}
+[hidden]{display:none!important}
+/* name step after the email (signup.js .nx, SOCIAL MEDIA 12:05) */
+.nx-q{font:500 1.15rem/1.4 Body;color:var(--cr)}.nx-q b{font-weight:700}
+.nx-f{margin-top:14px}.nx-f button{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;border:0;background:var(--cr);color:var(--ink);font:700 15px Body;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer}
+.nx-m{font:500 1rem/1.45 Body;color:var(--mut);margin-top:12px}.nx-w{font-size:1.15rem;margin-top:0}.nx-w b{color:var(--cr)}
 .done p{font-size:1.15rem;margin-top:14px}.done .btn{margin-top:22px}
 footer{border-top:1px solid rgba(241,239,230,.12);padding:28px 0 60px;font-size:.82rem;color:var(--mut);line-height:1.6}
 footer img{height:16px;margin-bottom:12px;display:block}
@@ -270,6 +275,20 @@ body.hp .why .wrap{position:relative}
  .hf button{width:auto;height:100%;margin:0;border-radius:0;flex:none;border:0;padding:0 22px;background:var(--cr);color:var(--ink);font:700 14px Body;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap;cursor:pointer}.hf button:hover{background:#fff}.hf button[disabled]{opacity:.6}
  .hf.bad{border-color:var(--or)}
  .hfm{margin-top:10px;font:500 15px Body;color:var(--mut)}.hfm b{color:var(--cr)}
+ .hfw{min-height:146px;margin-top:22px}.hfw .hf{margin-top:0}.hfw+.proof{margin-top:0}
+ .hfw .nx-q{font-size:18px}.hfw .nx-f{display:flex;flex-direction:row;gap:0;margin-top:12px;width:min(560px,100%);height:58px;border:1.5px solid rgba(241,239,230,.6);border-radius:14px;overflow:hidden;background:rgba(241,239,230,.05)}
+ .hfw .nx-f input{flex:1;min-width:0;height:100%;border:0;border-radius:0;background:none;padding:0 20px;font:500 17px Body;outline:none}
+ .hfw .nx-f button{height:100%;border-radius:0;padding:0 26px;font-size:14px;letter-spacing:1.4px}
+ .hfw .nx-m{font-size:15px;margin-top:10px}.hfw .nx-w{font-size:18px;line-height:1.45;max-width:30ch;color:var(--mut)}
+ /* slim bar: email field in the bar (SOCIAL MEDIA 11:55 mock) */
+ .sbar .bf{display:flex;flex-direction:row;gap:0;margin:0;height:44px;width:420px;border:1.5px solid rgba(241,239,230,.24);border-radius:11px;overflow:hidden;background:rgba(241,239,230,.05)}
+ .sbar .bf:focus-within{border-color:rgba(241,239,230,.6)}.sbar .bf.bad{border-color:var(--or)}
+ .sbar .bf input,.sbar .nx-f input{flex:1;min-width:0;height:100%;border:0;border-radius:0;background:none;padding:0 16px;font:500 15px Body;outline:none}
+ .sbar .bf button,.sbar .nx-f button{height:100%;border:0;border-radius:0;padding:0 16px;background:var(--cr);color:var(--ink);font:700 12px Body;letter-spacing:1.3px;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+ .sbar .sb{align-items:center}.sbar .btn .pl{border-left-width:10px;border-top-width:6px;border-bottom-width:6px}.sbar .btn{gap:10px}
+ .sbar .nx{display:flex;align-items:center;gap:12px}.sbar .nx-q{font-size:15px;white-space:nowrap}
+ .sbar .nx-f{display:flex;flex-direction:row;gap:0;margin:0;height:44px;width:260px;border:1.5px solid rgba(241,239,230,.6);border-radius:11px;overflow:hidden;background:rgba(241,239,230,.05)}
+ .sbar .nx[data-stage=ask] .nx-m{display:none}.sbar .nx-w{font-size:15px;white-space:nowrap}
  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
  .proof{margin-top:34px;max-width:640px;border-top:1px solid rgba(241,239,230,.14);padding-top:22px;display:flex;gap:18px;align-items:center}
  .proof img{width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid rgba(241,239,230,.25)}
@@ -334,11 +353,12 @@ footer a{color:inherit}
  .cqs blockquote cite{font:500 14px Body;margin-top:8px;letter-spacing:0}
  body.hp .wil{display:none}
 }
+@media (min-width:1100px) and (max-width:1279px){.sbar .nx-f{width:190px}.sbar .bf{width:380px}.sbar .nx-w{white-space:normal;font-size:14px;line-height:1.25;max-width:460px;text-align:right}}
 </style>
-<link rel="stylesheet" href="/daily-fuel/one/one.css?v=78bdb86d04">
+<link rel="stylesheet" href="/daily-fuel/one/one.css?v=a062df5ae0">
 </head><body>
 <script>if(matchMedia('(min-width:1100px)').matches)document.body.classList.add('hp')</script>
-<div class="sbar" id="sbar"><img src="wm.png" alt="Fit for the Cross"><span class="sb"><a class="btn" href="/start/" data-pos="sbar">Try a fuel session &rarr;</a><a class="btn cr" href="#signup" data-one="form">Sign up for DAILY FUEL</a></span></div>
+<div class="sbar" id="sbar"><img src="wm.png" alt="Fit for the Cross"><span class="sb"><form class="bf" id="bf" novalidate><input type="email" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Email"><button type="submit">Sign up for DAILY&nbsp;FUEL</button></form><a class="btn" href="/start/" data-pos="sbar"><span class="pl"></span>Try a fuel session</a></span></div>
 
 <!-- 1 HERO -->
 <div class="hero">
@@ -351,8 +371,8 @@ footer a{color:inherit}
   <div class="hb"><a class="btn" href="/start/" data-pos="hero">Try a fuel session &rarr;</a><a class="btn cr dk" href="#signup" data-one="form">Sign up for DAILY FUEL</a></div>
   <a class="btn b1 dk" href="/start/" data-pos="hero"><span class="pl"></span>Try a fuel session</a>
   <p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p>
-  <form class="hf dk" id="hf" novalidate><label class="vh" for="hfe">Email</label><input id="hfe" type="email" autocomplete="email" inputmode="email" placeholder="Your email address"><button type="submit">Sign up for DAILY&nbsp;FUEL</button></form>
-  <p class="hfm dk" id="hfm" hidden></p>
+  <div class="hfw dk"><form class="hf" id="hf" novalidate><label class="vh" for="hfe">Email</label><input id="hfe" type="email" autocomplete="email" inputmode="email" placeholder="Your email address"><button type="submit">Sign up for DAILY&nbsp;FUEL</button></form>
+  <p class="hfm" id="hfm" hidden>That didn&rsquo;t go through. Please check your email address and try again.</p></div>
   <div class="proof dk"><img src="coach.jpg" alt=""><p><b>Led by Coach Trey,</b> an ordained pastor and fitness coach with over 15&nbsp;years of experience. M.A.&nbsp;in Christian Leadership, Dallas Theological&nbsp;Seminary.</p></div>
   <span class="lk"><a href="#signup">Or send me tomorrow&rsquo;s fuel</a></span>
  </div>
@@ -465,15 +485,12 @@ footer a{color:inherit}
  </div>
  <div>
   <form id="f" novalidate>
-   <div><label for="fn">First name</label><input id="fn" name="fname" autocomplete="given-name"></div>
    <div><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email"></div>
-   <button class="btn cr" style="margin-top:4px">Send me tomorrow&rsquo;s fuel</button>
+   <button class="btn cr" style="margin-top:4px">Sign up for DAILY&nbsp;FUEL</button>
    <p class="fine">One email each morning, plus a few extras from Coach Trey. Free. Unsubscribe anytime. <a href="/privacy/">Privacy policy</a></p>
    <p class="fine err" id="ferr" hidden>That didn&rsquo;t go through. Please check your email address and try again.</p>
   </form>
   <div class="done" id="done">
-   <div class="yi">You&rsquo;re in.</div>
-   <p>Look for Coach Trey in your inbox tomorrow morning.</p>
    <a class="btn" href="/start/" data-pos="after_signup">Try a fuel session &rarr;</a>
   </div>
  </div>
@@ -491,19 +508,13 @@ footer a{color:inherit}
 <script>
 /* GA4: which "Try a fuel session" was used (by position). No personal data. */
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-pos]');if(a&&typeof gtag==='function')gtag('event','try_session',{position:a.dataset.pos});},true);
-/* Real sign-up (Mailchimp, method home_bottom) */
-(function(){var f=document.getElementById('f'),n=document.getElementById('fn'),m=document.getElementById('em'),er=document.getElementById('ferr'),b=f.querySelector('button'),busy=false;
-f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var okN=n.value.trim().length>0,okE=FFTCSignup.okEmail(m.value.trim());
-n.style.borderColor=okN?'':'#FF5300';m.style.borderColor=okE?'':'#FF5300';if(!okN)return n.focus();if(!okE)return m.focus();
-busy=true;b.disabled=true;er.hidden=true;FFTCSignup.send(n.value.trim(),m.value.trim(),'home_bottom').then(function(ok){busy=false;b.disabled=false;if(ok){f.style.display='none';document.getElementById('done').classList.add('on');}else er.hidden=false;});});})();
 </script>
-<script src="/daily-fuel/one/signup.js?v=7ade9bcb83"></script>
-<script src="/daily-fuel/one/one.js?v=49cbd71054" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
+<script src="/daily-fuel/one/signup.js?v=6cebebd493"></script>
+<script src="/daily-fuel/one/one.js?v=16691b8567" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
 <script>
-/* Hero inline sign-up (computers): email only, Mailchimp method home_hero, GA4 sign_up on success via signup.js. No personal data to GA4. */
-(function(){var f=document.getElementById('hf');if(!f)return;var m=document.getElementById('hfe'),msg=document.getElementById('hfm'),b=f.querySelector('button'),busy=false;
-f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var v=m.value.trim();if(!FFTCSignup.okEmail(v)){f.classList.add('bad');m.focus();return;}f.classList.remove('bad');
-busy=true;b.disabled=true;msg.hidden=true;FFTCSignup.send('',v,'home_hero').then(function(ok){busy=false;b.disabled=false;
-if(ok){f.style.display='none';msg.innerHTML='<b>You&rsquo;re in.</b> Look for Coach Trey in your inbox tomorrow morning.';}else{msg.textContent='That didn\u2019t go through. Please check your email address and try again.';}msg.hidden=false;});});})();
+/* Sign-up, one field everywhere (Dec 14): hero, slim bar, bottom. signup.js handles Mailchimp, the name step and GA4 (sign_up / name_given by method; no personal data). */
+FFTCSignup.mount(document.getElementById('hf'),{method:'home_hero',err:document.getElementById('hfm')});
+FFTCSignup.mount(document.getElementById('bf'),{method:'home_bar'});
+FFTCSignup.mount(document.getElementById('f'),{method:'home_bottom',err:document.getElementById('ferr'),onstage:function(st){if(st==='done')document.getElementById('done').classList.add('on')}});
 </script>
 </body></html>
