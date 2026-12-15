@@ -262,7 +262,14 @@
     O.classList.remove('on'); state();
     document.documentElement.style.overflow = '';
     hist(false);
-    if (HOST && atForm && !signed) { atForm = false; FORM.classList.remove('on'); O.classList.remove('form'); } // X on the form = back to the demo
+    // iOS Safari (Trey's iPhone, Dec 15): after the scroll lock (and a keyboard) the page's bottom bar could be drawn above
+    // where it takes taps, so its buttons did nothing. Drop focus and nudge the scroll so Safari puts fixed things back.
+    if (!HOST) {
+      const a = document.activeElement; if (a && a.blur && O.contains(a)) a.blur();
+      const y = scrollY;
+      setTimeout(() => { scrollTo(0, y + 1); scrollTo(0, y); dispatchEvent(new Event('resize')); }, 80);
+    }
+    if (atForm && !signed) { atForm = false; FORM.classList.remove('on'); O.classList.remove('form'); } // X on the form = back to the demo
     if (signed) { atForm = false; signed = false; O.classList.remove('signed'); DONE.classList.remove('on'); O.classList.remove('form'); V.currentTime = 0; } // next open starts fresh
   }
 
