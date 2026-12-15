@@ -342,7 +342,7 @@ footer a{color:inherit}
  .hwc .btn{display:inline-flex;gap:14px;width:auto;height:64px;padding:0 34px;font-size:19px;letter-spacing:1.2px;box-shadow:0 10px 30px rgba(255,83,0,.25)}
  .hwc .free{margin-top:16px;gap:12px}.hwc .free b{font-size:30px;color:#B83A00}.hwc .free span{font-size:18px;color:#3a3633}
  /* ===== COACH PROOF BLOCK (SOCIAL MEDIA 12:55, Trey 12:50–12:53 Dec 14) ===== */
- body.hp .coach .ph{background:url(coach-action.jpg) 38% 30%/cover}
+ body.hp .coach .ph{background:var(--ink)}
  body.hp .coach .wrap>div:last-child{padding:110px max(80px,calc((100vw - 1280px)/2 + 80px)) 110px 80px!important}
  body.hp .coach h2{font-size:64px;line-height:.92}
  body.hp .coach p{font-size:22px;margin-top:24px}
@@ -358,7 +358,7 @@ footer a{color:inherit}
 @media (min-width:1100px){
  /* ===== WHY section (SOCIAL MEDIA 1:40 PM, Trey 1:35 Dec 14): words left, photo panel right, joined to Coach Trey by a hairline ===== */
  body.hp .why{padding:0;background:#0d0c0c;border-top:1px solid rgba(241,239,230,.12)}
- body.hp .why .wbg{inset:0 0 0 auto;width:48%;background:url(hero.jpg) 0% 28%/cover}
+ body.hp .why .wbg{inset:0 0 0 auto;width:48%;background:none}
  body.hp .why .wbg:after{background:linear-gradient(90deg,#0d0c0c 0%,rgba(13,12,12,.75) 22%,rgba(13,12,12,.25) 50%,rgba(13,12,12,.1) 100%),linear-gradient(180deg,rgba(13,12,12,.35),rgba(13,12,12,0) 25%,rgba(13,12,12,0) 75%,rgba(13,12,12,.45))}
  body.hp .why .wrap{max-width:1280px;padding:120px 80px;text-align:left}
  body.hp .why .eb{margin-bottom:18px}
@@ -545,7 +545,7 @@ footer a:hover,.soc a:hover{color:var(--cr)}
  /* COACH TREY */
  body.mo .coach{padding:0 0 var(--pad)}
  body.mo .coach .wrap{display:block!important;padding:0!important}
- body.mo .coach .ph{height:300px;background:url(coach-action-m780.jpg) center/cover;position:relative}
+ body.mo .coach .ph{height:300px;background:url(coach-m780.jpg) center/cover;position:relative}
  body.mo .coach .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,17,0) 55%,var(--ink))}
  body.mo .coach .wrap>div:last-child{position:relative;margin-top:-28px;padding:0 max(var(--g),env(safe-area-inset-right)) 0 max(var(--g),env(safe-area-inset-left))!important;display:block}
  body.mo .coach p{font:500 17px/1.55 Body;color:var(--bd);margin-top:20px}
@@ -560,7 +560,7 @@ footer a:hover,.soc a:hover{color:var(--cr)}
  body.mo .ctc{margin-top:36px}
  /* WHY */
  body.mo .why{padding:0 0 var(--pad);background:#0d0c0c;border-top:1px solid rgba(241,239,230,.12);text-align:left;min-height:0}
- body.mo .why .wbg{position:relative;inset:auto;display:block;width:auto;height:300px;opacity:1;background:url(why-runner-m780.jpg) center/cover}
+ body.mo .why .wbg{position:relative;inset:auto;display:block;width:auto;height:300px;opacity:1;background:url(runner-m780.jpg) center/cover}
  body.mo .why .wbg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,12,0) 55%,#0d0c0c)}
  body.mo .why .wrap{position:relative;margin-top:-28px;max-width:none;text-align:left}
  body.mo .why h2 span{display:block}
@@ -637,8 +637,6 @@ footer a:hover,.soc a:hover{color:var(--cr)}
  body.mo .sph{width:208px;height:454px;border-radius:34px}body.mo .sph .hsc{width:200px;height:446px;border-radius:30px}
  body.mo .hwc{text-align:center}body.mo .hwc .free{justify-content:center}
  body.mo .coach .ph,body.mo .why .wbg{height:auto;aspect-ratio:16/9}
- body.mo .coach .ph{background-image:url(coach-action.jpg);background-position:38% 30%}
- body.mo .why .wbg{background-image:url(hero.jpg);background-position:30% 28%}
  body.mo .coach .wrap>div:last-child,body.mo .why .wt{max-width:720px}
  body.mo .items{display:grid;grid-template-columns:1fr 1fr}body.mo .item.lead{grid-column:1/-1}
  body.mo .frow{display:flex;align-items:center;justify-content:space-between;gap:24px}body.mo .frow .free{margin:0}
@@ -702,14 +700,43 @@ body.mo .stk.lt{background:rgba(241,239,230,.88);border-top-color:rgba(20,18,17,
 body.mo .stk.lt .free b{color:#B83A00}
 body.mo .stk.lt .free span{color:#595650}
 /* sharper photos on 3x phones, loaded only as they come near the screen */
-body.mo .coach .ph{background-image:-webkit-image-set(url(coach-action-m780.jpg) 1x,url(coach-action-m1170.jpg) 3x);background-image:image-set(url(coach-action-m780.jpg) 1x,url(coach-action-m1170.jpg) 3x)}
-body.mo .why .wbg{background-image:-webkit-image-set(url(why-runner-m780.jpg) 1x,url(why-runner-m1170.jpg) 3x);background-image:image-set(url(why-runner-m780.jpg) 1x,url(why-runner-m1170.jpg) 3x)}
+body.mo .coach .ph{background-image:url(coach-m780.jpg);background-image:-webkit-image-set(url(coach-m780.jpg) 1x,url(coach-m1170.jpg) 2x);background-image:image-set(url(coach-m780.webp) type("image/webp") 1x,url(coach-m1170.webp) type("image/webp") 2x,url(coach-m780.jpg) type("image/jpeg") 1x,url(coach-m1170.jpg) type("image/jpeg") 2x)}
+body.mo .why .wbg{background-image:url(runner-m780.jpg);background-image:-webkit-image-set(url(runner-m780.jpg) 1x,url(runner-m1170.jpg) 2x);background-image:image-set(url(runner-m780.webp) type("image/webp") 1x,url(runner-m1170.webp) type("image/webp") 2x,url(runner-m780.jpg) type("image/jpeg") 1x,url(runner-m1170.jpg) type("image/jpeg") 2x)}
 body.mo .coach .ph:not(.in),body.mo .why .wbg:not(.in){background-image:none}
 /* tap areas and small type */
 body.mo .close .fine a{padding:13px 0;margin:-13px 0}
 /* Trey (iPhone, Dec 14): close email field and button sat 60 px apart; no reserved message line, so 12 px */
 body.mo .close .vmsg[hidden]{display:none!important}
 body.mo .close .vmsg{min-height:0;padding:0}
+/* Dec 15 · Coach + runner: SOCIAL MEDIA's crops in fixed 4:5 boxes (desktop + tablet); the browser no longer picks the crop */
+@media (min-width:1100px){
+ body.hp .coach .ph{display:flex;align-items:center;justify-content:center;min-height:0}
+ body.hp .coach .ph:before{content:"";display:block;width:min(100%,800px);aspect-ratio:4/5;background:url(coach-d1x.jpg) center/cover;background-image:-webkit-image-set(url(coach-d1x.jpg) 1x,url(coach-d2x.jpg) 2x);background-image:image-set(url(coach-d1x.webp) type("image/webp") 1x,url(coach-d2x.webp) type("image/webp") 2x,url(coach-d1x.jpg) type("image/jpeg") 1x,url(coach-d2x.jpg) type("image/jpeg") 2x)}
+ body.hp .why{min-height:calc(min(48vw,800px) * 1.25)}
+ body.hp .why .wbg{display:flex;align-items:center;justify-content:center}
+ body.hp .why .wbg:before{content:"";display:block;width:min(100%,800px);aspect-ratio:4/5;background:url(runner-d1x.jpg) center/cover;background-image:-webkit-image-set(url(runner-d1x.jpg) 1x,url(runner-d2x.jpg) 2x);background-image:image-set(url(runner-d1x.webp) type("image/webp") 1x,url(runner-d2x.webp) type("image/webp") 2x,url(runner-d1x.jpg) type("image/jpeg") 1x,url(runner-d2x.jpg) type("image/jpeg") 2x)}
+ body.hp .why .wbg:after{background:linear-gradient(90deg,#0d0c0c 0%,rgba(13,12,12,0) 10%)}
+ body.hp .coach .ph:not(.in):before,body.hp .why .wbg:not(.in):before{background-image:none}
+}
+@media (min-width:700px) and (max-width:1099px){
+ body.mo .coach .ph,body.mo .why .wbg{aspect-ratio:4/5;width:min(100%,560px);margin:0 auto;background:url(coach-d1x.jpg) center/cover;background-image:-webkit-image-set(url(coach-d1x.jpg) 1x,url(coach-d2x.jpg) 2x);background-image:image-set(url(coach-d1x.webp) type("image/webp") 1x,url(coach-d2x.webp) type("image/webp") 2x,url(coach-d1x.jpg) type("image/jpeg") 1x,url(coach-d2x.jpg) type("image/jpeg") 2x)}
+ body.mo .why .wbg{background:url(runner-d1x.jpg) center/cover;background-image:-webkit-image-set(url(runner-d1x.jpg) 1x,url(runner-d2x.jpg) 2x);background-image:image-set(url(runner-d1x.webp) type("image/webp") 1x,url(runner-d2x.webp) type("image/webp") 2x,url(runner-d1x.jpg) type("image/jpeg") 1x,url(runner-d2x.jpg) type("image/jpeg") 2x)}
+ body.mo .coach .ph:not(.in),body.mo .why .wbg:not(.in){background-image:none}
+}
+/* Dec 15 · desktop hero: spacing (SOCIAL MEDIA 2:40 PM) + the phone shows the session's first frame */
+@media (min-width:1100px){
+ body.hp:not(.mo) .hero .s.t{margin-top:15px;max-width:none}
+ body.hp:not(.mo) .hero .s.t .l:nth-child(2):after{content:"\A";white-space:pre}
+ body.hp .hero .txt .btn.b1{margin-top:36px}
+ body.hp .hfw{min-height:0;margin-top:36px}
+ body.hp .hfw+.proof{margin-top:40px}
+ body.hp .proof{padding-top:24px}
+ body.hp .poster .vid{top:7.5%;height:92.5%;-webkit-mask-image:none;mask-image:none;background:url(poster-f0-1080.jpg) 0 0/cover;background-image:-webkit-image-set(url(poster-f0-1080.webp) 1x);background-image:image-set(url(poster-f0-1080.webp) type("image/webp"),url(poster-f0-1080.jpg) type("image/jpeg"))}
+ body.hp .poster .vid:after{display:none}
+ body.hp .poster .play{top:79%;width:92px;height:92px;margin:-46px 0 0 -46px}
+ body.hp .poster .play:after{left:35px;top:28px;border-left:28px solid #141211;border-top:18px solid transparent;border-bottom:18px solid transparent}
+ body.hp .poster .ctp{position:absolute;left:50%;top:calc(79% + 62px);transform:translateX(-50%);font:700 15px Body;color:#fff;background:rgba(20,18,17,.55);padding:7px 14px;border-radius:999px;white-space:nowrap}
+}
 </style>
 <link rel="stylesheet" href="/daily-fuel/one/one.css?v=26ba49c230">
 </head><body>
@@ -736,7 +763,7 @@ body.mo .close .vmsg{min-height:0;padding:0}
  <div class="hcol dk"><div class="glow"></div>
   <div class="hph"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><div class="hsc" id="hsc">
    <a class="poster" href="/start/" data-pos="hero_phone" aria-label="Try a fuel session"><span class="vid"></span><span class="play"></span>
-    <span class="card"><span class="k">DAILY FUEL session</span><span class="t">Gratitude</span><q>Give thanks to the Lord, for he is good; his love endures&nbsp;forever.</q><span class="r">PSALM 107:1 NIV</span><span class="bar"></span><span class="tm"><span>0:46</span><span>12:47</span></span></span></a>
+    <span class="ctp">Click to start today&rsquo;s session</span></a>
    <span class="isl"></span></div>
    <span class="ppl p1">200,000+ sessions shipped</span><span class="ppl p2">Guided by Coach Trey</span></div></div>
 </div>
@@ -862,6 +889,12 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-pos
 /* Phones + tablets: the bottom "Try a fuel session" bar. Shows once the hero button has scrolled off the top and STAYS UP
    (Trey's try, Dec 14); hides from the close down, while a field has focus (keyboard), and while the session is open.
    KEEP=0 brings back the old rule (also hide while another Try button is on screen). */
+(function(){
+ /* Coach + Why photos (all screens): load as they come near the screen (checked on every scroll) */
+ var lz=[].slice.call(document.querySelectorAll('.coach .ph,.why .wbg'));
+ function near(){lz=lz.filter(function(e){if(e.getBoundingClientRect().top<innerHeight+800){e.classList.add('in');return false}return true})}
+ near();addEventListener('scroll',near,{passive:true});addEventListener('resize',near);
+})();
 (function(){if(!document.body.classList.contains('mo'))return;
  var bar=document.getElementById('stk'),hb=document.querySelector('.hiw'),cl=document.getElementById('signup');if(!bar||!hb||!cl)return;
  var KEEP=1,others=KEEP?[]:[].slice.call(document.querySelectorAll('a[href^="/start/"]')).filter(function(a){return !bar.contains(a)});
@@ -885,10 +918,6 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-pos
  /* with the keyboard up, keep the field and its button in view */
  document.addEventListener('focusin',function(e){if(e.target.type==='email'||e.target.name==='fname'){setTimeout(function(){var f=e.target.closest('form');if(f&&document.activeElement===e.target&&f.scrollIntoView)f.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},350)}});
  upd();setTone();addEventListener('load',sch);
- /* Coach + Why photos: load as they come near the screen (checked on every scroll) */
- var lz=[].slice.call(document.querySelectorAll('.coach .ph,.why .wbg'));
- function near(){lz=lz.filter(function(e){if(e.getBoundingClientRect().top<innerHeight+800){e.classList.add('in');return false}return true})}
- near();addEventListener('scroll',near,{passive:true});addEventListener('resize',near);
 })();
 </script>
 <script src="/daily-fuel/one/signup.js?v=869980b56a"></script>
