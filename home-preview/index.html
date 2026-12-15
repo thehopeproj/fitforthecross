@@ -710,13 +710,13 @@ body.mo .close .vmsg[hidden]{display:none!important}
 body.mo .close .vmsg{min-height:0;padding:0}
 /* Dec 15 · Coach + runner: SOCIAL MEDIA's crops in fixed 4:5 boxes (desktop + tablet); the browser no longer picks the crop */
 @media (min-width:1100px){
- body.hp .coach .ph{display:flex;align-items:center;justify-content:center;min-height:0}
- body.hp .coach .ph:before{content:"";display:block;width:min(100%,800px);aspect-ratio:4/5;background:url(coach-d1x.jpg) center/cover;background-image:-webkit-image-set(url(coach-d1x.jpg) 1x,url(coach-d2x.jpg) 2x);background-image:image-set(url(coach-d1x.webp) type("image/webp") 1x,url(coach-d2x.webp) type("image/webp") 2x,url(coach-d1x.jpg) type("image/jpeg") 1x,url(coach-d2x.jpg) type("image/jpeg") 2x)}
+ body.hp .coach .ph{min-height:0;background:#141211 url(coach-dt1x.jpg) center top/100% auto no-repeat;background-image:-webkit-image-set(url(coach-dt1x.jpg) 1x,url(coach-dt2x.jpg) 2x);background-image:image-set(url(coach-dt1x.webp) type("image/webp") 1x,url(coach-dt2x.webp) type("image/webp") 2x,url(coach-dt1x.jpg) type("image/jpeg") 1x,url(coach-dt2x.jpg) type("image/jpeg") 2x)}
  body.hp .why{min-height:calc(min(48vw,800px) * 1.25)}
  body.hp .why .wbg{display:flex;align-items:center;justify-content:center}
  body.hp .why .wbg:before{content:"";display:block;width:min(100%,800px);aspect-ratio:4/5;background:url(runner-d1x.jpg) center/cover;background-image:-webkit-image-set(url(runner-d1x.jpg) 1x,url(runner-d2x.jpg) 2x);background-image:image-set(url(runner-d1x.webp) type("image/webp") 1x,url(runner-d2x.webp) type("image/webp") 2x,url(runner-d1x.jpg) type("image/jpeg") 1x,url(runner-d2x.jpg) type("image/jpeg") 2x)}
  body.hp .why .wbg:after{background:linear-gradient(90deg,#0d0c0c 0%,rgba(13,12,12,0) 10%)}
- body.hp .coach .ph:not(.in):before,body.hp .why .wbg:not(.in):before{background-image:none}
+ body.hp .why .wt{max-width:min(620px,calc(52vw - max(0px,(100vw - 1280px) / 2) - 112px))}
+ body.hp .coach .ph:not(.in),body.hp .why .wbg:not(.in):before{background-image:none}
 }
 @media (min-width:700px) and (max-width:1099px){
  body.mo .coach .ph,body.mo .why .wbg{aspect-ratio:4/5;width:min(100%,560px);margin:0 auto;background:url(coach-d1x.jpg) center/cover;background-image:-webkit-image-set(url(coach-d1x.jpg) 1x,url(coach-d2x.jpg) 2x);background-image:image-set(url(coach-d1x.webp) type("image/webp") 1x,url(coach-d2x.webp) type("image/webp") 2x,url(coach-d1x.jpg) type("image/jpeg") 1x,url(coach-d2x.jpg) type("image/jpeg") 2x)}
