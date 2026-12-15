@@ -684,8 +684,15 @@ body.mo .stk .kw{flex:none;display:flex;align-items:center;gap:8px;height:var(--
 body.mo .stk .kw .pl{display:block;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
 body.mo .stk.lt .kw{border-color:rgba(20,18,17,.35);background:#fff;color:#141211}
 body.mo .stk .kw:active{transform:scale(.98)}
-@media (max-width:380px){body.mo .stk .r2 .su{font-size:13px;letter-spacing:.3px;padding:0 8px}body.mo .stk .kw{padding:0 10px;gap:6px;font-size:14px}}
+@media (max-width:380px){body.mo .stk .r2 .su{font-size:14px;letter-spacing:.2px;padding:0 8px}body.mo .stk .kw{padding:0 10px;gap:6px;font-size:14px}}
 @media (min-width:700px){body.mo .stk .r2{max-width:520px;margin:0 auto}}
+/* THE SENTENCE ON PHONES = PULL-QUOTE (Trey's pick "2", Dec 15 10:53 AM; SOCIAL MEDIA 11:00 AM, treatments-css.js T['2']) */
+.hero .s.t em{font-style:normal;color:inherit}
+body.mo .hero .s.t{font:700 clamp(21px,5.85vw,24px)/1.22 Body;color:#f1efe6;letter-spacing:-.2px;max-width:none;text-wrap:balance;margin-top:56px;border-left:4px solid #FF5300;padding:4px 0 4px 20px}
+body.mo .hero .s.t .l{display:block}body.mo .hero .s.t .l+.l{margin-top:6px}
+body.mo .hero .s.t em{color:#FF5300}body.mo .hero .s.t .nw{white-space:nowrap}
+body.mo .hero .proof{margin-top:36px}
+body.mo .hero .proof p{font-size:14px}
 /* Decision 2: the bar is a frosted band that matches the section behind it (dark by default, .lt on cream) */
 html{background:#141211}
 body.mo .stk{background:rgba(20,18,17,.84);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-top:1px solid rgba(241,239,230,.1)}
@@ -716,7 +723,7 @@ body.mo .close .vmsg{min-height:0;padding:0}
  <div class="txt">
   <div class="eb dk">Introducing DAILY&nbsp;FUEL</div>
   <h1>A devotional<br>you <em>do,</em><br>not&nbsp;just&nbsp;read.</h1>
-  <p class="s">Your body needs fuel every day. So does your soul. DAILY&nbsp;FUEL is nutrition for your&nbsp;soul.</p>
+  <p class="s t"><span class="l">Your body needs fuel <span class="nw">every day.</span></span> <span class="l">So does <span class="nw">your soul.</span></span> <span class="l">DAILY&nbsp;FUEL is <em>nutrition for your&nbsp;soul.</em></span></p>
   <a class="hcard" href="/start/" data-pos="hero_card" aria-label="Try a fuel session"><picture><source media="(min-width:1100px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source type="image/webp" srcset="poster-f0-720.webp 720w, poster-f0-1080.webp 1080w" sizes="(min-width:700px) 560px, 92vw"><img src="poster-f0-720.jpg" srcset="poster-f0-720.jpg 720w, poster-f0-1080.jpg 1080w" sizes="(min-width:700px) 560px, 92vw" alt="" width="720" height="1280" fetchpriority="high"></picture><span class="hcg"></span><span class="pcw"><span class="pc"></span><span class="tap">Tap to start today&rsquo;s session</span></span></a>
   <div class="hb"><a class="btn" href="/start/" data-pos="hero"><span class="pl"></span>Try a fuel session</a><a class="btn cr dk" href="#signup" data-one="form">Sign up for DAILY FUEL</a></div>
   <a class="btn b1 dk" href="/start/" data-pos="hero"><span class="pl"></span>Try a fuel session</a>
