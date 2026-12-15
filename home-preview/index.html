@@ -10,6 +10,7 @@
 <script>/* keep subscriber IDs out of Google tags and shared links */(function(){try{var u=new URL(location.href),k=0;["mc_eid","m"].forEach(function(p){if(u.searchParams.has(p)){u.searchParams.delete(p);k=1}});if(k)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4GXCXXJYKB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4GXCXXJYKB');gtag('config','AW-16954441745');</script>
+<link rel="preload" as="image" type="image/webp" imagesrcset="poster-f0-720.webp 720w, poster-f0-1080.webp 1080w" imagesizes="(min-width:700px) 560px, 92vw" media="(max-width:1099px)" fetchpriority="high">
 <link rel="preload" href="/daily-fuel/guided/nh-500.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="/daily-fuel/guided/ls-800.ttf" as="font" type="font/ttf" crossorigin>
 <style>
@@ -662,6 +663,19 @@ body.mo .hfw{display:none!important}
 body.mo .hero .free{margin-top:14px}
 body.mo .hero .free b{font-size:22px}
 body.mo .hero .free span{font-size:17px}
+/* PHONE HERO = OPTION 3 v2 (Trey's pick, Dec 15 9:08 AM; SOCIAL MEDIA 9:15 AM): logo, headline, the card (true first frame, one play disc, the whole card is the tap), FREE under it; sentence + words-only proof row below the first screen; bar from How it works */
+body.mo .hero header .min,body.mo .hero .eb,body.mo .hero .b1,body.mo .proof img{display:none!important}
+body.mo .hero .txt{display:flex;flex-direction:column}
+body.mo .hero h1{order:1}body.mo .hcard{order:2}body.mo .hero .txt>.free{order:3}body.mo .hero .s{order:4;margin-top:30px}body.mo .hero .proof{order:5}
+body.mo .hcard{--pd:92px;margin-top:20px;height:clamp(300px,calc(100svh - 140px - 2.85*var(--h1) - env(safe-area-inset-top)),640px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+body.mo .hcard img{object-position:center top}
+body.mo .hcg{background:linear-gradient(180deg,rgba(13,12,12,0) 45%,rgba(13,12,12,.6))}
+body.mo .pcw{position:absolute;left:50%;top:73%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:12px}
+body.mo .pc{position:relative;width:var(--pd);height:var(--pd);border-radius:50%;background:var(--or);box-shadow:0 0 0 12px rgba(255,83,0,.25),0 14px 34px rgba(0,0,0,.45)}
+body.mo .pc:after{content:"";position:absolute;left:38%;top:29%;border-left:calc(var(--pd)*.3) solid #141211;border-top:calc(var(--pd)*.2) solid transparent;border-bottom:calc(var(--pd)*.2) solid transparent}
+body.mo .tap{font:700 14px Body;color:#fff;background:rgba(20,18,17,.55);padding:6px 12px;border-radius:999px;white-space:nowrap}
+body.mo .hcard:active .pc{transform:scale(.96)}
+@media (max-height:700px){body.mo .hcard{--pd:80px}body.mo .pcw{top:77%}}
 /* Decision 2: the bar is a frosted band that matches the section behind it (dark by default, .lt on cream) */
 html{background:#141211}
 body.mo .stk{background:rgba(20,18,17,.84);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-top:1px solid rgba(241,239,230,.1)}
@@ -693,7 +707,7 @@ body.mo .close .vmsg{min-height:0;padding:0}
   <div class="eb dk">Introducing DAILY&nbsp;FUEL</div>
   <h1>A devotional<br>you <em>do,</em><br>not&nbsp;just&nbsp;read.</h1>
   <p class="s">Your body needs fuel every day. So does your soul. DAILY&nbsp;FUEL is nutrition for your&nbsp;soul.</p>
-  <a class="hcard" href="/start/" data-pos="hero_card" aria-label="Try a fuel session"><picture><source media="(min-width:1100px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source type="image/webp" srcset="poster-m700.webp 700w, poster-m1050.webp 1050w" sizes="(min-width:700px) 560px, 92vw"><img src="poster-m700.jpg" srcset="poster-m700.jpg 700w, poster-m1050.jpg 1050w" sizes="(min-width:700px) 560px, 92vw" alt="" width="700" height="856" fetchpriority="high"></picture><span class="hcg"></span><span class="hcc"><span class="k">DAILY FUEL session</span><span class="t">Gratitude</span><span class="bar"></span><span class="tm"><span>0:46</span><span>12:47</span></span></span><span class="play"></span></a>
+  <a class="hcard" href="/start/" data-pos="hero_card" aria-label="Try a fuel session"><picture><source media="(min-width:1100px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source type="image/webp" srcset="poster-f0-720.webp 720w, poster-f0-1080.webp 1080w" sizes="(min-width:700px) 560px, 92vw"><img src="poster-f0-720.jpg" srcset="poster-f0-720.jpg 720w, poster-f0-1080.jpg 1080w" sizes="(min-width:700px) 560px, 92vw" alt="" width="720" height="1280" fetchpriority="high"></picture><span class="hcg"></span><span class="pcw"><span class="pc"></span><span class="tap">Tap to start today&rsquo;s session</span></span></a>
   <div class="hb"><a class="btn" href="/start/" data-pos="hero"><span class="pl"></span>Try a fuel session</a><a class="btn cr dk" href="#signup" data-one="form">Sign up for DAILY FUEL</a></div>
   <a class="btn b1 dk" href="/start/" data-pos="hero"><span class="pl"></span>Try a fuel session</a>
   <p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p>
@@ -832,13 +846,13 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-pos
    (Trey's try, Dec 14); hides from the close down, while a field has focus (keyboard), and while the session is open.
    KEEP=0 brings back the old rule (also hide while another Try button is on screen). */
 (function(){if(!document.body.classList.contains('mo'))return;
- var bar=document.getElementById('stk'),hb=document.querySelector('.hero .b1'),cl=document.getElementById('signup');if(!bar||!hb||!cl)return;
+ var bar=document.getElementById('stk'),hb=document.querySelector('.hiw'),cl=document.getElementById('signup');if(!bar||!hb||!cl)return;
  var KEEP=1,others=KEEP?[]:[].slice.call(document.querySelectorAll('a[href^="/start/"]')).filter(function(a){return !bar.contains(a)});
  var foc=false,ft=0,vh0=window.visualViewport?visualViewport.height:innerHeight,on=false,q=0;
  function vis(e){var r=e.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight}
  var LT=['.hiw','.what','.fold'].map(function(q){return document.querySelector(q)}).filter(Boolean),tc=document.querySelector('meta[name=theme-color]'),tone='';
  function setTone(){var y=innerHeight-50,lt=LT.some(function(e){var r=e.getBoundingClientRect();return r.top<=y&&r.bottom>y}),t=on&&lt?'lt':'dk';if(t!==tone){tone=t;bar.classList.toggle('lt',lt);if(tc)tc.setAttribute('content',t==='lt'?'#f1efe6':'#141211')}}
- function upd(){q=0;var H=innerHeight,show=hb.getBoundingClientRect().bottom<0&&cl.getBoundingClientRect().top>H&&!foc&&!document.body.classList.contains('one-on')&&!others.some(vis);
+ function upd(){q=0;var H=innerHeight,show=hb.getBoundingClientRect().top<H*.9&&cl.getBoundingClientRect().top>H&&!foc&&!document.body.classList.contains('one-on')&&!others.some(vis);
   if(window.visualViewport&&vh0-visualViewport.height>150)show=false;
   if(show!==on){on=show;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.inert=!on;bar.querySelector('a').tabIndex=on?0:-1}}
  function sch(){upd();setTone()}
