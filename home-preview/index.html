@@ -676,6 +676,16 @@ body.mo .pc:after{content:"";position:absolute;left:38%;top:29%;border-left:calc
 body.mo .tap{font:700 14px Body;color:#fff;background:rgba(20,18,17,.55);padding:6px 12px;border-radius:999px;white-space:nowrap}
 body.mo .hcard:active .pc{transform:scale(.96)}
 @media (max-height:700px){body.mo .hcard{--pd:80px}body.mo .pcw{top:80%}}
+/* BAR, SECOND STATE (APP ROADMAP 10:25 AM, Dec 15; Trey 10:09 AM): after a start of 30 s or more, or the end screen: Sign up + Keep watching. Same height. */
+body.mo .stk .s2{display:none}body.mo .stk.after .s1{display:none}body.mo .stk.after .s2{display:block}
+body.mo .stk .r2{display:flex;gap:8px}
+body.mo .stk .r2 .su{flex:1;min-width:0;width:auto;padding:0 10px;white-space:nowrap;font-size:15px;letter-spacing:.6px}
+body.mo .stk .kw{flex:none;display:flex;align-items:center;gap:8px;height:var(--ctl);padding:0 12px;border-radius:14px;border:1.5px solid rgba(241,239,230,.6);background:rgba(241,239,230,.06);color:#f1efe6;font:700 15px Body;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.mo .stk .kw .pl{display:block;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+body.mo .stk.lt .kw{border-color:rgba(20,18,17,.35);background:#fff;color:#141211}
+body.mo .stk .kw:active{transform:scale(.98)}
+@media (max-width:380px){body.mo .stk .r2 .su{font-size:13px;letter-spacing:.3px;padding:0 8px}body.mo .stk .kw{padding:0 10px;gap:6px;font-size:14px}}
+@media (min-width:700px){body.mo .stk .r2{max-width:520px;margin:0 auto}}
 /* Decision 2: the bar is a frosted band that matches the section behind it (dark by default, .lt on cream) */
 html{background:#141211}
 body.mo .stk{background:rgba(20,18,17,.84);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-top:1px solid rgba(241,239,230,.1)}
@@ -832,7 +842,7 @@ body.mo .close .vmsg{min-height:0;padding:0}
  <div class="soc"><a href="https://instagram.com/thefitforthecross" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a><a href="https://tiktok.com/@fitforthecross" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.77-.39 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 107.13 6.29V8.69a8.19 8.19 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg></a><a href="https://youtube.com/@fitforthecross" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3 3 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3 3 0 00.5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3 3 0 002.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3 3 0 002.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a></div><br>
  <p class="niv">Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>
 </div></footer>
-<div class="stk" id="stk" aria-hidden="true" inert><a class="btn" href="/start/" data-pos="sticky" tabindex="-1"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div>
+<div class="stk" id="stk" aria-hidden="true" inert><div class="s1"><a class="btn" href="/start/" data-pos="sticky" tabindex="-1"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div><div class="s2"><div class="r2"><a class="btn su" href="#signup" data-bar="signup" tabindex="-1">Sign up for DAILY&nbsp;FUEL</a><button class="kw" type="button" data-bar="keep" tabindex="-1"><span class="pl"></span>Keep watching</button></div><p class="free"><b>Free.</b> <span>One email each morning.</span></p></div></div>
 <script>{const m=document.getElementById('mpv');if(m&&'IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){m.classList.add('go');o.disconnect()}},{threshold:.6});o.observe(m)}else if(m)m.classList.add('go')}{const q=new URLSearchParams(location.search).get('hero');if(window.matchMedia('(min-width:1100px)').matches)document.body.classList.add('hp');}{const b=document.getElementById('sbar'),h=document.querySelector('.hero');if(b&&h&&'IntersectionObserver' in window){new IntersectionObserver(e=>b.classList.toggle('on',!e[0].isIntersecting),{threshold:0}).observe(h)}}</script>
 <script>
 /* GA4: which "Try a fuel session" was used (by position). No personal data. */
@@ -852,17 +862,22 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-pos
  function vis(e){var r=e.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight}
  var LT=['.hiw','.what','.fold'].map(function(q){return document.querySelector(q)}).filter(Boolean),tc=document.querySelector('meta[name=theme-color]'),tone='';
  function setTone(){var y=innerHeight-50,lt=LT.some(function(e){var r=e.getBoundingClientRect();return r.top<=y&&r.bottom>y}),t=on&&lt?'lt':'dk';if(t!==tone){tone=t;bar.classList.toggle('lt',lt);if(tc)tc.setAttribute('content',t==='lt'?'#f1efe6':'#141211')}}
- function upd(){q=0;var H=innerHeight,show=hb.getBoundingClientRect().top<H*.9&&cl.getBoundingClientRect().top>H&&!foc&&!document.body.classList.contains('one-on')&&!others.some(vis);
+ var after=false,joined=false,sent=false;
+ function mode(){var a=!!(window.FFTCOne&&FFTCOne.tried());joined=joined||!!(window.FFTCOne&&FFTCOne.signed());if(a!==after){after=a;bar.classList.toggle('after',a)}}
+ document.addEventListener('fftc:tried',function(){mode();sch()});document.addEventListener('fftc:joined',function(){joined=true;sch()});
+ bar.addEventListener('click',function(e){var b=e.target.closest('[data-bar]');if(!b||!window.FFTCOne)return;e.preventDefault();if(b.dataset.bar==='signup')FFTCOne.form('bar');else FFTCOne.resume()});
+ function upd(){q=0;var H=innerHeight,show=!joined&&hb.getBoundingClientRect().top<H*.9&&cl.getBoundingClientRect().top>H&&!foc&&!document.body.classList.contains('one-on')&&!others.some(vis);
   if(window.visualViewport&&vh0-visualViewport.height>150)show=false;
-  if(show!==on){on=show;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.inert=!on;bar.querySelector('a').tabIndex=on?0:-1}}
- function sch(){upd();setTone()}
+  if(show!==on){on=show;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.inert=!on;[].forEach.call(bar.querySelectorAll('a,button'),function(x){x.tabIndex=on?0:-1})}
+  if(on&&after&&!sent){sent=true;if(typeof gtag==='function')gtag('event','bar_state',{state:'after_try'})}}
+ function sch(){mode();upd();setTone()}
  addEventListener('scroll',sch,{passive:true});addEventListener('resize',sch);if(window.visualViewport)visualViewport.addEventListener('resize',sch);
  document.addEventListener('focusin',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){clearTimeout(ft);foc=true;sch()}});
  document.addEventListener('focusout',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){clearTimeout(ft);ft=setTimeout(function(){foc=false;sch()},300)}});
  new MutationObserver(sch).observe(document.body,{attributes:true,attributeFilter:['class']});
  /* with the keyboard up, keep the field and its button in view */
  document.addEventListener('focusin',function(e){if(e.target.type==='email'||e.target.name==='fname'){setTimeout(function(){var f=e.target.closest('form');if(f&&document.activeElement===e.target&&f.scrollIntoView)f.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},350)}});
- upd();setTone();
+ upd();setTone();addEventListener('load',sch);
  /* Coach + Why photos: load as they come near the screen (checked on every scroll) */
  var lz=[].slice.call(document.querySelectorAll('.coach .ph,.why .wbg'));
  function near(){lz=lz.filter(function(e){if(e.getBoundingClientRect().top<innerHeight+800){e.classList.add('in');return false}return true})}
@@ -870,7 +885,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-pos
 })();
 </script>
 <script src="/daily-fuel/one/signup.js?v=869980b56a"></script>
-<script src="/daily-fuel/one/one.js?v=a4d93044d4" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
+<script src="/daily-fuel/one/one.js?v=8088883bb5" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
 <script>
 /* Sign-up, one field everywhere (Dec 14): hero, slim bar, bottom. signup.js handles Mailchimp, the name step and GA4 (sign_up / name_given by method; no personal data). */
 FFTCSignup.mount(document.getElementById('hf'),{method:'home_hero',err:document.getElementById('hfm')});

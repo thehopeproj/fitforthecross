@@ -63,10 +63,28 @@
     '<button class="x" data-a="close" aria-label="Close">' + IC.x + '</button>';
   const $ = s => O.querySelector(s);
   const V = $('video'), POST = $('.post'), PP = $('.pp'), TK = $('.tk'), TB = $('.tk b'), REM = $('.rem'), CCB = $('.ccb'), CAP = $('.cap'), CAPT = $('.cap span');
-  const FORM = $('#o1form'), DONE = $('#o1done');
+  const FORM = $('#o1form'), DONE = $('#o1done'), WAB = FORM.querySelector('.wa');
   if (HOST) O.classList.add('inl');
   function mount() { if (!O.isConnected) { if (!V.poster) V.poster = CFG.base + 'poster.jpg'; (HOST || document.body).appendChild(O); } } // phones: the poster loads only when the session opens
   const state = () => { document.body.classList.toggle('one-on', O.classList.contains('on')); };
+
+  /* ---------- AFTER A TRY (APP ROADMAP 10:25 AM, Dec 15; home page, phones + tablets only): the phone remembers that the
+     session was started (TRY seconds or more) and where it stopped, so the page's bottom bar can switch to "Sign up" +
+     "Keep watching" and a reload resumes. Stored on the device only (fftc_o1); nothing identifies a person. ---------- */
+  const TRY = 30; // seconds watched before the bar switches; one number, easy to change
+  const MEM = !HOST && CFG.mode === 'home';
+  const KEY = 'fftc_o1';
+  let mem = {};
+  if (MEM) try { mem = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { mem = {}; }
+  let resumeAt = MEM && mem.t > 0 && !mem.done ? mem.t : 0;
+  function save(o) {
+    if (!MEM) return;
+    const was = !!(mem.tried || mem.done);
+    Object.assign(mem, o);
+    try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {}
+    if (!was && (mem.tried || mem.done)) document.dispatchEvent(new CustomEvent('fftc:tried'));
+  }
+  const partial = () => MEM && mem.tried && !mem.done && !signed;
 
   function fmt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   const dur = () => (V.duration && isFinite(V.duration)) ? V.duration : CFG.dur;
@@ -152,14 +170,25 @@
   function showForm(how) {
     if (atForm) return;
     atForm = true; formHow = how; V.pause(); ctl(false);
+    if (how === 'end' || how === 'scrub') save({ done: 1, t: 0 });
+    MF.method = how === 'bar' ? 'after_try' : 'first_session'; // GA4 sign_up method: through the bar's button vs the session
+    WAB.textContent = partial() ? 'Keep watching' : 'Watch again';
     O.classList.add('form'); O.classList.remove('muted');
     (signed ? DONE : FORM).classList.add('on');
     ev('form_shown', { how });
   }
   function again() {
+    const keep = partial() && formHow === 'bar';
     atForm = false;
     FORM.classList.remove('on'); DONE.classList.remove('on'); O.classList.remove('form');
+    if (keep) { seekResume(); if (srcSet) play(); else prepare().then(play); ctl(false); ev('keep_watching', { from: 'form', at: Math.round(V.currentTime || 0) }); return; }
     V.currentTime = 0; play(); ev('control', { control: 'watch_again' });
+  }
+  // a reload or a return visit: start where they stopped
+  function seekResume() {
+    if (!resumeAt) return;
+    const t = resumeAt; resumeAt = 0;
+    if (V.readyState >= 1) V.currentTime = t; else V.addEventListener('loadedmetadata', () => { V.currentTime = t; }, { once: true });
   }
 
   /* ---------- time marks (v0.19, anonymous; console only in the prototype) ---------- */
@@ -167,6 +196,7 @@
   V.addEventListener('timeupdate', () => {
     draw();
     const t = V.currentTime;
+    if (MEM && t >= TRY && t < dur() - 1 && (!mem.tried || Math.abs(t - (mem.t || 0)) >= 5)) save({ tried: 1, t: Math.floor(t) });
     for (const k in CFG.marks) if (!hit[k] && t >= CFG.marks[k] && t < CFG.marks[k] + 5) { hit[k] = 1; ev('mark', { mark: k, captions_on: CC, sound_on: !V.muted }); }
     if (t >= dur() - 0.35) showForm('end');
   });
@@ -213,8 +243,9 @@
     if (HOST) { if (scrollY > 0) scrollTo({ top: 0, behavior: 'smooth' }); } // lower buttons: back up to the hero phone
     else document.documentElement.style.overflow = 'hidden';
     hist(true);
-    if (atForm && formHow === 'button' && !signed) { atForm = false; FORM.classList.remove('on'); O.classList.remove('form'); } // came for the form, now wants the video
+    if (atForm && (formHow === 'button' || formHow === 'bar') && !signed) { atForm = false; FORM.classList.remove('on'); O.classList.remove('form'); } // came for the form, now wants the video
     if (!atForm && V.currentTime >= dur() - 1) V.currentTime = 0;
+    if (!atForm && !(V.currentTime > 0)) seekResume();
     ev(opened ? 'reopen' : 'open', { from: src, at: Math.round(V.currentTime || 0) });
     opened = true;
     if (atForm) return true;
@@ -225,6 +256,7 @@
   }
   function close(why) {
     V.pause();
+    if (MEM && !atForm && V.currentTime >= TRY && V.currentTime < dur() - 1) save({ tried: 1, t: Math.floor(V.currentTime) });
     ev('close', { why, at: Math.round(V.currentTime || 0), form: atForm, signed });
     if (CFG.mode === 'start') { location.href = '/?utm_source=first_session&utm_medium=referral&utm_campaign=front_door&utm_content=' + why; return; }
     O.classList.remove('on'); state();
@@ -247,15 +279,17 @@
     }
   });
   // the sign-up form on its own (the cream "Sign up for DAILY FUEL" buttons)
-  function formOnly() {
+  function formOnly(how) {
     if (!CFG.id) return false;
     mount(); O.classList.add('on'); state();
     if (HOST) { if (scrollY > 0) scrollTo({ top: 0, behavior: 'smooth' }); } else document.documentElement.style.overflow = 'hidden';
     hist(true);
-    if (!atForm) showForm('button');
+    if (!atForm) showForm(how === 'bar' ? 'bar' : 'button');
     return true;
   }
-  window.FFTCOne = { open, form: formOnly };
+  // the bar's "Keep watching": open and carry on where they stopped
+  function resume() { const ok = open('bar_keep'); ev('keep_watching', { from: 'bar', at: Math.round(V.currentTime || resumeAt || 0) }); return ok; }
+  window.FFTCOne = { open, form: formOnly, resume, tried: () => !!(MEM && (mem.tried || mem.done) && !mem.signed), signed: () => !!(MEM && mem.signed) };
   // inside the phone: moving the mouse over it brings the pill up
   if (HOST) O.addEventListener('mousemove', () => { if (O.classList.contains('on') && !atForm) ctl(true); });
   // inside the phone: scrolling the hero out of view pauses it
@@ -273,6 +307,7 @@
 
   /* ---------- the form: LIVE (data-live="1" + signup.js) posts to Mailchimp, method first_session; otherwise a prototype that sends nothing ---------- */
   const LIVE = ME.dataset.live === '1' && window.FFTCSignup;
+  var MF = { method: 'first_session', err: $('.err') };
   if (LIVE) { const p = $('.proto'); if (p) p.remove(); }
   // after the email: name step, then welcome (SOCIAL MEDIA 12:05 words). Follows a sign-up from any form on the page.
   const WA = '<button class="wa" data-a="again">Watch again</button>';
@@ -293,9 +328,9 @@
     if (st === 'ask' && atForm && O.classList.contains('on')) { const f = $('#o1n'); if (f) f.focus({ preventScroll: true }); }
   }
   if (LIVE) {
-    document.addEventListener('fftc:joined', () => stage('ask'));
+    document.addEventListener('fftc:joined', () => { save({ signed: 1 }); stage('ask'); });
     document.addEventListener('fftc:named', e => stage('done', e.detail.fname));
-    FFTCSignup.mount($('#o1form form'), { method: 'first_session', err: $('.err') });
+    FFTCSignup.mount($('#o1form form'), MF);
   } else {
     $('#o1form form').addEventListener('submit', e => {
       e.preventDefault();
