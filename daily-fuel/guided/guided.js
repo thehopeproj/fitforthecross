@@ -100,25 +100,6 @@ function tlog(what, secs) {
   b.append('entry.1293443790', String(what).slice(0, 100)); b.append('entry.1888284567', secs == null ? '' : String(secs)); b.append('entry.300990008', DESK ? 'desktop' : 'touch');
   try { fetch('https://docs.google.com/forms/d/e/1FAIpQLSfT3fb_1PU0GiKvQMBonKXZrU5frqbGs7ZoT3arRYN-SQ_H_w/formResponse', { method: 'POST', mode: 'no-cors', body: b, keepalive: true }).catch(() => {}); } catch (e) {}
 }
-/* Team-only test videos (Trey's music-bed test: warm-ups Dec 4–11, wrap-ups Dec 5–11). Cohort and YouTube keep the published files. Remove after the test. */
-const TEAM_VIDEO = {
-  '2026-12-04_warmup': '80e0cc6bc6b8193ef24f716e8470a2b3',
-  '2026-12-05_warmup': 'a4a548982669219fa588faea6d982189',
-  '2026-12-06_warmup': 'a24661d7ab3522c2519dd6b1377b67b5',
-  '2026-12-07_warmup': '3b133f057119ab6a3e74430d569e1fad',
-  '2026-12-08_warmup': '2b72ba7e66e5d01810cccdd92ff225eb',
-  '2026-12-09_warmup': '7ff8925d1792abe386817aaa0054aea7',
-  '2026-12-10_warmup': '9fd75523f655e1798a624835bb0e2081',
-  '2026-12-11_warmup': 'ce22da79b1822c73e3d77dedd06ed538',
-  /* wrap-up bed "Big World" (Dec 5–11) */
-  '2026-12-05_wrapup': '1b1fabdd9b87e27066287917899d8c4e',
-  '2026-12-06_wrapup': 'ed9405983d6cb02ced3012c05d10b82c',
-  '2026-12-07_wrapup': 'b360f2e26aac67914352a0af72f70019',
-  '2026-12-08_wrapup': '88a6e13bea02697dfa8b51eaa758d962',
-  '2026-12-09_wrapup': '449183a9593026ffbb8dddadd3212a3f',
-  '2026-12-10_wrapup': 'ce181e3c048a77c7dd777a49beca6572',
-  '2026-12-11_wrapup': 'f7335798bb81fb76258323058890a4a3'
-};
 const SPEED = TEAM && Q.get('fast') ? 30 : 1;
 
 if (!TEAM && !FIRST) {
@@ -219,8 +200,7 @@ function load(d) {
   DAY = d;
   S = d.session.map(x => {
     if (x.type === 'video') {
-      const tv = TEAM && TEAM_VIDEO[d.date + '_' + x.role];
-      return { t: 'video', role: x.role, video: tv ? { provider: 'stream', id: tv } : x.video, total: x.seconds };
+      return { t: 'video', role: x.role, video: x.video, total: x.seconds };
     }
     if (x.type === 'action') {
       const m = x.minutes || CFG.actMinutes;

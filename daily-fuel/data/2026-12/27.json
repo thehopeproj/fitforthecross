@@ -17,7 +17,7 @@
       "role": "warmup",
       "video": {
         "provider": "stream",
-        "id": "d26f053f36a7d204c985c92c57068717"
+        "id": "77fb939b943de4aebee18d7cda28c685"
       },
       "seconds": 177.81
     },
@@ -34,7 +34,7 @@
       "role": "wrapup",
       "video": {
         "provider": "stream",
-        "id": "6fd0e3f1715ccf6b5de1e26d3dd36935"
+        "id": "b842a59c82451cbf8d5522fc1043b25c"
       },
       "seconds": 89.71
     }
