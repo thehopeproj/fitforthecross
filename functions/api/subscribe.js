@@ -68,6 +68,10 @@ async function welcomeTagId(key) {
 }
 const addTag = (key, id, email) => mc(key, `/lists/${LIST_ID}/segments/${id}/members`, 'POST', { email_address: email });
 
+// JOINED (MERGE10): the sign-up date in Central time as a number, YYYYMMDD (APP ROADMAP Dec 16, Track 3).
+// Set only when a brand-new member is created; never overwritten, never sent to GA4.
+const centralDate = () => +new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
+
 const okEmail = e => typeof e === 'string' && e.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(e);
 const cleanName = n => (typeof n === 'string' ? n : '').replace(/[\u0000-\u001f<>"{}|*\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
 const cleanText = (s, n) => (typeof s === 'string' ? s : '').replace(/[\u0000-\u001f<>]/g, '').slice(0, n);
@@ -82,7 +86,7 @@ async function stepEmail(req, key, body) {
     const r = await mc(key, `/lists/${LIST_ID}/members`, 'POST', {
       email_address: email,
       status: 'subscribed',
-      merge_fields: { SOURCE: cleanText(body.source, 250) || 'direct' },
+      merge_fields: { SOURCE: cleanText(body.source, 250) || 'direct', JOINED: centralDate() },
     });
     if (!r.ok) {
       const e = await r.json().catch(() => ({}));
