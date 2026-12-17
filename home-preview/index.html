@@ -738,6 +738,11 @@ body.mo .close .vmsg{min-height:0;padding:0}
  body.hp .poster .play:after{left:35px;top:28px;border-left:28px solid #141211;border-top:18px solid transparent;border-bottom:18px solid transparent}
  body.hp .poster .ctp{position:absolute;left:50%;top:calc(79% + 62px);transform:translateX(-50%);font:700 15px Body;color:#fff;background:rgba(20,18,17,.55);padding:7px 14px;border-radius:999px;white-space:nowrap}
 }
+/* Dec 17 tablet fixes (SOCIAL MEDIA 5:55 PM): header stays in the flow at 900–1099 like below 900; How-it-works phones shrink to fit at ~700 */
+@media (min-width:900px) and (max-width:1099px){body.mo .hero header{position:relative;top:auto;left:auto;right:auto}}
+@media (min-width:700px) and (max-width:1099px){body.mo .sph{width:min(208px,100%);height:auto;aspect-ratio:208/454}body.mo .sph .hsc{width:100%;height:100%}}
+/* resize reload: a blink of ink, never a half-set-up layout */
+html.swap{background:#141211}html.swap body{visibility:hidden}
 </style>
 <link rel="stylesheet" href="/daily-fuel/one/one.css?v=26ba49c230">
 </head><body>
@@ -748,10 +753,10 @@ body.mo .close .vmsg{min-height:0;padding:0}
  var q=matchMedia('(min-width:1100px)'),b=document.body,m=q.matches?'hp':'mo';b.classList.add(m);
  try{var r=sessionStorage.getItem('fftc_hp_y');if(r!==null){sessionStorage.removeItem('fftc_hp_y');var y=function(){scrollTo({top:+r*document.documentElement.scrollHeight,behavior:'instant'})};addEventListener('load',function(){y();setTimeout(y,300)})}}catch(e){}
  function busy(){if(b.classList.contains('one-on'))return true;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return true;
-  return [].some.call(document.querySelectorAll('form input[type=email],form input[name=fname]'),function(i){return i.value&&i.offsetParent})}
+  return [].some.call(document.querySelectorAll('form input[type=email],form input[name=fname]'),function(i){return i.value})}
  function go(){if((q.matches?'hp':'mo')===m)return;if(busy()){setTimeout(go,1000);return}
-  try{sessionStorage.setItem('fftc_hp_y',String(scrollY/document.documentElement.scrollHeight))}catch(e){}location.reload()}
- var t;function ch(){clearTimeout(t);t=setTimeout(go,250)}
+  try{sessionStorage.setItem('fftc_hp_y',String(scrollY/document.documentElement.scrollHeight))}catch(e){}document.documentElement.classList.add('swap');location.reload()}
+ var t;function ch(){b.classList.remove('hp','mo');b.classList.add(q.matches?'hp':'mo');clearTimeout(t);t=setTimeout(go,250)}
  q.addEventListener?q.addEventListener('change',ch):q.addListener(ch);
 })()</script>
 <div class="sbar" id="sbar"><img src="wm.png" alt="Fit for the Cross"><span class="sb"><form class="bf" id="bf" novalidate><input type="email" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Email"><button type="submit">Sign up for DAILY&nbsp;FUEL</button></form><a class="btn" href="/start/" data-pos="sbar"><span class="pl"></span>Try a fuel session</a></span></div>
