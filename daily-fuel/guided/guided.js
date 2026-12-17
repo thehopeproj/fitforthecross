@@ -79,6 +79,22 @@ try {
   if (m !== null || Q.has('mc_eid')) { const u = new URL(location.href); u.searchParams.delete('m'); u.searchParams.delete('mc_eid'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
   if (!TEAM) MCODE = localStorage.getItem('fftc_guided_m') || '';
 } catch (e) {}
+/* v0.27 named rows (APP ROADMAP Dec 17, Trey told the cohort): one row per nutrient / Active Fueling step, same form,
+   real mode with a member code only. Never GA4. */
+function attendStep(kind, k, name, minutes, timerSecs, chime) {
+  if (FIRST || TEAM || !MCODE || !DAY) return;
+  const key = 'fftc_att_' + DAY.date + '_' + kind + '_' + k;
+  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+  const b = new URLSearchParams();
+  b.append('entry.1703269033', MCODE); b.append('entry.1650235063', DAY.date); b.append('entry.1293443790', kind);
+  b.append('entry.1781380955', String(name || '').slice(0, 100)); b.append('entry.1047731815', minutes == null ? '' : String(minutes));
+  b.append('entry.491038840', String(timerSecs)); b.append('entry.524889517', chime ? 'yes' : 'no');
+  try { fetch('https://docs.google.com/forms/d/e/1FAIpQLScQ1743TtUUnFbv_SptU05BoO40LZhm7oyAZONAygYjuONQJg/formResponse', { method: 'POST', mode: 'no-cors', body: b, keepalive: true }).catch(() => {}); } catch (e) {}
+}
+/* v0.26 anonymous tag: how many sessions this device has started (no code, no id). */
+let RUNS = 0; try { RUNS = +localStorage.getItem('fftc_guided_runs') || 0; } catch (e) {}
+const devSessions = () => RUNS <= 1 ? 'first' : RUNS <= 4 ? '2_4' : '5_plus';
+function countRun() { if (TEAM || FIRST) return; RUNS++; try { localStorage.setItem('fftc_guided_runs', String(RUNS)); } catch (e) {} }
 function attend(what) {
   if (FIRST || TEAM || !MCODE || !DAY) return;
   const key = 'fftc_att_' + DAY.date + '_' + what;
@@ -139,6 +155,7 @@ function ev(name, extra) {
     step_name: stepName(n),
     device_mode: DESK ? 'desktop' : 'touch',
   }, extra || {});
+  if (/^guided_(start|video_end|nutrient_end|action_end|complete|exit)$/.test(name)) p.device_sessions = devSessions();
   if (TEAM || FIRST) { console.log('[guided] ' + name + ' ' + JSON.stringify(p)); return; }
   p.transport_type = 'beacon';
   gtag('event', name, p);
@@ -725,6 +742,7 @@ function closeStep() {
       reached_chime: !!cur.chimeAt, seconds_after_chime: cur.chimeAt ? sec(now - cur.chimeAt) : 0,
       paused_count: cur.paused, hidden_seconds: sec(hid),
     });
+    attendStep(t, cur.k, stepName(cur.k), S[cur.k].min, Math.round(tSec()), !!cur.chimeAt);
   }
 }
 // Leaving a video forward: the video slides up and off while the next screen rises in behind it,
@@ -760,7 +778,7 @@ let swapT = null, first = true;
 function go(k, via) {
   if (!S || k < -1 || k > S.length) return;
   const prev = n;
-  if (prev === -1 && k >= 0 && cur) { ev('guided_control', { control: 'begin', action: via === 'swipe' ? 'swipe' : 'tap' }); ev('guided_start', { seconds_on_opening: sec(Date.now() - cur.t0) }); attend('started'); runStart = Date.now(); viewed = new Set(); completeSent = false; }
+  if (prev === -1 && k >= 0 && cur) { ev('guided_control', { control: 'begin', action: via === 'swipe' ? 'swipe' : 'tap' }); countRun(); ev('guided_start', { seconds_on_opening: sec(Date.now() - cur.t0) }); attend('started'); runStart = Date.now(); viewed = new Set(); completeSent = false; }
   const slide = prev >= 0 && prev < S.length && S[prev].t === 'video' && k > prev && !(k < S.length && S[k].t === 'video');
   leaveStep(slide);
   closeSheets(true);
