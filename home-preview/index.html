@@ -741,7 +741,19 @@ body.mo .close .vmsg{min-height:0;padding:0}
 </style>
 <link rel="stylesheet" href="/daily-fuel/one/one.css?v=26ba49c230">
 </head><body>
-<script>document.body.classList.add(matchMedia('(min-width:1100px)').matches?'hp':'mo')</script>
+<script>(function(){
+ /* Layout is chosen once (hp = computer, mo = phone/tablet). If the window crosses 1100 px later
+    (window drag, iPad rotation, split screen), reload at the same scroll spot so it always matches a fresh load.
+    Never while the session player is open or someone is typing in a form: wait until they're done. */
+ var q=matchMedia('(min-width:1100px)'),b=document.body,m=q.matches?'hp':'mo';b.classList.add(m);
+ try{var r=sessionStorage.getItem('fftc_hp_y');if(r!==null){sessionStorage.removeItem('fftc_hp_y');var y=function(){scrollTo({top:+r*document.documentElement.scrollHeight,behavior:'instant'})};addEventListener('load',function(){y();setTimeout(y,300)})}}catch(e){}
+ function busy(){if(b.classList.contains('one-on'))return true;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return true;
+  return [].some.call(document.querySelectorAll('form input[type=email],form input[name=fname]'),function(i){return i.value&&i.offsetParent})}
+ function go(){if((q.matches?'hp':'mo')===m)return;if(busy()){setTimeout(go,1000);return}
+  try{sessionStorage.setItem('fftc_hp_y',String(scrollY/document.documentElement.scrollHeight))}catch(e){}location.reload()}
+ var t;function ch(){clearTimeout(t);t=setTimeout(go,250)}
+ q.addEventListener?q.addEventListener('change',ch):q.addListener(ch);
+})()</script>
 <div class="sbar" id="sbar"><img src="wm.png" alt="Fit for the Cross"><span class="sb"><form class="bf" id="bf" novalidate><input type="email" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Email"><button type="submit">Sign up for DAILY&nbsp;FUEL</button></form><a class="btn" href="/start/" data-pos="sbar"><span class="pl"></span>Try a fuel session</a></span></div>
 
 <!-- 1 HERO -->
