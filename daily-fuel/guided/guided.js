@@ -199,7 +199,7 @@ const app = $('app'), V = $('vid'); tabFit();
 bindScrub();
 
 function brand() {
-  return '<div class="mast"><div class="mbox"><img src="' + BASE + 'fftc-mark-w.png" alt=""><span>FIT FOR THE CROSS</span></div></div>' +
+  return '<div class="mast"><img class="mlogo" src="' + BASE + 'fftc-logo-w.png" alt="Fit for the Cross"></div>' +
     '<div class="dfg">DAILY FUEL' + (FIRST ? '' : '<small>GUIDED</small>') + '</div><div class="band"></div>';
 }
 function holding() {
