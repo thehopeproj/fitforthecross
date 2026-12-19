@@ -98,7 +98,8 @@ function countRun() { if (TEAM || FIRST) return; RUNS++; try { localStorage.setI
 function attend(what) {
   if (FIRST || TEAM || !MCODE || !DAY) return;
   const key = 'fftc_att_' + DAY.date + '_' + what;
-  try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
+  // Every start/finish counts, repeats and catch-up included (Trey, Dec 19); the same one twice within 30 min on this device counts once.
+  try { const last = +localStorage.getItem(key) || 0; if (Date.now() - last < 30 * 60 * 1000) return; localStorage.setItem(key, String(Date.now())); } catch (e) {}
   const b = new URLSearchParams();
   b.append('entry.1703269033', MCODE); b.append('entry.1650235063', DAY.date); b.append('entry.1293443790', what);
   try { fetch('https://docs.google.com/forms/d/e/1FAIpQLScQ1743TtUUnFbv_SptU05BoO40LZhm7oyAZONAygYjuONQJg/formResponse', { method: 'POST', mode: 'no-cors', body: b, keepalive: true }).catch(() => {}); } catch (e) {}
@@ -200,7 +201,7 @@ bindScrub();
 
 function brand() {
   return '<div class="mast"><img class="mlogo" src="' + BASE + 'fftc-logo-w.png" alt="Fit for the Cross"></div>' +
-    '<div class="dfg">DAILY FUEL' + (FIRST ? '' : '<small>GUIDED</small>') + '</div><div class="band"></div>';
+    '<div class="dfg">DAILY FUEL</div><div class="band"></div>';
 }
 function holding() {
   S = null;
@@ -945,14 +946,14 @@ function toast(t) {
    Options are the live Google Form's (APP ROADMAP, 11:21 AM lists). Shown with curly apostrophes, sent with the form's straight ones.
    Sends whatever was answered (on SUBMIT, or quietly when the panel closes); nothing answered = nothing sent. GA4 gets no answers. */
 const FBX = {
-  rec: { e: 'entry.1058114054', q: 'How likely are you to recommend DAILY FUEL GUIDED to a friend?', t: 'nps' },
+  rec: { e: 'entry.1058114054', q: 'How likely are you to recommend DAILY FUEL to a friend?', t: 'nps' },
   work: { e: 'entry.1820652490', q: 'Did anything not work?', t: 'gate', yes: 'Everything worked', no: 'Something didn’t',
     o: ['Video', 'Sound', 'Captions', 'The chime at the end of a timed section', 'My screen went dark during a timed section'] },
   conf: { e: 'entry.1844087575', q: 'Was anything confusing or difficult to find?', t: 'gate', yes: 'Nothing, it was clear', no: 'Yes, something was',
     o: ['Turning sound or captions on or off', 'Pausing a timed section', 'Going back a step', 'Knowing how much of the session was left', 'Seeing the full verse', 'Other'], other: 'Other' },
   email: { e: 'entry.1980362433', q: 'How did today’s session compare with the DAILY FUEL email?', t: 'one', o: ['Better', 'About the same', 'Not as good', 'I don’t really use the email'], once: 1 },
   music: { e: 'entry.397976073', q: 'Would background music help or distract during the spiritual nutrient sections?', t: 'one', o: ['Help', 'Distract', 'No difference'], once: 1 },
-  cal: { e: 'entry.89823510', q: 'If you could put GUIDED sessions on your own calendar for the days and times you choose, would you?', t: 'one',
+  cal: { e: 'entry.89823510', q: 'If you could put fuel sessions on your own calendar for the days and times you choose, would you?', t: 'one',
     o: ['Yes, I’d set it up right away', 'Maybe, I’d try it', 'No, the daily email is enough for me', 'No, I don’t use a calendar for this kind of thing'], once: 1 },
   timed: { e: 'entry.1857659000', q: 'How did the timed elements of the spiritual nutrients feel?', t: 'one', o: ['Too short', 'About right', 'Too long'] },
   more: { e: 'entry.1279951195', q: 'Is there anything else that would make this more useful or make you more likely to use it?', t: 'text' }
