@@ -24,9 +24,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Bebas+Neue&family=League+Spartan:wght@500;700;800;900&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --red:#FF5300; --red-dark:#d94700; --ink:#1a1a1a; --panel:#292727; --cream:#f1efe6; --cream-dim:#bdbbb2;
-    --mid:#4a4a4a; --ink-light:#888; --off-white:#faf9f7; --light-grey:#f2f1ef; --white:#ffffff;
-    --line:rgba(26,26,26,.1);
+    --red:#FF5300; --red-dark:#B83A00; --ink:#141211; --panel:#292727; --cream:#f1efe6; --cream-dim:#BDBAB0;
+    --mid:#292727; --ink-light:#6F6B66; --off-white:#F1EFE6; --light-grey:#F1EFE6; --white:#ffffff;
+    --line:rgba(20,18,17,.1);
     --head:'League Spartan',sans-serif; --body:'Barlow',sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -39,8 +39,8 @@
   .nav{padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto}
   .nav__logo{text-decoration:none}
   .nav__logo-text{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:var(--ink);letter-spacing:.1em;line-height:1;border:2px solid var(--ink);padding:.3rem .45rem .1rem;white-space:nowrap}
-  .nav__cta{font-family:var(--head);font-weight:800;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:.6rem 1.5rem;border:2px solid rgba(26,26,26,.25);border-radius:3px;color:var(--ink)}
-  .nav__cta:hover{background:rgba(26,26,26,.06)}
+  .nav__cta{font-family:var(--head);font-weight:800;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:.6rem 1.5rem;border:2px solid rgba(20,18,17,.25);border-radius:3px;color:var(--ink)}
+  .nav__cta:hover{background:rgba(20,18,17,.06)}
 
   /* hero = the social post: dark panel, tag, one headline, three phones, rotating line */
   .hero{background:var(--panel);color:var(--cream);position:relative}
@@ -82,7 +82,7 @@
   .past__label{margin-top:.8rem;font-family:var(--head);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
   .past__label span{color:var(--red)}
   .past .variant__name{color:var(--mid)}
-  .past .dl a{color:var(--ink);border-color:rgba(26,26,26,.2)}
+  .past .dl a{color:var(--ink);border-color:rgba(20,18,17,.2)}
   .past .dl a.primary{color:#fff}
 
   /* how-to + cta */
@@ -116,7 +116,7 @@
   }
 
   /* ── Signup Modal ── */
-  .signup-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:2000;align-items:center;justify-content:center;padding:1.5rem}
+  .signup-modal{display:none;position:fixed;inset:0;background:rgba(13,12,12,0.75);z-index:2000;align-items:center;justify-content:center;padding:1.5rem}
   .signup-modal.is-open{display:flex}
   .signup-modal__box{background:var(--off-white);border-radius:8px;padding:3rem 2.5rem;max-width:480px;width:100%;position:relative}
   .signup-modal__close{position:absolute;top:1rem;right:1.25rem;background:none;border:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink-light);font-family:var(--head);font-weight:700}
@@ -126,7 +126,7 @@
   .signup-modal__row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
   .signup-modal__field{display:flex;flex-direction:column;margin-bottom:1rem;min-width:0}
   .signup-modal__field label{font-family:var(--head);font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:.35rem}
-  .signup-modal__field input{font-family:var(--body);font-size:1rem;padding:.65rem .85rem;border:1.5px solid #d0cfc9;border-radius:4px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s;width:100%}
+  .signup-modal__field input{font-family:var(--body);font-size:1rem;padding:.65rem .85rem;border:1.5px solid #BDBAB0;border-radius:4px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s;width:100%}
   .signup-modal__field input:focus{border-color:var(--red)}
   .signup-modal__submit{width:100%;margin-top:.5rem;padding:1rem;background:var(--red);color:#141211;border:none;border-radius:4px;font-family:var(--head);font-weight:900;font-size:1.1rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .15s}
   .signup-modal__submit:hover{background:var(--red-dark)}

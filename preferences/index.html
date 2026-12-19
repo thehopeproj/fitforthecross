@@ -27,11 +27,11 @@
     :root {
       --dire-wolf: #292727;
       --card: rgba(255,255,255,0.15);
-      --divider: #3d3b3b;
+      --divider: #292727;
       --red: #FF5300;
-      --red-dark: #d94600;
+      --red-dark: #B83A00;
       --white: #ffffff;
-      --muted: #9a9795;
+      --muted: #BDBAB0;
       --font-head: 'League Spartan', sans-serif;
       --font-body: 'Barlow', sans-serif;
     }
@@ -244,11 +244,15 @@
     }
 
     .status.error {
-      color: #ff6b6b;
+      color: #FF5300;
     }
 
     .status.success {
-      color: #6bcf7f;
+      color: #F1EFE6;
+    }
+
+    .status.success::before {
+      content: "\2713\00a0";
     }
 
     /* Loading skeleton */

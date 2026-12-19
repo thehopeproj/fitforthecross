@@ -13,7 +13,7 @@
 .o1 .post.off{opacity:0;pointer-events:none}
 .o1 .hit{position:absolute;inset:0;z-index:2}
 /* X (GUIDED glass button) */
-.o1 .x{position:absolute;right:calc(env(safe-area-inset-right) + 16px);top:calc(env(safe-area-inset-top) + 16px);width:46px;height:46px;border-radius:50%;background:rgba(24,20,18,.42);display:grid;place-items:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:8}
+.o1 .x{position:absolute;right:calc(env(safe-area-inset-right) + 16px);top:calc(env(safe-area-inset-top) + 16px);width:46px;height:46px;border-radius:50%;background:rgba(20,18,17,.42);display:grid;place-items:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:8}
 .o1 .x svg{width:20px;height:20px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round}
 .o1.form .x{left:auto;right:16px}
 .o1.signed .x{display:none} /* screen 4 has only Done */
@@ -22,25 +22,25 @@
 .o1 .cap.on{opacity:1}
 .o1.ctl .cap{transform:translateY(-70px)}
 .o1 .cap p{max-width:330px;text-align:center;text-wrap:balance}
-.o1 .cap span{font:700 20px/1.42 NH,system-ui,sans-serif;letter-spacing:-.1px;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.7),0 0 2px #000}
+.o1 .cap span{font:700 20px/1.42 NH,system-ui,sans-serif;letter-spacing:-.1px;color:#fff;text-shadow:0 2px 3px rgba(13,12,12,.9),0 0 14px rgba(13,12,12,.7),0 0 2px #0D0C0C}
 /* 5A pill: play/pause, orange scrub, time, CC */
-.o1 .pill{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom) + 14px);height:58px;border-radius:29px;background:rgba(16,15,15,.84);border:1px solid rgba(241,239,230,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;align-items:center;gap:12px;padding:0 10px 0 6px;z-index:6;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .25s}
+.o1 .pill{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom) + 14px);height:58px;border-radius:29px;background:rgba(13,12,12,.84);border:1px solid rgba(241,239,230,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;align-items:center;gap:12px;padding:0 10px 0 6px;z-index:6;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .25s}
 .o1.ctl .pill{opacity:1;transform:none;pointer-events:auto}
 .o1 .pp{width:46px;height:46px;display:grid;place-items:center;flex:none}
 .o1 .pp svg{width:26px;height:26px;fill:#f1efe6}
 .o1 .tk{flex:1;height:5px;border-radius:3px;background:rgba(241,239,230,.25);position:relative;touch-action:none;cursor:pointer}
 .o1 .tk::after{content:"";position:absolute;inset:-20px -6px}
 .o1 .tk b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--or);border-radius:3px}
-.o1 .tk b::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--or);box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .15s}
+.o1 .tk b::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--or);box-shadow:0 1px 4px rgba(13,12,12,.4);transition:transform .15s}
 .o1 .tk.drag b::after{transform:scale(1.35)}
 .o1 .rem{flex:none;font:500 14px NH,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .o1 .ccb{flex:none;height:28px;min-width:38px;padding:0 7px;border-radius:7px;border:1.8px solid #f1efe6;display:grid;place-items:center;font:700 13px NH,system-ui,sans-serif;letter-spacing:.5px}
 .o1 .ccb.on{background:#f1efe6;color:#141211}
 /* tap for sound */
-.o1 .snd{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 20px);transform:translateX(-50%);height:44px;padding:0 18px;border-radius:22px;background:rgba(24,20,18,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:700 13px NH,system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;z-index:7;display:none}
+.o1 .snd{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 20px);transform:translateX(-50%);height:44px;padding:0 18px;border-radius:22px;background:rgba(20,18,17,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:700 13px NH,system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;z-index:7;display:none}
 .o1.muted .snd{display:block}
 /* form + done layers (fade in over the closing frame, dimmed) */
-.o1 .lay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;padding:calc(14vh + 64px) 24px calc(env(safe-area-inset-bottom) + 24px);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;background:radial-gradient(120% 70% at 50% 0%,#2a2220 0%,#0d0c0c 60%)}
+.o1 .lay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;padding:calc(14vh + 64px) 24px calc(env(safe-area-inset-bottom) + 24px);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;background:radial-gradient(120% 70% at 50% 0%,#141211 0%,#0d0c0c 60%)}
 .o1 .lay.on{opacity:1;visibility:visible;transition:opacity .6s}
 .o1:not(.on) .lay,.o1:not(.on) .lay.on{visibility:hidden;pointer-events:none} /* Dec 15: a closed player must never catch taps (the form layer stayed visible inside it) */
 .o1 .lay h2{font:800 34px/.95 LS,Impact,sans-serif;text-transform:uppercase;text-wrap:balance}
@@ -76,8 +76,8 @@
 .o1 .wa{background:none;border:0;cursor:pointer}
 /* computer: 9:16 box hovering over the dimmed page, X just outside its top right */
 @media (min-width:900px) and (min-aspect-ratio:1/1){
- .o1 .dimbg{background:rgba(10,9,9,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
- .o1 .box{inset:auto;left:50%;top:50%;height:min(86vh,760px);width:calc(min(86vh,760px)*9/16);transform:translate(-50%,-50%);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(241,239,230,.08)}
+ .o1 .dimbg{background:rgba(13,12,12,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+ .o1 .box{inset:auto;left:50%;top:50%;height:min(86vh,760px);width:calc(min(86vh,760px)*9/16);transform:translate(-50%,-50%);border-radius:18px;box-shadow:0 30px 80px rgba(13,12,12,.6),0 0 0 1px rgba(241,239,230,.08)}
  .o1 .x,.o1.form .x{left:calc(50% + min(86vh,760px)*9/32 + 14px);right:auto;top:calc(50% - min(86vh,760px)/2)}
  .o1 .lay{padding:22% 28px 24px}
  .o1 .snd{top:20px}
@@ -100,7 +100,7 @@
  .a1 .b{left:7vw;bottom:auto;top:50%;transform:translateY(-50%);width:36vw;max-width:520px}
  .a1 h1{font-size:84px}
 }
-.o1 .err{color:#ff8a50}
+.o1 .err{color:#FF5300}
 /* INSIDE THE PHONE (home hero on computers): flagship 9:19.5 screen, the 9:16 video centred with dark strips (SOCIAL MEDIA 07:45, Dec 13) */
 .o1.inl{position:absolute;inset:0;z-index:4;border-radius:inherit;overflow:hidden}
 .o1.inl .dimbg{display:none}
@@ -108,7 +108,7 @@
 .o1.inl video,.o1.inl .post{inset:auto;left:0;right:0;top:50%;width:100%;height:auto;aspect-ratio:9/16;transform:translateY(-50%)}
 .o1.inl .x,.o1.inl.form .x{left:4.1%;right:auto;top:3.4%;width:13.2%;height:auto;aspect-ratio:1} /* same spot as GUIDED's X on a 393x852 phone: 16 px left, 29 px down, 52 px (Trey, Dec 13) */
 .o1.inl .x svg{width:42%;height:42%}
-.o1.inl .pill{left:4%;right:4%;bottom:2%;height:5.4%;min-height:34px;gap:10px;padding:0 8px 0 4px;background:rgba(30,28,27,.95)} /* slimmer, sized with the phone screen so it stays in the strip under the video (Trey, Dec 13) */
+.o1.inl .pill{left:4%;right:4%;bottom:2%;height:5.4%;min-height:34px;gap:10px;padding:0 8px 0 4px;background:rgba(13,12,12,.95)} /* slimmer, sized with the phone screen so it stays in the strip under the video (Trey, Dec 13) */
 .o1.inl .pp{width:34px;height:34px}.o1.inl .pp svg{width:20px;height:20px}
 .o1.inl .rem{font-size:12px}.o1.inl .ccb{height:22px;min-width:32px;font-size:11px;border-radius:6px}
 .o1.inl .cap{bottom:calc(9% + 14px)}.o1.inl.ctl .cap{transform:none}
