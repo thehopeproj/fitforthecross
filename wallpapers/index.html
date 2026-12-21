@@ -277,12 +277,15 @@
 
 <script>
 // Built by wallpapers.py — oldest → newest. "line" = that month's rotating POCKET FUEL line (Trey's wording; see social/0_SYSTEM/README.md "Series names").
-const MONTHS = [{"slug": "2026-11", "month": "November", "year": 2026, "focus": "Grace", "word": "SUFFICIENT", "verse": "My *grace* is sufficient for you, for my power is made perfect in weakness.", "ref": "2 Corinthians 12:9", "line": "Spiritual nutrition, right in your pocket.", "variants": [["ink","Ink"],["orange","Orange"],["chalk","Chalk"]]}, {"slug": "2026-12", "month": "December", "year": 2026, "focus": "Hope", "word": "ANCHOR", "verse": "We have this *hope* as an anchor for the soul, firm and secure.", "ref": "Hebrews 6:19", "line": "Spiritual nutrition, right in your pocket.", "variants": [["arena","Arena"],["ink","Ink"],["orange","Orange"]]}];
+const MONTHS = [{"slug": "2026-11", "month": "November", "year": 2026, "focus": "Grace", "word": "SUFFICIENT", "verse": "My *grace* is sufficient for you, for my power is made perfect in weakness.", "ref": "2 Corinthians 12:9", "line": "Spiritual nutrition, right in your pocket.", "variants": [["ink","Ink"],["orange","Orange"],["chalk","Chalk"]]}, {"slug": "2026-12", "month": "December", "year": 2026, "focus": "Hope", "word": "ANCHOR", "verse": "We have this *hope* as an anchor for the soul, firm and secure.", "ref": "Hebrews 6:19", "line": "Spiritual nutrition, right in your pocket.", "variants": [["arena","Arena"],["ink","Ink"],["orange","Orange"]]}, {"slug": "2027-01", "month": "January", "year": 2027, "focus": "Endurance", "word": "PERSEVERANCE", "verse": "Consider it *pure joy*, my brothers and sisters, whenever you face trials of many kinds, because you know that the testing of your faith produces perseverance.", "ref": "James 1:2–3", "line": "Spiritual nutrition, right in your pocket.", "variants": [["photo","Photo"],["black","Black"],["orange","Orange"]]}];
 // Each month lists its own versions; the first is the featured one (larger, centered in the hero).
 const MARK = "/images/fftc-mark-white.png";   // FFTC kettlebell mark (white)
 
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const verseHTML = v => esc(v).replace(/\*(.+?)\*/g, "<em>$1</em>");
+// A month shows from its first day, Central time (Dec 21): January can be hosted ahead and switches on by itself on Jan 1.
+{ const now = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit" }).format(new Date()).slice(0, 7);
+  for (let i = MONTHS.length - 1; i > 0; i--) if (MONTHS[i].slug > now) MONTHS.splice(i, 1); }
 const latest = MONTHS[MONTHS.length - 1];
 
 const phones = m => m.variants.map(([k, label], i) => {
