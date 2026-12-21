@@ -1,0 +1,51 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-04",
+  "status": "LOCKED",
+  "title": "RUN YOUR RACE",
+  "tagline": "Throw off the weight and keep moving.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Therefore, since we are surrounded by such a great cloud of witnesses, let us throw off everything that hinders and the sin that so easily entangles. And let us run with perseverance the race marked out for us.",
+    "reference": "Hebrews 12:1",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "712b07da54b8af1e4ea6629d1b1b774c"
+      },
+      "seconds": 225.35
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Scripture Reflection",
+      "name_as_written": "Scripture Reflection",
+      "macro": "word",
+      "minutes": 5,
+      "prompt": "Sit with today's verse. What is the “everything that hinders” you need to throw off to run lighter this year?"
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer",
+      "name_as_written": "Prayer",
+      "macro": "prayer",
+      "minutes": 3,
+      "prompt": "Ask God for the endurance to run your own race, not someone else's."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "ba6d0e78b337470aa83eed4ce41e93b5"
+      },
+      "seconds": 93.28
+    }
+  ],
+  "coaching_notes": "What if some of what you're carrying in life needs to be laid at the feet of Jesus? God's ready when you are."
+}

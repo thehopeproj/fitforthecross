@@ -1,0 +1,87 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-29",
+  "status": "LOCKED",
+  "title": "FINISHED",
+  "tagline": "Faith produces endurance.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "I have fought the good fight, I have finished the race, I have kept the faith.",
+    "reference": "2 Timothy 4:7",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "74ad8454b966cdcaa0d339f9549d640f"
+      },
+      "seconds": 238.72
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Bible Study",
+      "name_as_written": "Bible Study",
+      "macro": "word",
+      "minutes": 6,
+      "prompt": "Study 2 Timothy 4:6–8. Look at verse 7 — what three things does Paul say about his life? Then in verse 8, what's waiting for him, and who else receives it? Paul is in prison and near the end — so what lets him call his life a fight he's won and a race he's finished? And what does it mean that the same crown waits for everyone who longs for Jesus' return? What would “keeping the faith” look like for you today?",
+      "study": {
+        "passage": "2 Timothy 4:6–8",
+        "key_verse": "2 Timothy 4:7",
+        "context": "Paul wrote this from a Roman prison near the end of his life — a second, harsher imprisonment, most likely under Nero. He fully expects to die soon, and tradition holds he was executed not long after. Most of his companions had deserted him; only Luke was still with him. So to Timothy — his younger protégé in the faith, almost a son to him — Paul writes some of his last recorded words. He reaches for two pictures: a drink offering being poured out (an Old Testament image of a life given completely to God) and a runner who has finished his race. There's no despair in it — there's a settled, almost triumphant peace. He looks back on a life spent, and forward to a crown the \"righteous Judge\" will give him — and not only to him, but to everyone who has longed for Jesus' return.",
+        "steps": [
+          {
+            "beat": "see",
+            "prompt": "Look at verse 7 — what three things does Paul say about his life? Then in verse 8, what's waiting for him, and who else does he say receives it?",
+            "minutes": 3
+          },
+          {
+            "beat": "know",
+            "prompt": "Paul is in prison and near the end — so what lets him call his life a fight he's won and a race he's finished? And what does it mean that the same crown waits for everyone who longs for Jesus' return, not just him?",
+            "minutes": 2
+          },
+          {
+            "beat": "live",
+            "prompt": "What would \"keeping the faith\" look like for you today?",
+            "minutes": 1
+          }
+        ],
+        "status": "LOCKED"
+      },
+      "passage": {
+        "reference": "2 Timothy 4:6–8",
+        "translation": "NIV",
+        "verses": [
+          [
+            6,
+            "For I am already being poured out like a drink offering, and the time for my departure is near."
+          ],
+          [
+            7,
+            "I have fought the good fight, I have finished the race, I have kept the faith."
+          ],
+          [
+            8,
+            "Now there is in store for me the crown of righteousness, which the Lord, the righteous Judge, will award to me on that day—and not only to me, but also to all who have longed for his appearing."
+          ]
+        ],
+        "paragraphs": [
+          6
+        ]
+      }
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "c4862b1bf818422a50dd6d7cb4688a6c"
+      },
+      "seconds": 104.88
+    }
+  ],
+  "coaching_notes": "Bible study isn't just reading — it's working the text. See it: what does it actually say? Know it: what does it mean, for them and for you? Live it: what will you do about it? Use this framework to study God's Word and watch it come alive."
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-18",
+  "status": "LOCKED",
+  "title": "PERSEVERE",
+  "tagline": "Endurance is part of the promise.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "You need to persevere so that when you have done the will of God, you will receive what he has promised.",
+    "reference": "Hebrews 10:36",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "304e27d60fd609259c64aeea22f60326"
+      },
+      "seconds": 219.12
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Bible Study",
+      "name_as_written": "Bible Study",
+      "macro": "word",
+      "minutes": 6,
+      "prompt": "Study Hebrews 10:32–39. In verses 32–34, what did these believers go through, and how did they handle it? Then in 35–36, what are they told not to throw away? Why would the writer have them remember their past suffering — and what does he say is still coming that makes holding on worth it? Where do you most need to stand firm today?",
+      "study": {
+        "passage": "Hebrews 10:32–39",
+        "key_verse": "Hebrews 10:36",
+        "context": "This letter was written to Jewish believers who paid a real price for following Jesus. Soon after they came to faith, their own people turned on them — they were publicly insulted and shamed, some were thrown in prison, and others watched their property get seized and let it go, because they knew they had something better and lasting. That was the early days. Later, a heavier wave of pressure began to build, and some were tempted to quietly drift back to the safety of the life they'd left. So the writer does something pastoral: he points them back to how they first endured, and forward to a promise that hasn't arrived yet — the One who is coming will come, and won't delay. Verses 37–38 reach for the prophet Habakkuk's words: the righteous will live by faith, and God takes no pleasure in the one who shrinks back.",
+        "steps": [
+          {
+            "beat": "see",
+            "prompt": "In verses 32–34, what did these believers go through, and how did they handle it? Then in 35–36, what are they told not to throw away?",
+            "minutes": 3
+          },
+          {
+            "beat": "know",
+            "prompt": "Why would the writer have them remember their past suffering — and what does he say is still coming that makes holding on worth it?",
+            "minutes": 2
+          },
+          {
+            "beat": "live",
+            "prompt": "Where do you most need to stand firm today?",
+            "minutes": 1
+          }
+        ],
+        "status": "LOCKED"
+      },
+      "passage": {
+        "reference": "Hebrews 10:32–39",
+        "translation": "NIV",
+        "verses": [
+          [
+            32,
+            "Remember those earlier days after you had received the light, when you endured in a great conflict full of suffering."
+          ],
+          [
+            33,
+            "Sometimes you were publicly exposed to insult and persecution; at other times you stood side by side with those who were so treated."
+          ],
+          [
+            34,
+            "You suffered along with those in prison and joyfully accepted the confiscation of your property, because you knew that you yourselves had better and lasting possessions."
+          ],
+          [
+            35,
+            "So do not throw away your confidence; it will be richly rewarded."
+          ],
+          [
+            36,
+            "You need to persevere so that when you have done the will of God, you will receive what he has promised."
+          ],
+          [
+            37,
+            "For, ‘In just a little while, he who is coming will come and will not delay.’"
+          ],
+          [
+            38,
+            "And, ‘But my righteous one will live by faith. And I take no pleasure in the one who shrinks back.’"
+          ],
+          [
+            39,
+            "But we do not belong to those who shrink back and are destroyed, but to those who have faith and are saved."
+          ]
+        ],
+        "paragraphs": [
+          32,
+          36,
+          39
+        ]
+      }
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "34c23e0f001a6b1c92e27c622e6e2116"
+      },
+      "seconds": 105.08
+    }
+  ],
+  "coaching_notes": "Bible study isn't just reading — it's working the text. See it: what does it actually say? Know it: what does it mean, for them and for you? Live it: what will you do about it? Use this framework to study God's Word and watch it come alive."
+}

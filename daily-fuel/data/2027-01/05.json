@@ -1,0 +1,93 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-05",
+  "status": "LOCKED",
+  "title": "NOT ALONE",
+  "tagline": "Go in God's strength.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.",
+    "reference": "Isaiah 41:10",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "959ea8eaedd7262c578b87ebccf877c6"
+      },
+      "seconds": 239.39
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Bible Reading",
+      "name_as_written": "Bible Reading",
+      "macro": "word",
+      "minutes": 4,
+      "prompt": "Read Isaiah 41:8–13.",
+      "passage": {
+        "reference": "Isaiah 41:8–13",
+        "translation": "NIV",
+        "verses": [
+          [
+            8,
+            "‘But you, Israel, my servant, Jacob, whom I have chosen, you descendants of Abraham my friend,"
+          ],
+          [
+            9,
+            "I took you from the ends of the earth, from its farthest corners I called you. I said, “You are my servant”; I have chosen you and have not rejected you."
+          ],
+          [
+            10,
+            "So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand."
+          ],
+          [
+            11,
+            "‘All who rage against you will surely be ashamed and disgraced; those who oppose you will be as nothing and perish."
+          ],
+          [
+            12,
+            "Though you search for your enemies, you will not find them. Those who wage war against you will be as nothing at all."
+          ],
+          [
+            13,
+            "For I am the Lord your God who takes hold of your right hand and says to you, Do not fear; I will help you."
+          ]
+        ],
+        "paragraphs": [
+          8,
+          11
+        ]
+      }
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer",
+      "name_as_written": "Prayer",
+      "macro": "prayer",
+      "minutes": 3,
+      "prompt": "Ask God for strength in something you're facing right now."
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Gratitude",
+      "name_as_written": "Gratitude",
+      "macro": "micro",
+      "minutes": 3,
+      "prompt": "Thank God for the ways He's already held you up when you couldn't hold yourself."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "dbedd6190f61756ee08aae1e0d815ed3"
+      },
+      "seconds": 85.94
+    }
+  ],
+  "coaching_notes": "You don't have to figure out your life on your own. Hand it over to God and let His Spirit coach you. Think of these sessions as spiritual reps — when you stack them over time, they can change everything."
+}

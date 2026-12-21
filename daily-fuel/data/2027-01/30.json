@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-30",
+  "status": "LOCKED",
+  "title": "STAND FIRM",
+  "tagline": "Give yourself fully.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Therefore, my dear brothers and sisters, stand firm. Let nothing move you. Always give yourselves fully to the work of the Lord, because you know that your labor in the Lord is not in vain.",
+    "reference": "1 Corinthians 15:58",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "3b0378d3e3cacdb053410a553051be1d"
+      },
+      "seconds": 285.49
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Meditation",
+      "name_as_written": "Meditation",
+      "macro": "word",
+      "minutes": 6,
+      "prompt": "Slowly repeat these words, a few at a time, and let them settle: “your labor in the Lord is not in vain.” Don't rush to analyze — just carry the phrase, and let it answer the part of you that wonders whether any of it matters."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "28c2dccdc798b2aedd26a866868fd581"
+      },
+      "seconds": 97.47
+    }
+  ],
+  "coaching_notes": "Your labor in the Lord is never in vain. God isn't watching you with disappointment — He's watching you with enthusiasm. So give yourself some grace."
+}

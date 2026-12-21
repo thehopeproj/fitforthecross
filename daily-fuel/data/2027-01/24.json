@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-24",
+  "status": "LOCKED",
+  "title": "RESTORED",
+  "tagline": "Rest in the Shepherd.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "He refreshes my soul. He guides me along the right paths for his name's sake.",
+    "reference": "Psalm 23:3",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "cd60de25ce3b4f659634c102c7c4da8c"
+      },
+      "seconds": 160.11
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer",
+      "name_as_written": "Prayer",
+      "macro": "prayer",
+      "minutes": 3,
+      "prompt": "On this rest day, let the Shepherd refresh your soul. Simply tell Him you trust Him with the week ahead."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "db03ce4c78df9a57ec104fb3630e716f"
+      },
+      "seconds": 78.84
+    }
+  ],
+  "coaching_notes": "Let the Shepherd refresh your soul. Don't throw away today worrying about tomorrow. Be present, and let Him restore you."
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-02",
+  "status": "LOCKED",
+  "title": "PRODUCED",
+  "tagline": "Hardship has an output.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "And we know that in all things God works for the good of those who love him, who have been called according to his purpose.",
+    "reference": "Romans 8:28",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "03ae364c21394b5ed19acbcb3ea40f9d"
+      },
+      "seconds": 225.28
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Self-Examination",
+      "name_as_written": "Self-Examination",
+      "macro": "micro",
+      "minutes": 3,
+      "display_name": "Reflection",
+      "prompt": "Think about a hardship you're in right now. What is it producing in you — not just taking from you?"
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Meditation",
+      "name_as_written": "Meditation",
+      "macro": "word",
+      "minutes": 3,
+      "prompt": "Slowly repeat this phrase and let it settle — let it rest on you: “in all things God works for the good.” Don't rush to analyze it; just carry it, and notice where it meets your life today."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "828b1dd305ed9834b136459faf65f372"
+      },
+      "seconds": 104.67
+    }
+  ],
+  "coaching_notes": "In all things, God is working for good — even when you can't see it. So when you're facing a hardship in life, don't ask yourself what it's robbing from you — ask yourself what it's producing in you."
+}

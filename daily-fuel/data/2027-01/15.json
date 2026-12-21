@@ -1,0 +1,85 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-15",
+  "status": "LOCKED",
+  "title": "LEANING IN",
+  "tagline": "Building spiritual strength.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "But those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint.",
+    "reference": "Isaiah 40:31",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "aaf90072c27a23054e33d6fa4671628b"
+      },
+      "seconds": 209.85
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Bible Reading",
+      "name_as_written": "Bible Reading",
+      "macro": "word",
+      "minutes": 4,
+      "prompt": "Read Isaiah 40:28–31.",
+      "passage": {
+        "reference": "Isaiah 40:28–31",
+        "translation": "NIV",
+        "verses": [
+          [
+            28,
+            "Do you not know? Have you not heard? The Lord is the everlasting God, the Creator of the ends of the earth. He will not grow tired or weary, and his understanding no one can fathom."
+          ],
+          [
+            29,
+            "He gives strength to the weary and increases the power of the weak."
+          ],
+          [
+            30,
+            "Even youths grow tired and weary, and young men stumble and fall;"
+          ],
+          [
+            31,
+            "but those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint."
+          ]
+        ],
+        "paragraphs": [
+          28
+        ]
+      }
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Intercessory Prayer",
+      "name_as_written": "Intercessory Prayer",
+      "macro": "prayer",
+      "minutes": 4,
+      "prompt": "Bring someone else who is weary before God — pray Isaiah 40:31 over them by name."
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Envisioning",
+      "name_as_written": "Envisioning",
+      "macro": "micro",
+      "minutes": 3,
+      "display_name": "Reflection",
+      "prompt": "Picture yourself six months from now, having not grown weary. What does endurance look like in you?"
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "988b8b976ee8e4e250b70e20141251dd"
+      },
+      "seconds": 138.94
+    }
+  ],
+  "coaching_notes": "Your soul was made to run on the clean fuel of God. Fill it with anything else and you end up empty. Hope in Him, and He renews the strength that keeps you going."
+}

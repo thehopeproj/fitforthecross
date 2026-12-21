@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-20",
+  "status": "LOCKED",
+  "title": "OPEN THE DOOR",
+  "tagline": "Endurance makes room for others.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Share with the Lord's people who are in need. Practice hospitality.",
+    "reference": "Romans 12:13",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "08cbdc008eae5855d790cb727bca07ec"
+      },
+      "seconds": 222.18
+    },
+    {
+      "type": "action",
+      "nutrient": "Hospitality",
+      "macro": "community",
+      "descriptor": "",
+      "instruction": "Open your table or your door to someone this weekend — a meal, a seat, a space to land. Let your home be a place someone else can catch their breath.",
+      "minutes": 4
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "1204e046fd85d6406649bbbdb8dea3bc"
+      },
+      "seconds": 104.17
+    }
+  ],
+  "coaching_notes": "You were made for community, but nobody's automatically good at it — you get better by practicing. If it doesn't feel natural, that's okay. Take the small step anyway. It has a way of becoming something you love."
+}

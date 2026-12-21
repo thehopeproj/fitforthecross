@@ -1,0 +1,68 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-16",
+  "status": "LOCKED",
+  "title": "HELD FAST",
+  "tagline": "By the hand of God.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Though he may stumble, he will not fall, for the Lord upholds him with his hand.",
+    "reference": "Psalm 37:24",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "9b6932e3e818fbe6ee1d3d50e3508e0b"
+      },
+      "seconds": 203.35
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Bible Reading",
+      "name_as_written": "Bible Reading",
+      "macro": "word",
+      "minutes": 3,
+      "prompt": "Read Psalm 37:23–24.",
+      "passage": {
+        "reference": "Psalm 37:23–24",
+        "translation": "NIV",
+        "verses": [
+          [
+            23,
+            "The Lord makes firm the steps of the one who delights in him;"
+          ],
+          [
+            24,
+            "though he may stumble, he will not fall, for the Lord upholds him with his hand."
+          ]
+        ],
+        "paragraphs": [
+          23
+        ]
+      }
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer",
+      "name_as_written": "Prayer",
+      "macro": "prayer",
+      "minutes": 3,
+      "prompt": "Tell God where you feel like you're stumbling, and ask Him to hold you up right there today."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "dd73d9f58e59a6b5ec5bf493e3754da2"
+      },
+      "seconds": 119.91
+    }
+  ],
+  "coaching_notes": "There's a difference between stumbling and falling. A stumble is a warning — turn to God before you go down. And even if you do fall, He's right there to catch you."
+}

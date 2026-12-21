@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-31",
+  "status": "LOCKED",
+  "title": "JOY",
+  "tagline": "God's joy is your strength.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Nehemiah said, ‘Go and enjoy choice food and sweet drinks, and send some to those who have nothing prepared. This day is holy to our Lord. Do not grieve, for the joy of the Lord is your strength.’",
+    "reference": "Nehemiah 8:10",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "e4e22740e3b2a469b69c8b692fcbb800"
+      },
+      "seconds": 156.35
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Stillness",
+      "name_as_written": "Stillness",
+      "macro": "micro",
+      "minutes": 3,
+      "prompt": "Rest in this: the joy of the Lord — not your striving — is your strength. Look back over January and let that be enough."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "b2d8ab529ed450e0e0179f91fcb8c2f7"
+      },
+      "seconds": 127.81
+    }
+  ],
+  "coaching_notes": "Don't chase only the mountaintop moments and miss the ordinary ones. Stack enough ordinary moments with God and they become an extraordinary life — and the joy you find there is your strength."
+}

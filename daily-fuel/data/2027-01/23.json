@@ -1,0 +1,51 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-23",
+  "status": "LOCKED",
+  "title": "SONGS OF JOY",
+  "tagline": "God uses your pain.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Those who sow with tears will reap with songs of joy.",
+    "reference": "Psalm 126:5",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "c3215621c666dda9203b4ffcae67bb82"
+      },
+      "seconds": 219.15
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Worship",
+      "name_as_written": "Worship",
+      "macro": "word",
+      "minutes": 6,
+      "prompt": "Worship God as the one who turns weeping into a harvest of joy."
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer",
+      "name_as_written": "Prayer",
+      "macro": "prayer",
+      "minutes": 3,
+      "prompt": "Thank Him in advance for joy you haven't seen yet."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "eda2620796384888f3f9c0c259cc67e8"
+      },
+      "seconds": 104.31
+    }
+  ],
+  "coaching_notes": "The tears you're sowing now aren't wasted — God turns them into songs of joy. Look back at a painful season and you'll find He was there, and He's still working joy out of it."
+}

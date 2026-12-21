@@ -1,0 +1,51 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-25",
+  "status": "LOCKED",
+  "title": "STEADFAST",
+  "tagline": "Let God steady your heart.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "They will have no fear of bad news; their hearts are steadfast, trusting in the Lord.",
+    "reference": "Psalm 112:7",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "d3f402012403c07869a67a50a6e6b2bb"
+      },
+      "seconds": 211.18
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Scripture Reflection",
+      "name_as_written": "Scripture Reflection",
+      "macro": "word",
+      "minutes": 3,
+      "prompt": "A steadfast heart isn't one that never hears bad news — it's one that stays anchored in God when it comes. Where do you most need a steady heart right now?"
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer",
+      "name_as_written": "Prayer",
+      "macro": "prayer",
+      "minutes": 3,
+      "prompt": "Ask God to steady your heart right there."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "58ff07e40359294458630e3ce25919f1"
+      },
+      "seconds": 137.28
+    }
+  ],
+  "coaching_notes": "A steady heart isn't born steady — it's built, one challenge at a time. That's how God makes you durable."
+}

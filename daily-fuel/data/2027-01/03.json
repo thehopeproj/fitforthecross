@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-03",
+  "status": "LOCKED",
+  "title": "BE STILL",
+  "tagline": "Rest is part of the process.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "He says, ‘Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.’",
+    "reference": "Psalm 46:10",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "c1eef0804d1f74bd45fb9bc36d83df5c"
+      },
+      "seconds": 203.68
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Stillness",
+      "name_as_written": "Stillness",
+      "macro": "micro",
+      "minutes": 3,
+      "prompt": "Sit in the quiet and let “I am God” be enough."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "4d0fcca6b3ff757575aaece6a5588394"
+      },
+      "seconds": 94.14
+    }
+  ],
+  "coaching_notes": "Don't be busy for God — be diligent with God. Stillness is active recovery for the soul — you grow in the rest, not just the work."
+}

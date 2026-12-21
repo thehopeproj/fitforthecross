@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-06",
+  "status": "LOCKED",
+  "title": "CARRY SOMEONE",
+  "tagline": "Endurance is a team sport.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Carry each other's burdens, and in this way you will fulfill the law of Christ.",
+    "reference": "Galatians 6:2",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "8098efa2629411a171b624a2c3a1df04"
+      },
+      "seconds": 191.97
+    },
+    {
+      "type": "action",
+      "nutrient": "Service",
+      "macro": "community",
+      "descriptor": "",
+      "instruction": "Who do you know that's carrying something heavy right now? Find one way to help carry the load in the next few days — make the call, bring the meal, offer the ride, show up in person.",
+      "minutes": 4
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "e701013f09a82e5be3595dffd8267b17"
+      },
+      "seconds": 119.87
+    }
+  ],
+  "coaching_notes": "We're all good at hiding what we carry — “I'm fine” hides a lot. Notice who around you is weighed down, and step in. And when you're the one weighed down, don't disguise it — a burden feels different the moment it's shared."
+}

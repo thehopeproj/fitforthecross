@@ -1,0 +1,72 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-01",
+  "status": "LOCKED",
+  "title": "WELCOME THE LOAD",
+  "tagline": "Endurance is built, not born.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Consider it pure joy, my brothers and sisters, whenever you face trials of many kinds, because you know that the testing of your faith produces perseverance.",
+    "reference": "James 1:2–3",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "ca4dcef8395faef1b4c116821f16e6f9"
+      },
+      "seconds": 225.65
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Bible Reading",
+      "name_as_written": "Bible Reading",
+      "macro": "word",
+      "minutes": 3,
+      "prompt": "Read James 1:2–4.",
+      "passage": {
+        "reference": "James 1:2–4",
+        "translation": "NIV",
+        "verses": [
+          [
+            2,
+            "Consider it pure joy, my brothers and sisters, whenever you face trials of many kinds,"
+          ],
+          [
+            3,
+            "because you know that the testing of your faith produces perseverance."
+          ],
+          [
+            4,
+            "Let perseverance finish its work so that you may be mature and complete, not lacking anything."
+          ]
+        ],
+        "paragraphs": [
+          2
+        ]
+      }
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer",
+      "name_as_written": "Prayer",
+      "macro": "prayer",
+      "minutes": 3,
+      "prompt": "Talk to God about the load you're carrying into this year."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "c71cc56f56810a80b99b57236dc918d7"
+      },
+      "seconds": 111.14
+    }
+  ],
+  "coaching_notes": "What challenges you is what changes you — and if there's not much challenge, don't expect much change. God allows the weight of life to deepen your faith in Him."
+}

@@ -35,3 +35,6 @@
   X-Robots-Tag: noindex
 /home-preview/*
   X-Robots-Tag: noindex
+
+/daily-fuel/2027-01/*
+  X-Robots-Tag: noindex

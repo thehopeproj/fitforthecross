@@ -1,0 +1,81 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-08",
+  "status": "LOCKED",
+  "title": "RENEWED",
+  "tagline": "Day by day.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Therefore we do not lose heart. Though outwardly we are wasting away, yet inwardly we are being renewed day by day.",
+    "reference": "2 Corinthians 4:16",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "8a9ff5bb3258193ae2668baa0f4b240f"
+      },
+      "seconds": 286.49
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Praying Scripture",
+      "name_as_written": "Praying Scripture",
+      "macro": "word",
+      "minutes": 5,
+      "prompt": "Pray 2 Corinthians 4:16–18 back to God slowly, in your own words — ask Him to renew inwardly what's wearing you down outwardly.",
+      "passage": {
+        "reference": "2 Corinthians 4:16–18",
+        "translation": "NIV",
+        "verses": [
+          [
+            16,
+            "Therefore we do not lose heart. Though outwardly we are wasting away, yet inwardly we are being renewed day by day."
+          ],
+          [
+            17,
+            "For our light and momentary troubles are achieving for us an eternal glory that far outweighs them all."
+          ],
+          [
+            18,
+            "So we fix our eyes not on what is seen, but on what is unseen, since what is seen is temporary, but what is unseen is eternal."
+          ]
+        ],
+        "paragraphs": [
+          16
+        ]
+      }
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Self-Examination",
+      "name_as_written": "Self-Examination",
+      "macro": "micro",
+      "minutes": 3,
+      "display_name": "Reflection",
+      "prompt": "Where are you most tempted to “lose heart” right now? Be honest with yourself about it."
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer",
+      "name_as_written": "Prayer",
+      "macro": "prayer",
+      "minutes": 3,
+      "prompt": "Sit with God and talk to Him about the unseen, eternal thing He might be building through this season."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "1f0440951dd7d0ea3d9d11c23c500da8"
+      },
+      "seconds": 113.64
+    }
+  ],
+  "coaching_notes": "Renewal isn't an overnight process. God is changing you from the inside out, one day at a time, one spiritual rep at a time."
+}

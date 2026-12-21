@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-21",
+  "status": "LOCKED",
+  "title": "ASK BOLDLY",
+  "tagline": "Lament reaches for God's hand.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "But as for me, I watch in hope for the Lord, I wait for God my Savior; my God will hear me.",
+    "reference": "Micah 7:7",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "444b674770de3f2ad123a5203145beeb"
+      },
+      "seconds": 278.26
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer of Lament",
+      "name_as_written": "Prayer of Lament",
+      "macro": "prayer",
+      "minutes": 6,
+      "prompt": "Today, ask God to act. Tell Him plainly what you want Him to do about what hurts: “God, I'm asking you to…”"
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "bc18e0316176fe07bcb759c4f1078dae"
+      },
+      "seconds": 87.87
+    }
+  ],
+  "coaching_notes": "The prayer of lament brings your pain honestly to God. Four movements: turn to Him, tell Him what's wrong, ask Him to act, choose to trust Him. It's what faith sounds like when it hurts — grief and trust in one breath."
+}

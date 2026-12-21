@@ -1,0 +1,90 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-12",
+  "status": "LOCKED",
+  "title": "PRESS ON",
+  "tagline": "Focus on eternity.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Brothers and sisters, I do not consider myself yet to have taken hold of it. But one thing I do: Forgetting what is behind and straining toward what is ahead, I press on toward the goal to win the prize for which God has called me heavenward in Christ Jesus.",
+    "reference": "Philippians 3:13–14",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "82da57ead6ab953ff84eb08ce81cc914"
+      },
+      "seconds": 212.68
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer",
+      "name_as_written": "Prayer",
+      "macro": "prayer",
+      "minutes": 4,
+      "prompt": "Sit with God and talk to Him about what's ahead — what He's calling you toward, and what it will take."
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Bible Reading",
+      "name_as_written": "Bible Reading",
+      "macro": "word",
+      "minutes": 3,
+      "prompt": "Read Philippians 3:12–16.",
+      "passage": {
+        "reference": "Philippians 3:12–16",
+        "translation": "NIV",
+        "verses": [
+          [
+            12,
+            "Not that I have already obtained all this, or have already arrived at my goal, but I press on to take hold of that for which Christ Jesus took hold of me."
+          ],
+          [
+            13,
+            "Brothers and sisters, I do not consider myself yet to have taken hold of it. But one thing I do: Forgetting what is behind and straining toward what is ahead,"
+          ],
+          [
+            14,
+            "I press on toward the goal to win the prize for which God has called me heavenward in Christ Jesus."
+          ],
+          [
+            15,
+            "All of us, then, who are mature should take such a view of things. And if on some point you think differently, that too God will make clear to you."
+          ],
+          [
+            16,
+            "Only let us live up to what we have already attained."
+          ]
+        ],
+        "paragraphs": [
+          12,
+          15
+        ]
+      }
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Examen",
+      "name_as_written": "Examen",
+      "macro": "micro",
+      "minutes": 3,
+      "display_name": "Reflection",
+      "prompt": "What's one thing “behind” you that you are still carrying? What would it look like to give it to God?"
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "7de7e6f5609cfeed06685df3adaa08f3"
+      },
+      "seconds": 86.34
+    }
+  ],
+  "coaching_notes": "There's a reason the windshield is bigger than the rearview mirror. Forget what's behind, strain toward what's ahead, and trust the process — God's plan for you is a good one."
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-17",
+  "status": "LOCKED",
+  "title": "COUNT IT",
+  "tagline": "Rest and remember.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Praise the Lord, my soul, and forget not all his benefits.",
+    "reference": "Psalm 103:2",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "50aa83c0340513eb928912289983d788"
+      },
+      "seconds": 160.81
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Gratitude",
+      "name_as_written": "Gratitude",
+      "macro": "micro",
+      "minutes": 3,
+      "prompt": "Slow down and thank God for the benefits you're prone to forget."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "59bbd28d1e8d26263817d28d6d3b6546"
+      },
+      "seconds": 95.51
+    }
+  ],
+  "coaching_notes": "Gratitude is strength training for the soul. It reshapes how you see things when life doesn't go your way, and it reminds you just how good God is. A grateful soul is a strong one."
+}

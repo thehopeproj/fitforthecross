@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-27",
+  "status": "LOCKED",
+  "title": "OVERFLOW",
+  "tagline": "God's comfort overflows.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Praise be to the God and Father of our Lord Jesus Christ, the Father of compassion and the God of all comfort, who comforts us in all our troubles, so that we can comfort those in any trouble with the comfort we ourselves receive from God.",
+    "reference": "2 Corinthians 1:3–4",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "00dc3f10acff1203198bdba69e5bdf8a"
+      },
+      "seconds": 180.71
+    },
+    {
+      "type": "action",
+      "nutrient": "Witness",
+      "macro": "community",
+      "descriptor": "",
+      "instruction": "Think of a hardship God has carried you through. Is there someone in your life who needs to be encouraged by what you went through? Would you have the courage to share honestly with them when the moment's right?",
+      "minutes": 4
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "ab4f0698537e2979f215ba0566ced0bf"
+      },
+      "seconds": 80.04
+    }
+  ],
+  "coaching_notes": "The pain of your past can be a prison or a platform. You can be weighed down by the hurt that's already happened, or you can use what nearly broke you to help lift someone else up."
+}

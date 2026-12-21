@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-10",
+  "status": "LOCKED",
+  "title": "FAITHFUL",
+  "tagline": "God keeps every promise.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "The Lord is trustworthy in all he promises and faithful in all he does.",
+    "reference": "Psalm 145:13",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "a115e7fc825c75d8a1111d4234245ecf"
+      },
+      "seconds": 171.88
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Worship",
+      "name_as_written": "Worship",
+      "macro": "word",
+      "minutes": 7,
+      "prompt": "No striving today. Just tell God what you love about His faithfulness — in words, in song, however worship comes for you."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "80d31998346e7e2b20e76c22ffdf4cc9"
+      },
+      "seconds": 93.41
+    }
+  ],
+  "coaching_notes": "God is so good that He keeps every promise. Whatever He has promised, He will make good — let that turn your heart to worship."
+}

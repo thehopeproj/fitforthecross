@@ -1,0 +1,86 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-09",
+  "status": "LOCKED",
+  "title": "NEW MERCIES",
+  "tagline": "Fresh every morning.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Satisfy us in the morning with your unfailing love, that we may sing for joy and be glad all our days.",
+    "reference": "Psalm 90:14",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "42b179c4177008dcbfb86d73acf45d1e"
+      },
+      "seconds": 163.48
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Bible Reading",
+      "name_as_written": "Bible Reading",
+      "macro": "word",
+      "minutes": 3,
+      "prompt": "Read Psalm 90:12–17.",
+      "passage": {
+        "reference": "Psalm 90:12–17",
+        "translation": "NIV",
+        "verses": [
+          [
+            12,
+            "Teach us to number our days, that we may gain a heart of wisdom."
+          ],
+          [
+            13,
+            "Relent, Lord! How long will it be? Have compassion on your servants."
+          ],
+          [
+            14,
+            "Satisfy us in the morning with your unfailing love, that we may sing for joy and be glad all our days."
+          ],
+          [
+            15,
+            "Make us glad for as many days as you have afflicted us, for as many years as we have seen trouble."
+          ],
+          [
+            16,
+            "May your deeds be shown to your servants, your splendor to their children."
+          ],
+          [
+            17,
+            "May the favor of the Lord our God rest on us; establish the work of our hands for us—yes, establish the work of our hands."
+          ]
+        ],
+        "paragraphs": [
+          12,
+          13,
+          17
+        ]
+      }
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Journaling",
+      "name_as_written": "Journaling",
+      "macro": "micro",
+      "minutes": 3,
+      "prompt": "Where has God's love met you this week, small and large?"
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "72f5438eff615d6e74e08eefef81fced"
+      },
+      "seconds": 113.54
+    }
+  ],
+  "coaching_notes": "His mercies are new every morning — you don't have to remember them all, just be present in the one He's giving you today."
+}

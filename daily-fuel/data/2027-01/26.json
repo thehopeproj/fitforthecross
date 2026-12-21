@@ -1,0 +1,76 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-26",
+  "status": "LOCKED",
+  "title": "STRENGTH FOR THE WEARY",
+  "tagline": "Endurance has a path.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "He gives strength to the weary and increases the power of the weak.",
+    "reference": "Isaiah 40:29",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "14cc72ec8c3edea4e959a8cc38c86cc6"
+      },
+      "seconds": 254.05
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Bible Reading",
+      "name_as_written": "Bible Reading",
+      "macro": "word",
+      "minutes": 3,
+      "prompt": "Read Colossians 1:9–12.",
+      "passage": {
+        "reference": "Colossians 1:9–12",
+        "translation": "NIV",
+        "verses": [
+          [
+            9,
+            "For this reason, since the day we heard about you, we have not stopped praying for you. We continually ask God to fill you with the knowledge of his will through all the wisdom and understanding that the Spirit gives,"
+          ],
+          [
+            10,
+            "so that you may live a life worthy of the Lord and please him in every way: bearing fruit in every good work, growing in the knowledge of God,"
+          ],
+          [
+            11,
+            "being strengthened with all power according to his glorious might so that you may have great endurance and patience,"
+          ],
+          [
+            12,
+            "and giving joyful thanks to the Father, who has qualified you to share in the inheritance of his holy people in the kingdom of light."
+          ]
+        ],
+        "paragraphs": [
+          9
+        ]
+      }
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer",
+      "name_as_written": "Prayer",
+      "macro": "prayer",
+      "minutes": 3,
+      "prompt": "Sit with God and ask that His power, not your might, would carry you through what's ahead."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "45b77e59247eae9eb9c462851542f370"
+      },
+      "seconds": 98.41
+    }
+  ],
+  "coaching_notes": "God gives strength to the weary and power to the weak — so your weakness isn't the obstacle, it's the opportunity. Be honest about where you're worn down, and let His strength, not yours, carry you."
+}

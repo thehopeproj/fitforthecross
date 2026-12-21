@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-28",
+  "status": "LOCKED",
+  "title": "PAIN PATH",
+  "tagline": "Lament leads to trust.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Though the fig tree does not bud and there are no grapes on the vines, though the olive crop fails and the fields produce no food, though there are no sheep in the pen and no cattle in the stalls, yet I will rejoice in the Lord, I will be joyful in God my Savior.",
+    "reference": "Habakkuk 3:17–18",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "0f41d749d717242b7abc981990a0ffd3"
+      },
+      "seconds": 258.92
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer of Lament",
+      "name_as_written": "Prayer of Lament",
+      "macro": "prayer",
+      "minutes": 8,
+      "prompt": "Today, turn to God, tell Him what's wrong, ask Him to act, and choose to trust Him. Move slowly with your grief. Like Habakkuk, land on trust: “Yet I will rejoice in the Lord” — not because everything's fixed, but because of who He is."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "53c575b850b5c21d65803e7df9ac89ba"
+      },
+      "seconds": 115.74
+    }
+  ],
+  "coaching_notes": "The prayer of lament brings your pain honestly to God. Four movements: turn to Him, tell Him what's wrong, ask Him to act, choose to trust Him. It's what faith sounds like when it hurts — grief and trust in one breath."
+}

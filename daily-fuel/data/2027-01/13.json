@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-13",
+  "status": "LOCKED",
+  "title": "STEADY THE WEAK",
+  "tagline": "Be someone's second wind.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Strengthen the feeble hands, steady the knees that give way.",
+    "reference": "Isaiah 35:3",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "e9e42b63bded2007a435405d7f2b14af"
+      },
+      "seconds": 204.52
+    },
+    {
+      "type": "action",
+      "nutrient": "Face-to-Face Connection",
+      "macro": "community",
+      "descriptor": "",
+      "instruction": "Who in your life could use someone in their corner right now? Connect with them this weekend — grab a coffee, put a lunch on the calendar, or invite them over — and be a steady presence.",
+      "minutes": 4
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "15f5b36cf86b02f0567acecd6d0d19bd"
+      },
+      "seconds": 73.27
+    }
+  ],
+  "coaching_notes": "You don't need the perfect words or a grand gesture. When you're with someone, don't overthink it — just be fully present. Your presence does more than you know."
+}

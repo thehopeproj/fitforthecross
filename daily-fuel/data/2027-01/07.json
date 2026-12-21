@@ -1,0 +1,43 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-07",
+  "status": "LOCKED",
+  "title": "POUR IT OUT",
+  "tagline": "Trust is the first move.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "Trust in him at all times, you people; pour out your hearts to him, for God is our refuge.",
+    "reference": "Psalm 62:8",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "dff101e444042ba4cf08e8b18e99ec7e"
+      },
+      "seconds": 259.74
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer of Lament",
+      "name_as_written": "Prayer of Lament",
+      "macro": "prayer",
+      "minutes": 4,
+      "prompt": "Today, just turn toward God with your pain. You don't need the right words — come to Him instead of going quiet, and tell Him simply that you're hurting."
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "adf613a396f269193545be52f523f8d8"
+      },
+      "seconds": 120.83
+    }
+  ],
+  "coaching_notes": "The prayer of lament brings your pain honestly to God. Four movements: turn to Him, tell Him what's wrong, ask Him to act, choose to trust Him. It's what faith sounds like when it hurts — grief and trust in one breath."
+}

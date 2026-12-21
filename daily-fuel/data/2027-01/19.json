@@ -1,0 +1,51 @@
+{
+  "schema": "0.6",
+  "date": "2027-01-19",
+  "status": "LOCKED",
+  "title": "WORTH",
+  "tagline": "God's glory is worth it.",
+  "training_focus": "Endurance",
+  "focus_line": "Remaining faithful to God under the load of life, as He builds new strength in you.",
+  "verse": {
+    "text": "I consider that our present sufferings are not worth comparing with the glory that will be revealed in us.",
+    "reference": "Romans 8:18",
+    "translation": "NIV"
+  },
+  "session": [
+    {
+      "type": "video",
+      "role": "warmup",
+      "video": {
+        "provider": "stream",
+        "id": "d2a4a892215a30f16a26ddd21f2e92f0"
+      },
+      "seconds": 204.92
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Prayer",
+      "name_as_written": "Prayer",
+      "macro": "prayer",
+      "minutes": 4,
+      "prompt": "Talk to God honestly about the weight you're carrying today. Ask Him to help you see it in view of the future glory He's producing."
+    },
+    {
+      "type": "nutrient",
+      "nutrient": "Journaling",
+      "name_as_written": "Journaling",
+      "macro": "micro",
+      "minutes": 3,
+      "prompt": "What future glory might God be preparing to produce in you?"
+    },
+    {
+      "type": "video",
+      "role": "wrapup",
+      "video": {
+        "provider": "stream",
+        "id": "6f841a52acd4431b19ca53d76ca0a0f7"
+      },
+      "seconds": 103.41
+    }
+  ],
+  "coaching_notes": "Your present sufferings aren't worth comparing to the glory ahead. Short-term weight feels different when you hold it against a long-term view — the trial isn't just happening to you, it's growing something in you."
+}
