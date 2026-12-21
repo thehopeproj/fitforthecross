@@ -64,8 +64,16 @@ async function welcomeTagId(key) {
       if (r.ok) tagNames[id] = (await r.json()).name;
     }));
   }
-  return TAG_IDS.find(id => tagNames[id] === WELCOME_TAG) || null;
+  const id = TAG_IDS.find(id => tagNames[id] === WELCOME_TAG) || null;
+  if (Object.keys(tagNames).length < TAG_IDS.length) tagNames = null; // a lookup failed: try again next time
+  return id;
 }
+
+// DF-NEW (MAILCHIMP Dec 21 10:25, Trey's go 10:19): until the end of Dec 31 (Central), a BRAND-NEW member gets the
+// tag DF-NEW instead of DAILY-FUEL, so December's scheduled DAILY FUEL (sent to DAILY-FUEL) skips them and they get
+// MAILCHIMP's own DF-NEW sends with the notes. From Jan 1 this switches itself off. MAILCHIMP adds DAILY-FUEL to DF-NEW on Dec 31.
+const DF_NEW_UNTIL = 20270101;
+const DAILY_TAG = 'DAILY-FUEL';
 const addTag = (key, id, email) => mc(key, `/lists/${LIST_ID}/segments/${id}/members`, 'POST', { email_address: email });
 
 // JOINED (MERGE10): the sign-up date in Central time as a number, YYYYMMDD (APP ROADMAP Dec 16, Track 3).
@@ -100,7 +108,13 @@ async function stepEmail(req, key, body) {
   } else return out(req, { ok: false, error: 'mc' }, 502);
   // the three FUEL tags now (so nobody misses tomorrow's email); the welcome tag waits for the name step
   const w = await welcomeTagId(key);
-  await Promise.all(TAG_IDS.filter(id => id !== w).map(id => addTag(key, id, email)));
+  const dfNew = isNew && centralDate() < DF_NEW_UNTIL;
+  const daily = dfNew ? TAG_IDS.find(id => tagNames && tagNames[id] === DAILY_TAG) : null;
+  if (dfNew && !daily) return out(req, { ok: false, error: 'mc' }, 502); // can't tell which tag is DAILY-FUEL: don't guess
+  await Promise.all([
+    ...TAG_IDS.filter(id => id !== w && id !== daily).map(id => addTag(key, id, email)),
+    ...(dfNew ? [mc(key, `/lists/${LIST_ID}/members/${hash}/tags`, 'POST', { tags: [{ name: 'DF-NEW', status: 'active' }] })] : []),
+  ]);
   return out(req, { ok: true, t: await makeTicket(key, email, isNew) });
 }
 
