@@ -578,8 +578,8 @@ html.tabp .app{height:900px;max-height:none}
 /* Dec 10, Trey 7:51 (SOCIAL MEDIA option 2): orange button right under the session list on one-column screens */
 .start .dk{background:#FF5300;color:#141211}
 .start .dk:hover,.start .dk:active{background:#B83A00}
-html:not(.desk) .start{margin-top:30px}
-@media (max-height:620px){html:not(.desk) .start{margin-top:auto}}
+/* Dec 21, Trey 7:07 (SOCIAL MEDIA 7:10): on phones the eyebrow + button sit at the bottom of the screen; a long list just pushes them down */
+html:not(.desk) .start{margin-top:auto}
 @media (min-width:900px) and (min-aspect-ratio:1/1){
  html:not(.desk) .start{margin-top:auto}
  /* spinner and cues centered over the video column, not the whole card (Trey, Dec 10) */
