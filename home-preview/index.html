@@ -445,6 +445,7 @@ footer a:hover,.soc a:hover{color:var(--cr)}
 .btn{transition:background-color .15s,transform .15s}
 .btn .pl{flex:none;width:0;height:0;border-left:11px solid #141211;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-right:12px}
 .sbar:not(.on) .vmsg{display:none!important}
+.sbar.m-pin{transform:none!important}.sbar.m-gone{transform:translateY(-100%)!important}
 @media (min-width:1100px){
  .btn .pl{margin-right:0;border-left-width:13px;border-top-width:8px;border-bottom-width:8px}
  .sbar .btn .pl{border-left-width:10px;border-top-width:6px;border-bottom-width:6px}
@@ -938,15 +939,17 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-pos
  upd();setTone();addEventListener('load',sch);
 })();
 </script>
-<script src="/daily-fuel/one/signup.js?v=869980b56a"></script>
+<script src="/daily-fuel/one/signup.js?v=ea38399cf3"></script>
 <script src="/daily-fuel/one/one.js?v=eb9568feb5" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
 <script>
 /* Sign-up, one field everywhere (Dec 14): hero, slim bar, bottom. signup.js handles Mailchimp, the name step and GA4 (sign_up / name_given by method; no personal data). */
-FFTCSignup.mount(document.getElementById('hf'),{method:'home_hero',err:document.getElementById('hfm')});
-FFTCSignup.mount(document.getElementById('bf'),{method:'home_bar'});
-FFTCSignup.mount(document.getElementById('f'),{method:'home_bottom',err:document.getElementById('ferr'),vmsg:document.getElementById('fvm'),onstage:function(st,nx,fn){if(st!=='done')return;document.getElementById('done').classList.add('on');
+/* Dec 22: on computers (body.hp, 1100+) the three-step look Trey approved (signup.js v2): hero in place, the bar opens a panel, the bottom form stacked. Phones unchanged. */
+var V2=document.body.classList.contains('hp');if(V2)document.getElementById('f').classList.add('m-or');
+FFTCSignup.mount(document.getElementById('hf'),{method:'home_hero',err:document.getElementById('hfm'),v2:V2?'hero':''});
+FFTCSignup.mount(document.getElementById('bf'),{method:'home_bar',v2:V2?'panel':''});
+FFTCSignup.mount(document.getElementById('f'),{method:'home_bottom',err:document.getElementById('ferr'),vmsg:document.getElementById('fvm'),v2:V2?'stack':'',onstage:function(st,nx,fn){if(st!=='done')return;document.getElementById('done').classList.add('on');
  /* computers: the close's welcome as the mock (League Spartan, name in orange, double rule) */
- if(document.body.classList.contains('hp')){var e=document.createElement('em');e.textContent=fn?fn+'.':'DAILY\u00a0FUEL.';nx.innerHTML='<div class="cw">'+(fn?'Welcome, ':'Welcome to ')+'</div><div class="dr"></div><p class="nx-m">Look for Coach Trey in your inbox tomorrow morning.</p>';nx.firstChild.appendChild(e)}}});
+ if(document.body.classList.contains('hp')&&!V2){var e=document.createElement('em');e.textContent=fn?fn+'.':'DAILY\u00a0FUEL.';nx.innerHTML='<div class="cw">'+(fn?'Welcome, ':'Welcome to ')+'</div><div class="dr"></div><p class="nx-m">Look for Coach Trey in your inbox tomorrow morning.</p>';nx.firstChild.appendChild(e)}}});
 /* GA4: each "Go deeper" row opened, once per row per page view. Anonymous. */
 document.querySelectorAll('.fold details').forEach(function(d,i){var s=0;d.addEventListener('toggle',function(){if(d.open&&!s){s=1;if(typeof gtag==='function')gtag('event','go_deeper_open',{row:i+1})}})});
 </script>

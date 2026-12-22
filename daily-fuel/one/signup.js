@@ -93,7 +93,135 @@ window.FFTCSignup = (() => {
   document.head.appendChild(css);
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MSG = 'Look for Coach Trey in your inbox tomorrow morning.';
+  /* Dec 22 home sign-up (Trey 3:52 PM; SOCIAL MEDIA 3:53 designs): mount(form, {v2:'hero'|'stack'|'panel'}).
+     1 sending: the button fills with orange while the request is out. 2 "You're in." + first name. 3 the welcome.
+     'panel' (the top bar): the bar keeps its email box; steps 2 and 3 open in a panel under the bar,
+     the welcome stays PANEL_MS, then the panel slides up and the bar tucks away. Pages without v2 are unchanged. */
+  const PANEL_MS = 8000;
+  const CK = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.6 2.6L11 4.5" fill="none" stroke="#141211" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const RM = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const v2css = document.createElement('style');
+  v2css.textContent = [
+    '.m-send{position:relative}.m-send input{opacity:.55}',
+    '.m-send button{position:relative;overflow:hidden;opacity:1!important}',
+    '.m-send button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#FF5300;transition:width .25s linear}',
+    '.m-send button::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--p,0%) - 48px);width:48px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35));transition:left .25s linear}',
+    '.m-send button>.m-lb{position:relative;z-index:1}',
+    '.m-send.m-or button{background:#B83A00!important;box-shadow:none!important}',
+    '.m-x .m-eye{display:flex;align-items:center;gap:12px;font:800 34px/.9 LS;letter-spacing:.01em;text-transform:uppercase;color:#f1efe6}',
+    '.m-x i.m-c{width:30px;height:30px;border-radius:50%;background:#FF5300;display:inline-flex;align-items:center;justify-content:center;flex:none}',
+    '.m-x i.m-c svg{width:18px;height:18px}',
+    '.m-x .m-q{margin-top:12px;font:700 20px/1.3 Body;color:#f1efe6}',
+    '.m-x .m-f{display:flex;flex-direction:row;margin-top:12px;width:min(560px,100%);height:64px;border:1.5px solid rgba(241,239,230,.85);border-radius:14px;overflow:hidden;background:rgba(241,239,230,.07)}',
+    '.m-x .m-f input{flex:1;min-width:0;width:auto;height:100%;margin:0;border:0;border-radius:0;background:none;padding:0 20px;font:500 17px Body;color:#f1efe6;outline:none;box-shadow:none}',
+    '.m-x .m-f input::placeholder{color:rgba(241,239,230,.55)}',
+    '.m-x .m-f button{height:100%;width:var(--bw,238px);margin:0;border-radius:0;flex:none;border:0;padding:0 20px;background:#FF5300;color:#141211;font:700 14px Body;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer}',
+    '.m-x .m-f button:hover{background:#FF6A1F}',
+    '.m-x .m-skip{display:block;width:min(560px,100%);margin-top:12px;padding:0;border:0;background:none;text-align:right;font:500 15px Body;color:rgba(241,239,230,.72);text-decoration:underline;text-underline-offset:3px;cursor:pointer}',
+    '.m-x .m-skip:hover{color:#f1efe6}',
+    '.m-x .m-done{font:700 28px/1.25 Body;color:#f1efe6;text-wrap:balance}.m-x .m-done b{color:#FF5300;font-weight:700}',
+    '.m-x .m-ck{display:flex;align-items:center;gap:12px;margin-top:12px;font:500 18px/1.4 Body;color:#E6E3D9}.m-x .m-done+.m-ck{margin-top:16px}',
+    '.m-x .m-ck i.m-c{width:22px;height:22px}.m-x .m-ck i.m-c svg{width:13px;height:13px}',
+    '.m-x.m-in{animation:mFade .3s ease both}@keyframes mFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}',
+    /* stacked (bottom form): full width of the column */
+    '.m-stack .m-eye{font-size:40px}.m-stack .m-f{display:block;width:100%;height:auto;border:0;border-radius:0;overflow:visible;background:none}',
+    '.m-stack .m-f input{display:block;width:100%;height:64px;border:1.5px solid rgba(241,239,230,.85);border-radius:14px;background:rgba(241,239,230,.07)}',
+    '.m-stack .m-f button{display:block;width:100%;height:64px;margin-top:12px;border-radius:14px}.m-stack .m-skip{width:100%}',
+    /* the top-bar panel */
+    '.m-pan{position:absolute;left:0;right:0;z-index:2;padding:28px 32px 32px;background:#141211;border:1px solid rgba(241,239,230,.1);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 24px 48px rgba(0,0,0,.45);overflow:hidden;transform-origin:top;animation:mDown .25s ease both}',
+    '.m-pan.m-up{animation:mUp .25s ease both}@keyframes mDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}@keyframes mUp{to{opacity:0;transform:translateY(-12px)}}',
+    '.m-pan .m-done{font-size:24px;padding-right:40px}.m-pan .m-eye{padding-right:40px}.m-pan .m-f,.m-pan .m-skip{width:100%}',
+    '.m-pan .m-xb{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(241,239,230,.25);background:rgba(241,239,230,.06);color:#f1efe6;font:400 20px/1 Body;display:grid;place-items:center;cursor:pointer;padding:0}',
+    '.m-pan .m-xb:hover{background:rgba(241,239,230,.14)}',
+    '.m-pan .m-tl{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#FF5300;transform-origin:left}',
+    '.m-dim{opacity:.4;pointer-events:none}',
+    '@media (prefers-reduced-motion:reduce){.m-x.m-in,.m-pan,.m-pan.m-up{animation:none}.m-send button::before,.m-send button::after{transition:none}}'
+  ].join('');
+  document.head.appendChild(v2css);
+
+  // sending: fill creeps toward 90% while the request is out, snaps to full on success
+  function sending(box, on, ok) {
+    const f = box.form, b = f.querySelector('button');
+    if (on) {
+      box.lbl = b.innerHTML;
+      b.innerHTML = '<span class="m-lb">Signing you up\u2026</span>';
+      f.classList.add('m-send');
+      let p = 0; f.style.setProperty('--p', '0%');
+      box.fill = setInterval(() => { p += (90 - p) * .12; f.style.setProperty('--p', p.toFixed(1) + '%'); }, 250);
+      return Promise.resolve();
+    }
+    clearInterval(box.fill);
+    if (ok) { f.style.setProperty('--p', '100%'); return new Promise(r => setTimeout(r, RM() ? 0 : 280)); }
+    f.classList.remove('m-send'); b.innerHTML = box.lbl; return Promise.resolve();
+  }
+  function endSend(box) { const f = box.form; clearInterval(box.fill); f.classList.remove('m-send'); f.style.removeProperty('--p'); if (box.lbl != null) f.querySelector('button').innerHTML = box.lbl; }
+
+  function v2html(stage, fname, box) {
+    if (stage === 'ask') return '<div class="m-eye"><i class="m-c">' + CK + '</i>You\u2019re in.</div>' +
+      '<p class="m-q">What\u2019s your first name?</p>' +
+      '<form class="m-f" novalidate><input name="fname" placeholder="First name" aria-label="First name" autocomplete="given-name" maxlength="40"><button type="submit">Continue</button></form>' +
+      '<button type="button" class="m-skip">Skip for now</button>';
+    return '<p class="m-done">We\u2019re so excited you\u2019re here' + (fname ? ', <b>' + esc(fname) + '.</b>' : '.') + '</p>' +
+      '<p class="m-ck"><i class="m-c">' + CK + '</i><span>A welcome from Coach Trey is on its way to your inbox.</span></p>' +
+      '<p class="m-ck"><i class="m-c">' + CK + '</i><span>Your first DAILY\u00a0FUEL arrives tomorrow morning.</span></p>';
+  }
+  function wire(el) {
+    const f = el.querySelector('.m-f'); if (f) f.addEventListener('submit', e => { e.preventDefault(); name(e.target.fname.value); });
+    const k = el.querySelector('.m-skip'); if (k) k.addEventListener('click', () => name(''));
+  }
+  // in place (hero, bottom): the wrapper's height glides while the new step fades in
+  function v2place(box, stage, fname) {
+    const wrap = box.form.parentElement, h0 = wrap.offsetHeight;
+    endSend(box);
+    box.form.hidden = true; if (box.err) box.err.hidden = true; if (box.vm) box.vm.hidden = true;
+    let nx = box.nx;
+    if (!nx) { nx = box.nx = document.createElement('div'); box.form.after(nx); }
+    nx.className = 'nx m-x m-in' + (box.v2 === 'stack' ? ' m-stack' : '');
+    nx.dataset.stage = stage;
+    if (box.bw) nx.style.setProperty('--bw', box.bw + 'px');
+    nx.innerHTML = v2html(stage, fname, box); wire(nx);
+    if (stage === 'ask' && box.mine) { const i = nx.querySelector('input'); if (i) i.focus({ preventScroll: true }); }
+    const h1 = wrap.offsetHeight;
+    if (!RM() && wrap.animate && h0 !== h1) { wrap.style.overflow = 'hidden'; const a = wrap.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 300, easing: 'ease' }); a.onfinish = a.oncancel = () => { wrap.style.overflow = ''; }; }
+    if (box.onstage) box.onstage(stage, nx, fname);
+  }
+  // the top bar: a panel under it
+  function v2panel(box, stage, fname) {
+    const bar = box.form.closest('.sbar'), sb = box.form.parentElement;
+    endSend(box);
+    if (box.vm) box.vm.hidden = true;
+    if (!box.mine) { box.form.classList.add('m-dim'); if (bar) bar.classList.add('m-gone'); return; } // joined elsewhere: the bar just tucks away
+    if (box.closed) return;
+    box.form.classList.add('m-dim');
+    let pn = box.nx;
+    if (!pn) {
+      pn = box.nx = document.createElement('div'); pn.className = 'm-x m-pan'; pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', 'Sign-up');
+      sb.appendChild(pn);
+      if (bar) { bar.classList.add('m-pin'); pn.style.top = 'calc(100% + ' + (bar.offsetHeight - sb.offsetTop - sb.offsetHeight) + 'px)'; }
+    }
+    pn.dataset.stage = stage;
+    pn.innerHTML = '<button type="button" class="m-xb" aria-label="Close">\u00d7</button>' + v2html(stage, fname, box) + (stage === 'done' ? '<span class="m-tl"></span>' : '');
+    wire(pn);
+    if (stage === 'ask') { const i = pn.querySelector('input'); if (i) i.focus({ preventScroll: true }); }
+    const shut = () => {
+      if (box.closed) return; box.closed = true; clearTimeout(box.pt); if (box.ta) box.ta.cancel();
+      const go = () => { pn.remove(); if (bar) { bar.classList.remove('m-pin'); bar.classList.add('m-gone'); } };
+      if (RM()) go(); else { pn.classList.add('m-up'); setTimeout(go, 250); }
+    };
+    pn.querySelector('.m-xb').addEventListener('click', shut);
+    if (stage === 'done') {
+      const tl = pn.querySelector('.m-tl');
+      if (tl.animate && !RM()) {
+        box.ta = tl.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: PANEL_MS, easing: 'linear', fill: 'forwards' });
+        box.ta.onfinish = shut;
+        pn.addEventListener('mouseenter', () => box.ta.pause()); pn.addEventListener('mouseleave', () => { if (!box.closed) box.ta.play(); });
+      } else box.pt = setTimeout(shut, PANEL_MS);
+    }
+    if (box.onstage) box.onstage(stage, pn, fname);
+  }
+
   function render(box, stage, fname) {
+  if (box.v2) return box.v2 === 'panel' ? v2panel(box, stage, fname) : v2place(box, stage, fname);
     box.form.hidden = true;
     if (box.err) box.err.hidden = true;
     if (box.vm) box.vm.hidden = true;
@@ -110,12 +238,16 @@ window.FFTCSignup = (() => {
     }
     if (box.onstage) box.onstage(stage, nx, fname);
   }
-  document.addEventListener('fftc:joined', () => boxes.forEach(b => { if (!b.nx) render(b, 'ask'); }));
+  document.addEventListener('fftc:joined', () => boxes.forEach(b => {
+    if (b.nx) return;
+    if (b.v2 && b.form.classList.contains('m-send')) { clearInterval(b.fill); b.form.style.setProperty('--p', '100%'); setTimeout(() => { if (!b.nx) render(b, 'ask'); }, RM() ? 0 : 280); }
+    else render(b, 'ask');
+  }));
   document.addEventListener('fftc:named', e => boxes.forEach(b => render(b, 'done', e.detail.fname)));
 
   function mount(form, o) {
     if (!form) return;
-    const box = { form, err: o.err, onstage: o.onstage };
+    const box = { form, err: o.err, onstage: o.onstage, v2: o.v2 || '' };
     boxes.push(box);
     const m = form.querySelector('input[type=email]'), b = form.querySelector('button');
     // a bad or empty email: orange border + one message (Trey, Dec 14 2:38 PM). "That didn't go through" stays for failed sends only.
@@ -134,8 +266,10 @@ window.FFTCSignup = (() => {
       if (!okEmail(v)) { bad(true); m.focus(); return; }
       bad(false);
       busy = true; b.disabled = true; if (box.err) box.err.hidden = true;
+      if (box.v2) { box.mine = true; box.bw = box.v2 === 'hero' ? b.offsetWidth : 0; boxes.forEach(x => { if (x !== box) x.mine = false; }); await sending(box, true); }
       const r = await join(v, o.method);
       busy = false; b.disabled = false;
+      if (box.v2 && r !== 'ok') sending(box, false, false);
       if (r === 'ok') { const f = box.nx && box.nx.querySelector('input'); if (f) f.focus({ preventScroll: true }); }
       else if (r === 'bad') { bad(true); m.focus(); }
       else if (box.err) box.err.hidden = false;
