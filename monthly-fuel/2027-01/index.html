@@ -55,7 +55,7 @@ a:hover{color:var(--charcoal)}
 .h-endurance{margin:0;font-family:'League Spartan',sans-serif;font-weight:900;font-size:54px;line-height:.92;letter-spacing:-.01em;margin-top:-2px}
 .wrap-skill{display:flex;flex-direction:column;gap:8px;margin-top:-5px}
 .h-joy{font-family:'League Spartan',sans-serif;font-weight:900;font-size:54px;line-height:.92;color:var(--orange)}
-.wrap-pop{background:#292727;border-radius:4px;padding:21px 24px 17px;display:flex;flex-direction:column;gap:14px;margin-top:-1px}
+.wrap-pop{background:#292727;border-radius:4px;padding:21px 24px 21px;display:flex;flex-direction:column;gap:14px;margin-top:-1px}
 .pop-eyebrow{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--light)}
 .pop-title{font-family:'League Spartan',sans-serif;font-weight:800;font-size:36px;line-height:1;margin-top:-1px}
 .pop-verse{font-size:17px;line-height:1.55;color:var(--body2);margin-top:-7px}
@@ -68,6 +68,7 @@ a:hover{color:var(--charcoal)}
 .h-nutrition{font-family:'League Spartan',sans-serif;font-weight:900;font-size:46px;line-height:.95;color:var(--ink);margin-top:-1px}
 .h-nutrition .soul{color:var(--darkorange)}
 .servings-line{font-size:20px;font-weight:600;line-height:1.3;color:var(--charcoal);margin-top:-6px}
+.mix-cards{display:flex;flex-direction:column;gap:12px}
 .mix-card{background:var(--ink);color:var(--paper);border-radius:4px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:4px}
 .mix-card .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .mix-card .name{font-family:'League Spartan',sans-serif;font-weight:800;font-size:30px;line-height:1}
@@ -85,9 +86,10 @@ a:hover{color:var(--charcoal)}
 
 /* dots between items vanish at a line break; items never split (CODE) */
 .list{overflow:hidden}.fcl{display:block}.list .ls{display:block;margin-left:-1.2em}.list .ls>span{white-space:nowrap}.list .ls>span::before{content:"\00b7";display:inline-block;width:1.2em;text-align:center}
+h1,h2,.h-nutrition,.h-closing,.pop-title,.pop-verse,.bible-head,.mix-head,.sec-word,.yr,.tb{text-wrap:balance}
 
 .sec-bible{background:var(--ink);color:var(--paper);padding:45px 24px 41px;display:flex;flex-direction:column;gap:30px}
-.bible-head{display:flex;flex-direction:column;gap:12px}
+.bible-head{display:flex;flex-direction:column;gap:7px}
 .bible-count{display:flex;align-items:flex-end;gap:14px;margin-top:3px}
 .bible-count .n{font-family:'League Spartan',sans-serif;font-weight:900;font-size:120px;line-height:.78;color:var(--orange);position:relative;top:10px}
 .bible-count .lbl{font-family:'League Spartan',sans-serif;font-weight:900;font-size:30px;line-height:.95}
@@ -124,9 +126,6 @@ a:hover{color:var(--charcoal)}
   .book-grid-ot{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);font-size:30px}
   .book-grid-nt{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);font-size:30px}
 }
-
-/* headings + verses balance their lines (site standard, Trey) */
-h1,h2,h3,.h-nutrition,.h-closing,.pop-title,.pop-verse,.bible-head,.mix-head,.sec-word,.yr{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -177,6 +176,7 @@ h1,h2,h3,.h-nutrition,.h-closing,.pop-title,.pop-verse,.bible-head,.mix-head,.se
 <div class="h-nutrition">NUTRITION<br>FOR YOUR<br><span class="soul">SOUL.</span></div>
 <div class="servings-line">31 sessions. 49 servings.</div>
 </div>
+<div class="mix-cards">
 <div class="mix-card">
 <div class="row"><span class="name">The Word</span><span class="num-wrap"><span class="num">18</span><span class="unit">servings</span></span></div>
 <div class="list"><span class="ls"><span>Bible reading</span> <span>Bible study</span> <span>Worship</span> <span>Meditation</span> <span>Scripture reflection</span> <span>Praying Scripture</span></span></div>
@@ -188,6 +188,7 @@ h1,h2,h3,.h-nutrition,.h-closing,.pop-title,.pop-verse,.bible-head,.mix-head,.se
 <div class="mix-card">
 <div class="row"><span class="name">Community</span><span class="num-wrap"><span class="num">4</span><span class="unit">servings</span></span></div>
 <div class="list"><span class="ls"><span>Service</span> <span>Face-to-face connection</span> <span>Hospitality</span> <span>Witness</span></span></div>
+</div>
 </div>
 <div class="core-line">The Word, prayer and community are the essentials, the things your soul can’t go without. Introspection works underneath them, helping everything you take in go deeper.</div>
 <div class="intro-row">
@@ -247,17 +248,17 @@ h1,h2,h3,.h-nutrition,.h-closing,.pop-title,.pop-verse,.bible-head,.mix-head,.se
 <div style="font-size:13px;letter-spacing:0.22em;font-weight:700;color:var(--orange)">MONTHLY FUEL</div>
 <h1 style="margin:0;font-family:'League Spartan',sans-serif;font-weight:900;font-size:clamp(144px,16.25vw,208px);line-height:0.82;letter-spacing:-0.02em">JANUARY</h1>
 </div>
-<div style="display:flex;align-items:center;gap:16px;padding-bottom:12px"><span style="width:64px;height:4px;background:var(--orange)"></span><span style="font-size:20px;letter-spacing:0.22em;font-weight:600;color:var(--body2)">2027</span></div>
+<div style="display:flex;align-items:center;gap:16px;padding-bottom:12px"><span style="width:64px;height:4px;background:var(--orange)"></span><span class="tb" style="font-size:20px;letter-spacing:0.22em;font-weight:600;color:var(--body2)">2027</span></div>
 </div>
 </div>
 </div>
 
 <div class="wrap" style="padding-top:80px;padding-bottom:80px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start">
-<div style="grid-column:span 4;display:flex;flex-direction:column;gap:16px;padding-top:48px;position:sticky;top:32px">
+<div class="tb" style="grid-column:span 4;display:flex;flex-direction:column;gap:16px;padding-top:48px;position:sticky;top:32px">
 <div style="font-size:13px;letter-spacing:0.22em;font-weight:700;color:var(--darkorange)">A WORD FROM COACH</div>
 <img src="/monthly-fuel/2027-01/assets/coach-trey-letter_640x800.jpg" alt="Coach Trey" style="width:280px;height:350px;border-radius:4px;object-fit:cover;display:block;margin-top:8px">
 </div>
-<div style="grid-column:span 8;background:var(--card);border-radius:4px;padding:48px 56px;display:flex;flex-direction:column;gap:18px;box-shadow:0 1px 0 rgba(20,18,17,.06)">
+<div style="grid-column:span 8;background:var(--card);border-radius:4px;padding:48px 56px 54px;display:flex;flex-direction:column;gap:18px;box-shadow:0 1px 0 rgba(20,18,17,.06)">
 <p style="margin:0;font-size:19px;line-height:1.65;color:var(--charcoal)">Happy New Year! I don’t know about you, but I’m still feeling the weight of the holidays. We like to think the load comes off when the new year comes. But it doesn’t. The reality is January just adds to it.</p>
 <p style="margin:0;font-size:19px;line-height:1.65;color:var(--charcoal)">That’s why our focus this month is endurance. Endurance is remaining faithful to God under the load of life, as He builds new strength in you.</p>
 <p style="margin:0;font-size:19px;line-height:1.65;color:var(--charcoal)">Here’s what I’m praying you find under the load of January: joy. That’s right, joy. And that joy isn’t going to come when you finally feel like everything is off your plate. It’s going to come when you learn to welcome the challenges that are on it. Because what challenges you is what changes you.</p>
@@ -273,11 +274,11 @@ h1,h2,h3,.h-nutrition,.h-closing,.pop-title,.pop-verse,.bible-head,.mix-head,.se
 <div style="font-size:13px;letter-spacing:0.22em;font-weight:700;color:var(--orange)">THIS MONTH</div>
 <div style="display:flex;flex-direction:column;gap:12px"><div style="font-size:17px;font-weight:500;color:var(--light)">The focus</div><h2 style="margin:0;font-family:'League Spartan',sans-serif;font-weight:900;font-size:clamp(112px,12.5vw,168px);line-height:0.84;letter-spacing:-0.02em">ENDURANCE</h2></div>
 <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:48px;align-items:start">
-<div style="grid-column:span 5;display:flex;flex-direction:column;gap:12px;padding-top:8px"><div style="font-size:17px;font-weight:500;color:var(--light)">The skill we’re developing this quarter</div><div style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:clamp(112px,12.5vw,168px);line-height:0.84;color:var(--orange)">JOY</div></div>
+<div style="grid-column:span 5;display:flex;flex-direction:column;gap:12px;padding-top:8px"><div style="font-size:17px;font-weight:500;color:var(--light)">The skill we’re developing this quarter</div><div class="tb" style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:clamp(112px,12.5vw,168px);line-height:0.84;color:var(--orange)">JOY</div></div>
 <div style="grid-column:6 / span 7;background:#292727;border-radius:4px;padding:40px;display:flex;flex-direction:column;gap:20px">
 <div style="font-size:13px;letter-spacing:0.18em;font-weight:700;color:var(--light)">WHERE THEY MEET</div>
-<div style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:48px;line-height:1">Welcome the load.</div>
-<div style="font-size:19px;line-height:1.6;color:var(--body2)">“Consider it <span style="color:var(--orange);font-weight:600">pure joy</span>, my brothers and sisters, whenever you face trials of many kinds, because you know that the testing of your faith produces perseverance.”</div>
+<div class="tb" style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:48px;line-height:1">Welcome the load.</div>
+<div class="tb" style="font-size:19px;line-height:1.6;color:var(--body2)">“Consider it <span style="color:var(--orange);font-weight:600">pure joy</span>, my brothers and sisters, whenever you face trials of many kinds, because you know that the testing of your faith produces perseverance.”</div>
 <div style="font-size:14px;letter-spacing:0.18em;font-weight:700;color:var(--orange)">JAMES 1:2–3</div>
 <div style="border-top:1px solid rgba(241,239,230,.18);padding-top:20px;font-size:19px;line-height:1.6;color:var(--body2)">Every day God has a workout for you, and that workout is called life. Welcoming it means you stop asking how to get out from under the load of life and start asking what God is building in you through it.</div>
 </div>
@@ -287,7 +288,7 @@ h1,h2,h3,.h-nutrition,.h-closing,.pop-title,.pop-verse,.bible-head,.mix-head,.se
 
 <div class="wrap" style="padding-top:80px;padding-bottom:80px;display:flex;flex-direction:column;gap:48px">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px">
-<div style="display:flex;flex-direction:column;gap:16px"><div style="font-size:13px;letter-spacing:0.22em;font-weight:700;color:var(--darkorange)">THE FUEL MIX</div><div style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:104px;line-height:0.9;color:var(--ink)">NUTRITION FOR<br>YOUR <span style="color:var(--darkorange)">SOUL.</span></div></div>
+<div class="tb" style="display:flex;flex-direction:column;gap:16px"><div style="font-size:13px;letter-spacing:0.22em;font-weight:700;color:var(--darkorange)">THE FUEL MIX</div><div class="tb" style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:104px;line-height:0.9;color:var(--ink)">NUTRITION FOR<br>YOUR <span style="color:var(--darkorange)">SOUL.</span></div></div>
 <div style="font-size:28px;font-weight:600;line-height:1.3;color:var(--charcoal);padding-bottom:8px">31 sessions. 49 servings.</div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
@@ -318,7 +319,7 @@ h1,h2,h3,.h-nutrition,.h-closing,.pop-title,.pop-verse,.bible-head,.mix-head,.se
 
 <div style="background:var(--ink);color:var(--paper)">
 <div class="wrap" style="padding-top:80px;padding-bottom:80px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:64px">
-<div style="grid-column:span 4;display:flex;flex-direction:column;gap:16px">
+<div class="tb" style="grid-column:span 4;display:flex;flex-direction:column;gap:16px">
 <div style="font-size:13px;letter-spacing:0.22em;font-weight:700;color:var(--orange)">FROM THE BIBLE</div>
 <div style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:256px;line-height:0.76;color:var(--orange)">15</div>
 <div style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:48px;line-height:0.95;margin-top:8px">BOOKS OF<br>THE BIBLE</div>
@@ -343,7 +344,7 @@ h1,h2,h3,.h-nutrition,.h-closing,.pop-title,.pop-verse,.bible-head,.mix-head,.se
 </div>
 
 <div class="wrap" style="padding-top:80px;padding-bottom:60px">
-<div style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:104px;line-height:0.9;color:var(--ink)">LET’S FUEL<br>THE <span style="color:var(--darkorange)">SOUL.</span></div>
+<div class="tb" style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:104px;line-height:0.9;color:var(--ink)">LET’S FUEL<br>THE <span style="color:var(--darkorange)">SOUL.</span></div>
 </div>
 
 <div style="background:var(--ink);color:var(--light);border-top:1px solid rgba(241,239,230,.24);padding:48px max(80px, calc((100% - 1120px) / 2)) 40px;font-family:Barlow,sans-serif;font-weight:500;font-size:14px;line-height:1.6;display:flex;flex-direction:column">
