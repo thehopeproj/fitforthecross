@@ -690,7 +690,18 @@ function audioCtx() {
   }
   return actx;
 }
+/* Silent chime on iPhone (APP ROADMAP Dec 21 8:26 PM, logs: ctx_clock_running then el_NotAllowedError):
+   (a) the <audio> fallback is primed muted on the first tap, so iPhone lets it play later from the timer;
+   (b) a context whose clock was seen stuck is thrown away and rebuilt on the next tap. */
+let elPrimed = false, actxDead = false;
+function primeEl() {
+  if (elPrimed) return; elPrimed = true;
+  try { CHIME.muted = true; const p = CHIME.play(); const done = () => { CHIME.pause(); CHIME.currentTime = 0; CHIME.muted = false; };
+    if (p && p.then) p.then(done, () => { CHIME.muted = false; elPrimed = false; }); else done(); } catch (e) { CHIME.muted = false; elPrimed = false; }
+}
 function unlockAudio() {
+  primeEl();
+  if (actxDead && actx) { actxDead = false; try { actx.close(); } catch (e) {} actx = null; chimeBuf = null; }
   const c = audioCtx();
   if (!c || c.state === 'running') return;
   c.resume().catch(() => {});
@@ -707,12 +718,12 @@ function chimeEl(why) { // fallback: the <audio> element (works on computers and
 }
 function chime() {
   const c = actx;
-  if (!c || !chimeBuf) return chimeEl(!c ? 'no_ctx' : 'no_buf');
+  if (!c || !chimeBuf || actxDead) return chimeEl(!c ? 'no_ctx' : actxDead ? 'ctx_dead' : 'no_buf');
   const play = () => {
     try {
       const src = c.createBufferSource(); src.buffer = chimeBuf; src.connect(c.destination); src.start(0);
       const t0 = c.currentTime; // if the audio clock doesn't move, nothing was heard: use the <audio> element
-      setTimeout(() => { if (c.state !== 'running' || c.currentTime - t0 < 0.05) chimeEl('ctx_clock_' + c.state); else if (TEAM) console.info('[GUIDED] chime via Web Audio'); }, 300);
+      setTimeout(() => { if (c.state !== 'running' || c.currentTime - t0 < 0.05) { actxDead = true; chimeEl('ctx_clock_' + c.state); } else if (TEAM) console.info('[GUIDED] chime via Web Audio'); }, 300);
     } catch (e) { chimeEl('ctx_' + e.name); }
   };
   if (c.state === 'running') return play();
@@ -779,6 +790,7 @@ let swapT = null, first = true;
 function go(k, via) {
   if (!S || k < -1 || k > S.length) return;
   const prev = n;
+  if (cur && cur.stuckN) errEv('swipe_stuck', 'n' + cur.stuckN + ' s' + Math.round((Date.now() - cur.stuck0) / 1000) + ' via' + (via || ''));
   if (prev === -1 && k >= 0 && cur) { ev('guided_control', { control: 'begin', action: via === 'swipe' ? 'swipe' : 'tap' }); countRun(); ev('guided_start', { seconds_on_opening: sec(Date.now() - cur.t0) }); attend('started'); runStart = Date.now(); viewed = new Set(); completeSent = false; }
   const slide = prev >= 0 && prev < S.length && S[prev].t === 'video' && k > prev && !(k < S.length && S[k].t === 'video');
   leaveStep(slide);
@@ -1162,7 +1174,7 @@ app.addEventListener('click', e => {
 });
 /* Scroll first (Trey, Dec 10): on a step taller than the screen, a swipe scrolls it. Only a DELIBERATE swipe that starts
    after the text has come to rest at the end (bottom for next, top for back) moves the step: 100 px, or a fast 60 px flick. */
-let y0 = null, x0 = null, t0s = 0, top1 = true, bot1 = true, tall = false, edgeAt = { top: Date.now(), bot: 0 }, lastScroll = 0;
+let y0 = null, x0 = null, t0s = 0, top1 = true, bot1 = true, tall = false, endSeen = false, edgeAt = { top: Date.now(), bot: 0 }, lastScroll = 0;
 $('cont').addEventListener('scroll', () => {
   const el = $('cont'), t = Date.now(), atT = el.scrollTop <= 1, atB = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
   edgeAt.top = atT ? (edgeAt.top || t) : 0; edgeAt.bot = atB ? (edgeAt.bot || t) : 0; lastScroll = t;
@@ -1179,8 +1191,8 @@ app.addEventListener('touchstart', e => {
     const atT = el.scrollTop <= 1, still = t0s - lastScroll > 350;
     // "At the end" = the last line of TEXT is on screen; the blank space added below near-full steps doesn't count (Trey, Dec 11, ARRIVE).
     const l = el.lastElementChild, atB = el.scrollTop + el.clientHeight >= el.scrollHeight - 2 || (l && l.getBoundingClientRect().bottom <= el.getBoundingClientRect().bottom + 2);
-    top1 = atT && (still || rest(edgeAt.top)); bot1 = atB && (still || rest(edgeAt.bot));
-  } else top1 = bot1 = true;
+    top1 = atT && (still || rest(edgeAt.top)); bot1 = atB && (still || rest(edgeAt.bot)); endSeen = !!atB;
+  } else { top1 = bot1 = true; endSeen = true; }
   if (cur && cur.chimeAt) bot1 = true; // timer finished: "Swipe up when you're ready" means any swipe up
 }, { passive: true });
 app.addEventListener('touchend', e => {
@@ -1190,7 +1202,9 @@ app.addEventListener('touchend', e => {
   const deliberate = tall ? ay >= 100 || (ay >= 60 && v > 0.6) : ay > 50;
   if (deliberate && ay > Math.abs(dx)) {
     if (dy < 0 && bot1) go(n + 1, 'swipe'); else if (dy > 0 && top1) go(n - 1, 'swipe');
-    else if (dy < 0 && n >= 0 && n < S.length) { const el = $('cont'); errEv('swipe_blocked', 'step' + n + ' tall' + (+tall) + ' st' + Math.round(el.scrollTop) + '/' + Math.round(el.scrollHeight - el.clientHeight)); }
+    /* swipe_stuck (APP ROADMAP Dec 21 8:26 PM, replaces swipe_blocked): count only up-swipes made with the last line of text
+       already on screen that still didn't move on; one event when the step is left (see go). Scrolling down the text isn't counted. */
+    else if (dy < 0 && endSeen && cur && n >= 0 && n < S.length) { cur.stuckN = (cur.stuckN || 0) + 1; cur.stuck0 = cur.stuck0 || Date.now(); }
   }
 }, { passive: true });
 addEventListener('keydown', e => {
