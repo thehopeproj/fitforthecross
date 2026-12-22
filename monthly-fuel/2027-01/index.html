@@ -81,11 +81,17 @@ a:hover{color:var(--charcoal)}
 .pill-row{display:flex;flex-wrap:wrap;gap:8px}
 .pill{font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--light);color:var(--charcoal)}
 
+/* headings + verses balance their lines (site standard, Trey) */
+h1,h2,h3,.h-nutrition,.pop-title,.pop-verse,.bible-head,.mix-head,.sec-word,.yr{text-wrap:balance}
+
+/* dots between items vanish at a line break; items never split (CODE) */
+.list{overflow:hidden}.fcl{display:block}.list .ls{display:block;margin-left:-1.2em}.list .ls>span{white-space:nowrap}.list .ls>span::before{content:"\00b7";display:inline-block;width:1.2em;text-align:center}
+
 .sec-bible{background:var(--ink);color:var(--paper);padding:45px 24px 41px;display:flex;flex-direction:column;gap:30px}
 .bible-head{display:flex;flex-direction:column;gap:12px}
 .bible-count{display:flex;align-items:flex-end;gap:14px;margin-top:3px}
-.bible-count .n{font-family:'League Spartan',sans-serif;font-weight:900;font-size:120px;line-height:.78;color:var(--orange)}
-.bible-count .lbl{font-family:'League Spartan',sans-serif;font-weight:900;font-size:30px;line-height:.95;padding-bottom:2px}
+.bible-count .n{font-family:'League Spartan',sans-serif;font-weight:900;font-size:120px;line-height:.78;color:var(--orange);position:relative;top:10px}
+.bible-count .lbl{font-family:'League Spartan',sans-serif;font-weight:900;font-size:30px;line-height:.95}
 .testament{display:flex;flex-direction:column;gap:14px}
 .testament .t-label{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--light);border-bottom:1px solid rgba(241,239,230,.18);padding-bottom:10px}
 .book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:12px 16px;font-family:'League Spartan',sans-serif;font-weight:700;font-size:24px;line-height:1.1}
@@ -127,12 +133,6 @@ a:hover{color:var(--charcoal)}
   .h-closing{font-size:64px}
   .sec-footer{padding:40px 48px 32px}
 }
-
-/* headings + verses balance their lines (site standard, Trey) */
-h1,h2,h3,.h-nutrition,.pop-title,.pop-verse,.bible-head,.mix-head,.sec-word,.yr{text-wrap:balance}
-
-/* dots between items vanish at a line break; items never split (CODE) */
-.list{overflow:hidden}.fcl{display:block}.list .ls{display:block;margin-left:-1.2em}.list .ls>span{white-space:nowrap}.list .ls>span::before{content:"\00b7";display:inline-block;width:1.2em;text-align:center}
 </style>
 </head>
 <body>
@@ -148,12 +148,12 @@ h1,h2,h3,.h-nutrition,.pop-title,.pop-verse,.bible-head,.mix-head,.sec-word,.yr{
 <div class="sec-word">
 <div class="eyebrow">A WORD FROM COACH</div>
 <div class="letter-card">
-<p>Happy New Year! I don’t know about you, but I’m still feeling the weight of the holidays. We like to think the load comes off when the new year comes. But it doesn’t. The reality is January just adds to it.</p>
-<p>That’s why our focus this month is endurance. Endurance is remaining faithful to God under the load of life, as He builds new strength in you.</p>
-<p>Here’s what I’m praying you find under the load of January: joy. That’s right, joy. And that joy isn’t going to come when you finally feel like everything is off your plate. It’s going to come when you learn to welcome the challenges that are on it. Because what challenges you is what changes you.</p>
-<p>One of the challenges I have for you this month is developing joy. I built this month’s fuel sessions with joy in mind, and my hope is that you catch yourself finding joy, not just during a session, but right in the middle of what’s hard.</p>
-<p>There’s also a brand new way to take in those sessions: you can walk through them with me. All month long, I’ll be there to coach you through each one. Look for my invitation in your DAILY FUEL email.</p>
-<p>Let’s start 2027 off strong. Endurance and joy are both found under the load of life, and the great news is that God is already there to meet you.</p>
+<p>Happy New Year! I don’t know about you, but I’m still feeling the weight of the holidays. We like to think the load comes off when the new year comes. But it doesn’t. The reality is January just adds to it.</p>
+<p>That’s why our focus this month is endurance. Endurance is remaining faithful to God under the load of life, as He builds new strength in you.</p>
+<p>Here’s what I’m praying you find under the load of January: joy. That’s right, joy. And that joy isn’t going to come when you finally feel like everything is off your plate. It’s going to come when you learn to welcome the challenges that are on it. Because what challenges you is what changes you.</p>
+<p>One of the challenges I have for you this month is developing joy. I built this month’s fuel sessions with joy in mind, and my hope is that you catch yourself finding joy, not just during a session, but right in the middle of what’s hard.</p>
+<p>There’s also a brand new way to take in those sessions: you can walk through them with me. All month long, I’ll be there to coach you through each one. Look for my invitation in your DAILY FUEL email.</p>
+<p>Let’s start 2027 off strong. Endurance and joy are both found under the load of life, and the great news is that God is already there to meet you.</p>
 <div class="signoff">Shalom,<br>Coach Trey</div>
 </div>
 </div>
@@ -173,7 +173,7 @@ h1,h2,h3,.h-nutrition,.pop-title,.pop-verse,.bible-head,.mix-head,.sec-word,.yr{
 <div class="pop-title">Welcome the load.</div>
 <div class="pop-verse">“Consider it <em>pure joy</em>, my brothers and sisters, whenever you face trials of many kinds, because you know that the testing of your faith produces perseverance.”</div>
 <div class="pop-ref">JAMES 1:2–3</div>
-<div class="pop-explain">Every day God has a workout for you, and that workout is called life. Welcoming it means you stop asking how to get out from under the load of life and start asking what God is building in you through it.</div>
+<div class="pop-explain">Every day God has a workout for you, and that workout is called life. Welcoming it means you stop asking how to get out from under the load of life and start asking what God is building in you through it.</div>
 </div>
 </div>
 
@@ -195,7 +195,7 @@ h1,h2,h3,.h-nutrition,.pop-title,.pop-verse,.bible-head,.mix-head,.sec-word,.yr{
 <div class="row"><span class="name">Community</span><span class="num-wrap"><span class="num">4</span><span class="unit">servings</span></span></div>
 <div class="list"><span class="ls"><span>Service</span> <span>Face-to-face connection</span> <span>Hospitality</span> <span>Witness</span></span></div>
 </div>
-<div class="core-line">The Word, prayer and community are the essentials, the things your soul can’t go without. Introspection works underneath them, helping everything you take in go deeper.</div>
+<div class="core-line">The Word, prayer and community are the essentials, the things your soul can’t go without. Introspection works underneath them, helping everything you take in go deeper.</div>
 <div class="intro-row">
 <div class="lbl"><span class="name">Introspection</span><span class="ct">10 servings</span></div>
 <div class="pill-row"><span class="pill">Reflection</span><span class="pill">Gratitude</span><span class="pill">Journaling</span><span class="pill">Stillness</span></div>
@@ -221,8 +221,8 @@ h1,h2,h3,.h-nutrition,.pop-title,.pop-verse,.bible-head,.mix-head,.sec-word,.yr{
 <span>Luke</span><span>Romans</span><span>1 Corinthians</span><span>2 Corinthians</span><span>Galatians</span><span>Philippians</span><span>Colossians</span><span>2 Timothy</span><span>Hebrews</span><span>James</span>
 </div>
 </div>
-<div class="new-note"><span class="new-tag">NEW</span> means the first time DAILY FUEL has opened that book.</div>
-<div class="two-books">We open two new books this month, and it’s no accident they landed now. Habakkuk writes from total loss — the crops fail, the herds are gone — and still says, “yet I will rejoice in the Lord.” Nehemiah tells us why that’s even possible: “the joy of the Lord is your strength.” That’s the whole month in two verses — endurance isn’t gritting your teeth until the hard thing passes; it’s drawing strength from a joy that’s already yours, right in the middle of it.</div>
+<div class="new-note"><span class="new-tag">NEW</span> means the first time DAILY FUEL has opened that book.</div>
+<div class="two-books">We open two new books this month, and it’s no accident they landed now. Habakkuk writes from total loss — the crops fail, the herds are gone — and still says, “yet I will rejoice in the Lord.” Nehemiah tells us why that’s even possible: “the joy of the Lord is your strength.” That’s the whole month in two verses — endurance isn’t gritting your teeth until the hard thing passes; it’s drawing strength from a joy that’s already yours, right in the middle of it.</div>
 </div>
 
 <div class="sec-closing">
@@ -231,7 +231,7 @@ h1,h2,h3,.h-nutrition,.pop-title,.pop-verse,.bible-head,.mix-head,.sec-word,.yr{
 
 <div class="sec-footer">
 <img src="https://fitforthecross.com/home-preview/wm.png?v=oscar2" alt="Fit for the Cross">
-<div>Fit for the Cross™ · Powered by The Hope Project<br>A free ministry of The Hope Project of Austin, <span style="white-space:nowrap">a 501(c)(3) nonprofit</span><span class="list fcl"><span class="ls"><span>Contact: <a href="mailto:training@fitforthecross.com">training@fitforthecross.com</a></span> <span><a href="/privacy/">Privacy</a></span></span></span></div>
+<div>Fit for the Cross™ · Powered by The Hope Project<br>A free ministry of The Hope Project of Austin, <span style="white-space:nowrap">a 501(c)(3) nonprofit</span><br><span class="list fcl"><span class="ls"><span>Contact: <a href="mailto:training@fitforthecross.com">training@fitforthecross.com</a></span> <span><a href="/privacy/">Privacy</a></span></span></span></div>
 <div class="soc">
 <a href="https://instagram.com/thefitforthecross" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"></path></svg></a>
 <a href="https://tiktok.com/@fitforthecross" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.77-.39 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 107.13 6.29V8.69a8.19 8.19 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"></path></svg></a>
