@@ -54,6 +54,7 @@ window.FFTCSignup = (() => {
     } catch (e) {}
     if (res === 'fail' && await jsonp(email)) res = 'ok'; // site function unreachable: still sign them up
     if (res === 'ok') {
+      if (st.hold) { const h = st.hold; st.hold = null; await h(); } // the sending fill finishes first (MIN_FILL), then the next screen
       st.method = method;
       gt('sign_up', { method });
       gt('conversion', { send_to: 'AW-16954441745/ueitCMiawLEdEJGAwZQ_' });
@@ -107,7 +108,7 @@ window.FFTCSignup = (() => {
     '.m-send{position:relative}.m-send input{opacity:.55}',
     '.m-send button{position:relative;overflow:hidden;opacity:1!important}',
     '.m-send button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#FF5300;transition:width .1s linear}',
-    '.m-send button::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--p,0%) - 48px);width:48px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35));transition:left .1s linear}',
+    /* solid, hard-edged fill: no highlight, no gradient, no blur (Trey 4:20 PM) */
     '.m-send button>.m-lb{position:relative;z-index:1}',
     '.m-send.m-or button{background:#B83A00!important;box-shadow:none!important}',
     '.m-x .m-eye{display:flex;align-items:center;gap:12px;font:800 34px/.9 LS;letter-spacing:.01em;text-transform:uppercase;color:#f1efe6}',
@@ -137,7 +138,7 @@ window.FFTCSignup = (() => {
     '.m-pan .m-xb:hover{background:rgba(241,239,230,.14)}',
     '.m-pan .m-tl{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#FF5300;transform-origin:left}',
     '.m-dim{opacity:.4;pointer-events:none}',
-    '@media (prefers-reduced-motion:reduce){.m-x.m-in,.m-pan,.m-pan.m-up{animation:none}.m-send button::before,.m-send button::after{transition:none}}'
+    '@media (prefers-reduced-motion:reduce){.m-x.m-in,.m-pan,.m-pan.m-up{animation:none}.m-send button::before{transition:none}}'
   ].join('');
   document.head.appendChild(v2css);
 
@@ -168,20 +169,21 @@ window.FFTCSignup = (() => {
       '<p class="m-ck"><i class="m-c">' + CK + '</i><span>A welcome from Coach Trey is on its way to your inbox.</span></p>' +
       '<p class="m-ck"><i class="m-c">' + CK + '</i><span>Your first DAILY\u00a0FUEL arrives tomorrow morning.</span></p>';
   }
+  async function fillRun(f) {
+    if (!f || f.classList.contains('m-send')) return false;
+    const pb = { form: f };
+    f.classList.add('m-or'); f.querySelector('button').disabled = true;
+    await sending(pb, true);
+    await wait(MIN_FILL);
+    clearInterval(pb.fill); f.style.setProperty('--p', '100%');
+    await wait(280);
+    return true;
+  }
   function wire(el) {
     // Continue shows the same "Signing you up…" fill (at least MIN_FILL), then the welcome (Trey, Dec 22)
     const f = el.querySelector('.m-f');
     // Skip shows the same fill on the Continue button, then the welcome without a name (Trey, Dec 22)
-    const go = async v => {
-      if (!f || f.classList.contains('m-send')) return;
-      const pb = { form: f };
-      f.classList.add('m-or'); f.querySelector('button').disabled = true;
-      await sending(pb, true);
-      await wait(MIN_FILL);
-      clearInterval(pb.fill); f.style.setProperty('--p', '100%');
-      await wait(280);
-      name(v);
-    };
+    const go = async v => { if (await fillRun(f)) name(v); };
     if (f) f.addEventListener('submit', e => { e.preventDefault(); go(f.fname.value); });
     const k = el.querySelector('.m-skip'); if (k) k.addEventListener('click', () => { if (f) go(''); else name(''); });
   }
@@ -256,16 +258,14 @@ window.FFTCSignup = (() => {
   }
   document.addEventListener('fftc:joined', () => boxes.forEach(b => {
     if (b.nx) return;
-    if (b.v2 && b.form.classList.contains('m-send')) {
-      wait(Math.max(0, MIN_FILL - (Date.now() - b.t0))).then(() => { clearInterval(b.fill); b.form.style.setProperty('--p', '100%'); return wait(280); }).then(() => { if (!b.nx) render(b, 'ask'); });
-    }
-    else render(b, 'ask');
+    render(b, 'ask');
   }));
   document.addEventListener('fftc:named', e => boxes.forEach(b => render(b, 'done', e.detail.fname)));
 
   function mount(form, o) {
     if (!form) return;
-    const box = { form, err: o.err, onstage: o.onstage, v2: o.v2 || '' };
+    const box = { form, err: o.err, onstage: o.onstage, v2: o.v2 || '', fx: !!o.fill };
+    if (box.fx) form.classList.add('m-or'); // fill only (the player): orange button, its own screens
     boxes.push(box);
     const m = form.querySelector('input[type=email]'), b = form.querySelector('button');
     // a bad or empty email: orange border + one message (Trey, Dec 14 2:38 PM). "That didn't go through" stays for failed sends only.
@@ -284,10 +284,17 @@ window.FFTCSignup = (() => {
       if (!okEmail(v)) { bad(true); m.focus(); return; }
       bad(false);
       busy = true; b.disabled = true; if (box.err) box.err.hidden = true;
-      if (box.v2) { box.mine = true; box.bw = box.v2 === 'hero' ? b.offsetWidth : 0; boxes.forEach(x => { if (x !== box) x.mine = false; }); await sending(box, true); }
+      const fl = box.v2 || box.fx;
+      if (box.v2) { box.mine = true; box.bw = box.v2 === 'hero' ? b.offsetWidth : 0; boxes.forEach(x => { if (x !== box) x.mine = false; }); }
+      if (fl) {
+        await sending(box, true);
+        st.hold = async () => { await wait(Math.max(0, MIN_FILL - (Date.now() - box.t0))); clearInterval(box.fill); box.form.style.setProperty('--p', '100%'); await wait(280); };
+      }
       const r = await join(v, o.method);
+      st.hold = null;
       busy = false; b.disabled = false;
-      if (box.v2 && r !== 'ok') sending(box, false, false);
+      if (fl && r !== 'ok') sending(box, false, false);
+      if (box.fx && r === 'ok') endSend(box);
       if (r === 'ok') { const f = box.nx && box.nx.querySelector('input'); if (f) f.focus({ preventScroll: true }); }
       else if (r === 'bad') { bad(true); m.focus(); }
       else if (box.err) box.err.hidden = false;
@@ -296,5 +303,5 @@ window.FFTCSignup = (() => {
 
   // old call (email + name together), kept for any page that still uses it
   async function send(fname, email, method) { const r = await join(email, method); if (r === 'ok') name(fname); return r === 'ok'; }
-  return { join, name, mount, send, okEmail };
+  return { join, name, mount, send, okEmail, fill: fillRun };
 })();

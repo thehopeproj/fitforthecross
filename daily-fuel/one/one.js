@@ -47,9 +47,9 @@
       '<div class="pill"><button class="pp" data-a="toggle" aria-label="Pause">' + IC.pause + '</button>' +
         '<div class="tk" role="slider" aria-label="Position"><b></b></div><span class="rem">0:00 / ' + fmt(CFG.dur) + '</span>' +
         '<button class="ccb" data-a="cc" aria-label="Captions">CC</button></div>' +
-      '<div class="lay" id="o1form">' +
-        '<h2>Your soul will be hungry again <em>tomorrow.</em></h2><div class="dr"></div>' +
-        '<form novalidate class="ef">' +
+      '<div class="lay e2" id="o1form">' +
+        '<div class="hd"><h2>Your soul will be hungry again <em>tomorrow.</em></h2></div>' +
+        '<div class="bt"><form novalidate class="ef">' +
           '<input id="o1e" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Email">' +
           '<button class="btn" type="submit">Sign up for DAILY\u00a0FUEL</button>' +
         '</form>' +
@@ -57,8 +57,8 @@
         '<p class="proto">Prototype: nothing is sent.</p>' +
         '<p class="fine foot">One email each morning, plus a few extras from Coach Trey. Free. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>' +
         '<button class="wa" data-a="again">Watch again</button>' +
-      '</div>' +
-      '<div class="lay" id="o1done"></div>' +
+      '</div></div>' +
+      '<div class="lay e2" id="o1done"></div>' +
     '</div>' +
     '<button class="x" data-a="close" aria-label="Close">' + IC.x + '</button>';
   const $ = s => O.querySelector(s);
@@ -320,16 +320,31 @@
   const WA = '<button class="wa" data-a="again">Watch again</button>';
   const MSG = 'Look for Coach Trey in your inbox tomorrow morning.';
   const esc = t => t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* Dec 22 end screens (SOCIAL MEDIA 4:06 PM, Trey 4:05; button Trey 4:09): his face on top, headline at the top of the dark area,
+     form anchored at the bottom, all sized from the screen (one.css .e2). Continue and Skip show the same "Signing you up…" fill. */
+  const CK = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.6 2.6L11 4.5" fill="none" stroke="#141211" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const FINE = '<p class="fine foot">One email each morning, plus a few extras from Coach Trey. Free. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>';
+  const WP = { label: 'Get your free wallpaper', href: '/wallpapers/' }; // welcome button (APP ROADMAP 4:11 PM)
   function stage(st, fname) {
     signed = true; O.classList.add('signed');
     if (st === 'ask') {
-      DONE.innerHTML = '<div class="eb">Welcome to DAILY\u00a0FUEL.</div><h2>What’s your name?</h2><div class="dr"></div>' +
-        '<form novalidate class="nf"><input id="o1n" name="fname" autocomplete="given-name" placeholder="First name" aria-label="First name" maxlength="40"><button class="btn cr" type="submit">Done</button></form>' +
-        '<p class="m">' + MSG + '</p>' + WA;
-      DONE.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const v = e.target.fname.value; if (LIVE) FFTCSignup.name(v); else stage('done', v.trim()); });
+      DONE.innerHTML = '<div class="hd"><div class="yi2"><i class="ck">' + CK + '</i>You\u2019re in.</div><h2 class="q">What\u2019s your first name?</h2></div>' +
+        '<div class="bt"><form novalidate class="nf"><input id="o1n" name="fname" autocomplete="given-name" placeholder="First name" aria-label="First name" maxlength="40"><button class="btn" type="submit">Continue</button></form>' +
+        FINE + '<button class="wa sk" type="button">Skip for now</button></div>';
+      const nf = DONE.querySelector('form');
+      const go = async v => {
+        if (LIVE) { if (FFTCSignup.fill && !(await FFTCSignup.fill(nf))) return; FFTCSignup.name(v); }
+        else stage('done', v.trim());
+      };
+      nf.addEventListener('submit', e => { e.preventDefault(); go(e.target.fname.value); });
+      DONE.querySelector('.sk').addEventListener('click', () => go(''));
     } else {
-      DONE.innerHTML = '<h2>' + (fname ? 'Welcome, <em>' + esc(fname) + '.</em>' : 'Welcome to <em>DAILY\u00a0FUEL.</em>') + '</h2><div class="dr"></div>' +
-        '<p class="msg">' + MSG + '</p><button class="btn cr" data-a="done" style="margin-top:30px">Done</button>' + WA;
+      const lg = fname && fname.length > 12 ? ' class="l2"' : fname && fname.length > 7 ? ' class="l1"' : ''; // long names: a step smaller so the screen still fits
+      DONE.innerHTML = '<div class="hd"><h2' + lg + '>' + (fname ? 'We\u2019re so excited you\u2019re here, <em>' + esc(fname) + '.</em>' : 'We\u2019re so excited you\u2019re <em>here.</em>') + '</h2>' +
+        '<p class="ln"><i class="ck">' + CK + '</i><span>A welcome from Coach Trey is on its way to your inbox.</span></p>' +
+        '<p class="ln"><i class="ck">' + CK + '</i><span>Your first DAILY\u00a0FUEL arrives tomorrow morning.</span></p></div>' +
+        '<div class="bt"><a class="btn cr" href="' + WP.href + '">' + WP.label + '</a>' + WA + '</div>';
+      DONE.querySelector('a.btn').addEventListener('click', () => { if (typeof gtag === 'function') gtag('event', 'wallpaper_click', { method: 'first_session', transport_type: 'beacon' }); });
     }
     if (atForm) { FORM.classList.remove('on'); DONE.classList.add('on'); }
     if (st === 'ask' && atForm && O.classList.contains('on')) { const f = $('#o1n'); if (f) f.focus({ preventScroll: true }); }
@@ -337,7 +352,7 @@
   if (LIVE) {
     document.addEventListener('fftc:joined', () => { save({ signed: 1 }); stage('ask'); });
     document.addEventListener('fftc:named', e => stage('done', e.detail.fname));
-    FFTCSignup.mount($('#o1form form'), MF);
+    MF.fill = true; FFTCSignup.mount($('#o1form form'), MF);
   } else {
     $('#o1form form').addEventListener('submit', e => {
       e.preventDefault();
