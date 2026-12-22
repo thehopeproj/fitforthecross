@@ -144,6 +144,7 @@ window.FFTCSignup = (() => {
     const f = box.form, b = f.querySelector('button');
     if (on) {
       box.lbl = b.innerHTML;
+      b.style.width = b.getBoundingClientRect().width + 'px'; // same width as before the click (Trey)
       b.innerHTML = '<span class="m-lb">Signing you up\u2026</span>';
       f.classList.add('m-send');
       let p = 0; f.style.setProperty('--p', '0%');
@@ -152,9 +153,9 @@ window.FFTCSignup = (() => {
     }
     clearInterval(box.fill);
     if (ok) { f.style.setProperty('--p', '100%'); return new Promise(r => setTimeout(r, RM() ? 0 : 280)); }
-    f.classList.remove('m-send'); b.innerHTML = box.lbl; return Promise.resolve();
+    f.classList.remove('m-send'); b.innerHTML = box.lbl; b.style.width = ''; return Promise.resolve();
   }
-  function endSend(box) { const f = box.form; clearInterval(box.fill); f.classList.remove('m-send'); f.style.removeProperty('--p'); if (box.lbl != null) f.querySelector('button').innerHTML = box.lbl; }
+  function endSend(box) { const f = box.form; clearInterval(box.fill); f.classList.remove('m-send'); f.style.removeProperty('--p'); if (box.lbl != null) f.querySelector('button').innerHTML = box.lbl; f.querySelector('button').style.width = ''; }
 
   function v2html(stage, fname, box) {
     if (stage === 'ask') return '<div class="m-eye"><i class="m-c">' + CK + '</i>You\u2019re in.</div>' +
