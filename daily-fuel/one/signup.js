@@ -98,14 +98,16 @@ window.FFTCSignup = (() => {
      'panel' (the top bar): the bar keeps its email box; steps 2 and 3 open in a panel under the bar,
      the welcome stays PANEL_MS, then the panel slides up and the bar tucks away. Pages without v2 are unchanged. */
   const PANEL_MS = 8000;
+  const MIN_FILL = 1200; // the sending fill always shows at least this long (Trey, Dec 22), email and name alike
+  const wait = ms => new Promise(r => setTimeout(r, RM() ? 0 : ms));
   const CK = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.6 2.6L11 4.5" fill="none" stroke="#141211" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const RM = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
   const v2css = document.createElement('style');
   v2css.textContent = [
     '.m-send{position:relative}.m-send input{opacity:.55}',
     '.m-send button{position:relative;overflow:hidden;opacity:1!important}',
-    '.m-send button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#FF5300;transition:width .25s linear}',
-    '.m-send button::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--p,0%) - 48px);width:48px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35));transition:left .25s linear}',
+    '.m-send button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#FF5300;transition:width .1s linear}',
+    '.m-send button::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--p,0%) - 48px);width:48px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35));transition:left .1s linear}',
     '.m-send button>.m-lb{position:relative;z-index:1}',
     '.m-send.m-or button{background:#B83A00!important;box-shadow:none!important}',
     '.m-x .m-eye{display:flex;align-items:center;gap:12px;font:800 34px/.9 LS;letter-spacing:.01em;text-transform:uppercase;color:#f1efe6}',
@@ -147,8 +149,8 @@ window.FFTCSignup = (() => {
       b.style.width = b.getBoundingClientRect().width + 'px'; // same width as before the click (Trey)
       b.innerHTML = '<span class="m-lb">Signing you up\u2026</span>';
       f.classList.add('m-send');
-      let p = 0; f.style.setProperty('--p', '0%');
-      box.fill = setInterval(() => { p += (90 - p) * .12; f.style.setProperty('--p', p.toFixed(1) + '%'); }, 250);
+      box.t0 = Date.now(); f.style.setProperty('--p', '0%');
+      box.fill = setInterval(() => { const p = 92 * (1 - Math.exp(-(Date.now() - box.t0) / 500)); f.style.setProperty('--p', p.toFixed(1) + '%'); }, 50);
       return Promise.resolve();
     }
     clearInterval(box.fill);
@@ -167,8 +169,21 @@ window.FFTCSignup = (() => {
       '<p class="m-ck"><i class="m-c">' + CK + '</i><span>Your first DAILY\u00a0FUEL arrives tomorrow morning.</span></p>';
   }
   function wire(el) {
-    const f = el.querySelector('.m-f'); if (f) f.addEventListener('submit', e => { e.preventDefault(); name(e.target.fname.value); });
-    const k = el.querySelector('.m-skip'); if (k) k.addEventListener('click', () => name(''));
+    // Continue shows the same "Signing you up…" fill (at least MIN_FILL), then the welcome (Trey, Dec 22)
+    const f = el.querySelector('.m-f');
+    // Skip shows the same fill on the Continue button, then the welcome without a name (Trey, Dec 22)
+    const go = async v => {
+      if (!f || f.classList.contains('m-send')) return;
+      const pb = { form: f };
+      f.classList.add('m-or'); f.querySelector('button').disabled = true;
+      await sending(pb, true);
+      await wait(MIN_FILL);
+      clearInterval(pb.fill); f.style.setProperty('--p', '100%');
+      await wait(280);
+      name(v);
+    };
+    if (f) f.addEventListener('submit', e => { e.preventDefault(); go(f.fname.value); });
+    const k = el.querySelector('.m-skip'); if (k) k.addEventListener('click', () => { if (f) go(''); else name(''); });
   }
   // in place (hero, bottom): the wrapper's height glides while the new step fades in
   function v2place(box, stage, fname) {
@@ -241,7 +256,9 @@ window.FFTCSignup = (() => {
   }
   document.addEventListener('fftc:joined', () => boxes.forEach(b => {
     if (b.nx) return;
-    if (b.v2 && b.form.classList.contains('m-send')) { clearInterval(b.fill); b.form.style.setProperty('--p', '100%'); setTimeout(() => { if (!b.nx) render(b, 'ask'); }, RM() ? 0 : 280); }
+    if (b.v2 && b.form.classList.contains('m-send')) {
+      wait(Math.max(0, MIN_FILL - (Date.now() - b.t0))).then(() => { clearInterval(b.fill); b.form.style.setProperty('--p', '100%'); return wait(280); }).then(() => { if (!b.nx) render(b, 'ask'); });
+    }
     else render(b, 'ask');
   }));
   document.addEventListener('fftc:named', e => boxes.forEach(b => render(b, 'done', e.detail.fname)));
