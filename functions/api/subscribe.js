@@ -98,7 +98,7 @@ async function stepEmail(req, key, body) {
     });
     if (!r.ok) {
       const e = await r.json().catch(() => ({}));
-      return out(req, { ok: false, error: /fake|invalid/i.test(e.detail || '') ? 'email' : 'mc', why: cleanText(e.title, 80) }, 400); // why: Mailchimp's short error title (no address), for debugging
+      return out(req, { ok: false, error: /fake|invalid/i.test(e.detail || '') ? 'email' : 'mc', why: cleanText(((e.title || '') + ': ' + (e.detail || '') + (e.errors ? ' ' + JSON.stringify(e.errors) : '')).replace(/[^\s@]+@[^\s@]+/g, '[address]'), 300) }, 400); // why: Mailchimp's short error title (no address), for debugging
     }
     isNew = true;
   } else if (g.ok) {
