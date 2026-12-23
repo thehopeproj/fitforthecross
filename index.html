@@ -747,6 +747,24 @@ body.mo .close .vmsg{min-height:0;padding:0}
 @media (min-width:700px) and (max-width:1099px){body.mo .sph{width:min(208px,100%);height:auto;aspect-ratio:208/454}body.mo .sph .hsc{width:100%;height:100%}}
 /* resize reload: a blink of ink, never a half-set-up layout */
 html.swap{background:#141211}html.swap body{visibility:hidden}
+/* Dec 23 AFTER SIGN-UP (SOCIAL MEDIA 7:24 AM, Trey 7:15-7:21): no FREE line, no "or" word, a wallpaper card under "Try a fuel session" */
+body.fj .wpc{display:flex!important}
+.wpc{align-items:center;gap:16px;margin-top:12px;padding:14px 16px 14px 14px;background:#292727;border-radius:14px;color:#F1EFE6;text-decoration:none;animation:wpIn .3s ease both}
+.wpc img{width:44px;height:80px;flex:none;object-fit:cover;border-radius:7px;box-shadow:0 0 0 1.5px rgba(241,239,230,.25)}
+.wpc span{flex:1;font:700 16px/1.25 Body;letter-spacing:1.3px;text-transform:uppercase;text-wrap:balance}
+.wpc i{width:40px;height:40px;flex:none;border-radius:50%;background:#FF5300;display:grid;place-items:center}
+.wpc:hover i{background:#FF6A1F}
+@keyframes wpIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wpc{animation:none}}
+body.fj .close .tc .free{display:none}
+body.mo.fj .close .or{gap:0}body.mo.fj .close .or span{display:none}
+body.hp.fj .close .or span{display:none}
+body.hp.fj .hero .txt>.free{display:none}
+body.hp .wpc span{font-size:15px;letter-spacing:1.4px}
+body.hp .close .tc .wpc{width:340px;margin-top:16px}body.hp.fj .close .tc>.btn{width:340px;justify-content:center}
+body.hp .hero .wpc{width:360px;margin-top:24px}
+body.mo .hero .wpc{display:none!important}
+body:not(.fn) .hero .wpc{display:none!important}
 </style>
 <link rel="stylesheet" href="/daily-fuel/one/one.css?v=cf081f3893">
 </head><body>
@@ -779,6 +797,7 @@ html.swap{background:#141211}html.swap body{visibility:hidden}
   <p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p>
   <div class="hfw dk"><form class="hf" id="hf" novalidate><label class="vh" for="hfe">Email</label><input id="hfe" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Your email address"><button type="submit">Sign up for DAILY&nbsp;FUEL</button></form>
   <p class="hfm" id="hfm" hidden>That didn&rsquo;t go through. Please check your email address and try again.</p></div>
+  <a class="wpc" href="/wallpapers/" data-wp="home_hero" hidden><img alt="" width="44" height="80" loading="lazy" src="/wallpapers/2026-12/arena-thumb.jpg"><span>Get your free wallpaper</span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="#141211" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
   <div class="proof dk"><img src="/home-preview/coach-104.jpg" alt="" width="52" height="52"><p><b>Led by Coach Trey,</b> an ordained pastor and fitness coach with over 15&nbsp;years of experience. M.A.&nbsp;in Christian Leadership, Dallas Theological&nbsp;Seminary.</p></div>
  </div>
  <div class="hdim l"></div><div class="hdim r"></div>
@@ -887,7 +906,7 @@ html.swap{background:#141211}html.swap body{visibility:hidden}
   </div>
  </div>
  <div class="or dk" aria-hidden="true"><span>or</span></div>
- <div class="tc dk"><a class="btn cr" href="/start/" data-pos="close"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div>
+ <div class="tc dk"><a class="btn cr" href="/start/" data-pos="close"><span class="pl"></span>Try a fuel session</a><a class="wpc" href="/wallpapers/" data-wp="home_bottom" hidden><img alt="" width="44" height="80" loading="lazy" src="/wallpapers/2026-12/arena-thumb.jpg"><span>Get your free wallpaper</span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="#141211" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -956,4 +975,10 @@ FFTCSignup.mount(document.getElementById('f'),{method:'home_bottom',err:document
 /* GA4: each "Go deeper" row opened, once per row per page view. Anonymous. */
 document.querySelectorAll('.fold details').forEach(function(d,i){var s=0;d.addEventListener('toggle',function(){if(d.open&&!s){s=1;if(typeof gtag==='function')gtag('event','go_deeper_open',{row:i+1})}})});
 </script>
+<script>/* Dec 23 after sign-up: the wallpaper card (this month's thumbnail, by Central time like /wallpapers/), GA4 wallpaper_click by form */
+(function(){var d=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit'}).format(new Date()).slice(0,7);
+var T={'2026-12':'/wallpapers/2026-12/arena-thumb.jpg','2027-01':'/wallpapers/2027-01/photo-thumb.jpg'},k=Object.keys(T).filter(function(m){return m<=d}).pop()||'2026-12';
+document.querySelectorAll('.wpc').forEach(function(a){a.querySelector('img').src=T[k];a.addEventListener('click',function(){if(typeof gtag==='function')gtag('event','wallpaper_click',{method:a.dataset.wp,transport_type:'beacon'})})});
+document.addEventListener('fftc:joined',function(){document.body.classList.add('fj')});
+document.addEventListener('fftc:named',function(){document.body.classList.add('fj','fn')});})();</script>
 </body></html>
