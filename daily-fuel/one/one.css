@@ -147,3 +147,5 @@
 .o1.form .x{background:rgba(13,12,12,.55)}
 /* Dec 23 (Trey's iPhone): the end screens fit the phone, so they never scroll on touch screens */
 @media (pointer:coarse){.o1 .lay.e2{overflow:hidden}}
+/* Dec 23 (Trey's iPhone): iOS Safari zooms in on any text box under 16 px and stays zoomed, so the player overflowed the screen. Boxes stay 16 px or more on touch screens */
+@media (pointer:coarse){.o1 .lay.e2 input{font-size:max(16px,calc(4.6*var(--u)))}}
