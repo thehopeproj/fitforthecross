@@ -24,7 +24,7 @@ window.FFTCSignup = (() => {
     return (saved || src || 'direct').slice(0, 250);
   }
   source(); // record first touch on page load, like index.html
-  const okEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  const okEmail = e => /^[^\s@,;:<>()\[\]\\"]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(e) && !/\.\.|^\.|\.@/.test(e);
   const gt = (n, p) => { if (typeof gtag === 'function') gtag('event', n, p); };
 
   // fallback: Mailchimp's form endpoint (JSONP), the way every form worked before Dec 14
