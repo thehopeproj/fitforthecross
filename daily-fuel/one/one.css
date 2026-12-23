@@ -145,3 +145,5 @@
 .o1 .lay.e2::before{height:var(--ph)}
 /* Dec 23 (Trey 7:00 AM, APP ROADMAP 7:03): the X shows on every end screen, clear over the photo */
 .o1.form .x{background:rgba(13,12,12,.55)}
+/* Dec 23 (Trey's iPhone): the end screens fit the phone, so they never scroll on touch screens */
+@media (pointer:coarse){.o1 .lay.e2{overflow:hidden}}

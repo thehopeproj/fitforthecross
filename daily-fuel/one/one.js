@@ -315,6 +315,13 @@
   /* ---------- the form: LIVE (data-live="1" + signup.js) posts to Mailchimp, method first_session; otherwise a prototype that sends nothing ---------- */
   const LIVE = ME.dataset.live === '1' && window.FFTCSignup;
   var MF = { method: 'first_session', err: $('.err') };
+  // touch screens: once the keyboard closes, put the player back at the top so the whole screen shows, X included
+  const TOUCH = matchMedia('(pointer:coarse)').matches;
+  function settle() {
+    const a = document.activeElement; if (a && a.blur && O.contains(a) && a.tagName === 'INPUT') a.blur();
+    setTimeout(() => { O.querySelectorAll('.lay').forEach(l => { l.scrollTop = 0; }); const y = scrollY; scrollTo(0, y + 1); scrollTo(0, y); }, 120);
+  }
+  if (TOUCH) O.addEventListener('focusout', e => { if (e.target.tagName === 'INPUT') setTimeout(() => { if (!O.contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') settle(); }, 60); });
   if (LIVE) { const p = $('.proto'); if (p) p.remove(); }
   // after the email: name step, then welcome (SOCIAL MEDIA 12:05 words). Follows a sign-up from any form on the page.
   const WA = '<button class="wa" data-a="again">Watch again</button>';
@@ -347,7 +354,9 @@
       DONE.querySelector('a.btn').addEventListener('click', () => { if (typeof gtag === 'function') gtag('event', 'wallpaper_click', { method: 'first_session', transport_type: 'beacon' }); });
     }
     if (atForm) { FORM.classList.remove('on'); DONE.classList.add('on'); }
-    if (st === 'ask' && atForm && O.classList.contains('on')) { const f = $('#o1n'); if (f) f.focus({ preventScroll: true }); }
+    // Dec 23 (Trey's iPhone): no automatic cursor on touch screens; it opened the keyboard and Safari slid the player up, hiding the X
+    if (st === 'ask' && atForm && O.classList.contains('on') && !TOUCH) { const f = $('#o1n'); if (f) f.focus({ preventScroll: true }); }
+    if (TOUCH && O.classList.contains('on')) settle(); // the keyboard closes and the screen sits whole, on the name step and the welcome
   }
   if (LIVE) {
     document.addEventListener('fftc:joined', () => { save({ signed: 1 }); stage('ask'); });
