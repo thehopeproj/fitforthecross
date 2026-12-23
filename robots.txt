@@ -1,0 +1,6 @@
+# fitforthecross.com: every crawler is welcome, search and AI (Trey, Dec 23, 2026).
+# Private and test pages stay out of search by their noindex tags and headers, not by Disallow.
+User-agent: *
+Allow: /
+
+Sitemap: https://fitforthecross.com/sitemap.xml
