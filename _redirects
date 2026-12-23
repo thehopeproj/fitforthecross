@@ -7,3 +7,6 @@
 /today  /daily-fuel/?utm_source=contact_card&utm_medium=referral&utm_campaign=df&utm_content=contacts  302
 # Share with a friend in the DF email footer (MAILCHIMP, Dec 11): short link to today's DAILY FUEL; tags added here.
 /share  /daily-fuel/?utm_source=share&utm_medium=email&utm_campaign=df&utm_content=share_friend  302
+# Home page swap (Dec 22): the preview is now the landing page at /. Its images stay in /home-preview/.
+/home-preview/  /  301
+/home-preview/index.html  /  301

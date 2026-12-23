@@ -1,1624 +1,959 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <!-- Google tag (gtag.js) -->
-  <script>/* keep subscriber IDs out of Google tags and shared links */(function(){try{var u=new URL(location.href),k=0;["mc_eid","m"].forEach(function(p){if(u.searchParams.has(p)){u.searchParams.delete(p);k=1}});if(k)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}})();</script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4GXCXXJYKB"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-4GXCXXJYKB');
-    gtag('config', 'AW-16954441745');
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fit for the Cross™ — Nutrition for Your Soul</title>
-  <meta name="description" content="Your soul was made to be fed by God. Fit for the Cross™ delivers the ancient spiritual disciplines to your inbox every morning — free." />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://fitforthecross.com" />
-  <meta property="og:title" content="Fit for the Cross™ — Nutrition for Your Soul" />
-  <meta property="og:description" content="Your soul was made to be fed by God. Fit for the Cross™ delivers the ancient spiritual disciplines to your inbox every morning — free." />
-  <meta property="og:image" content="https://fitforthecross.com/images/fftc-og.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:site_name" content="Fit for the Cross" />
-
-  <!-- Twitter / iMessage -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Fit for the Cross™ — Nutrition for Your Soul" />
-  <meta name="twitter:description" content="Your soul was made to be fed by God. Fit for the Cross™ delivers the ancient spiritual disciplines to your inbox every morning — free." />
-  <meta name="twitter:image" content="https://fitforthecross.com/images/fftc-og.jpg" />
-  <link rel="icon" type="image/png" href="images/icons/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=Bebas+Neue&family=League+Spartan:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
-    img { max-width: 100%; display: block; }
-
-    :root {
-      --mystic-red: #FF5300;
-      --mystic-red-dark: #d94700;
-      --butter-creme: #f7f8e6;
-      --fftc-gradient: linear-gradient(135deg, #b2eacb 0%, #3dba7e 45%, #2a9d6f 100%);
-      --fftc-green: #3dba7e;
-      --fftc-green-dark: #2a9d6f;
-      --off-white: #faf9f7;
-      --light-grey: #f2f1ef;
-      --ink: #1a1a1a;
-      --ink-mid: #4a4a4a;
-      --ink-light: #888;
-      --white: #ffffff;
-      --font-head: 'League Spartan', sans-serif;
-      --font-body: 'Barlow', sans-serif;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--off-white);
-      color: var(--ink);
-      line-height: 1.6;
-      width: 100%;
-      overflow-x: hidden;
-    }
-
-    /* ── Shared ── */
-    .section-head {
-      font-family: var(--font-head);
-      font-weight: 900;
-      line-height: 1.0;
-      text-transform: uppercase;
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-
-    .container--narrow {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-
-    /* ── Banner layout — centered statement style ── */
-    .banner {
-      text-align: center;
-      padding: 8rem 0;
-    }
-
-    .banner--grey { background: var(--light-grey); }
-    .banner--white { background: var(--white); }
-    .banner--off-white { background: var(--off-white); }
-    .banner--butter { background: var(--butter-creme); }
-
-    .banner__headline {
-      font-size: clamp(3rem, 6vw, 5.5rem);
-      margin: 0 auto 1.75rem;
-      max-width: 22ch;
-      line-height: 1.0;
-    }
-
-    .banner__sub {
-      font-size: 1.15rem;
-      color: var(--ink-mid);
-      line-height: 1.8;
-      max-width: 56ch;
-      margin: 0 auto;
-    }
-
-    .banner__sub p + p { margin-top: 1.1rem; }
-
-    .banner__kicker {
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      color: var(--ink);
-      max-width: 36ch;
-      margin: 3.5rem auto 0;
-      line-height: 1.1;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .banner__divider {
-      width: 3rem;
-      height: 3px;
-      background: var(--mystic-red);
-      margin: 2.5rem auto;
-    }
-
-    .banner__callout {
-      background: var(--white);
-      border-top: 3px solid var(--mystic-red);
-      max-width: 640px;
-      margin: 3rem auto 0;
-      padding: 2rem 2.5rem;
-      font-size: 1.05rem;
-      color: var(--ink-mid);
-      line-height: 1.8;
-      font-style: italic;
-    }
-
-    /* ── Buttons ── */
-    .btn {
-      display: inline-block;
-      font-family: var(--font-head);
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 1rem 2.5rem;
-      border-radius: 3px;
-      transition: background 0.2s, color 0.2s;
-      cursor: pointer;
-      border: none;
-    }
-    .btn--white {
-      background: var(--white);
-      color: var(--fftc-green-dark);
-    }
-    .btn--white:hover { background: #f0f0f0; }
-    .btn--outline-white {
-      background: transparent;
-      color: var(--white);
-      border: 2px solid rgba(255,255,255,0.6);
-    }
-    .btn--outline-white:hover { background: rgba(255,255,255,0.15); }
-    .btn--green {
-      background: var(--fftc-green-dark);
-      color: var(--white);
-    }
-    .btn--green:hover { background: #228a5e; }
-    .btn--outline-dark {
-      background: transparent;
-      color: var(--ink);
-      border: 2px solid rgba(0,0,0,0.25);
-    }
-    .btn--outline-dark:hover { background: rgba(0,0,0,0.05); }
-    .btn--red {
-      background: var(--mystic-red);
-      color: #141211;
-    }
-    .btn--red:hover { background: var(--mystic-red-dark); }
-
-    /* ── Nav ── */
-    .nav-wrap {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-    }
-    .nav {
-      padding: 1.5rem 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 1080px;
-      margin: 0 auto;
-    }
-    .nav__logo {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-    }
-    .nav__logo-text {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.35rem;
-      color: var(--white);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      line-height: 1;
-      border: 2px solid var(--white);
-      padding: 0.3rem 0.45rem 0.1rem;
-      white-space: nowrap;
-    }
-    .nav__cta {
-      font-family: var(--font-head);
-      font-weight: 800;
-      font-size: 0.9rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 0.6rem 1.5rem;
-      border: 2px solid rgba(255,255,255,0.7);
-      border-radius: 3px;
-      color: var(--white);
-      transition: background 0.2s;
-    }
-    .nav__cta:hover { background: rgba(255,255,255,0.15); }
-
-    /* ── Hero ── */
-    .hero {
-      background: #1a1a1a;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero__bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('images/fftc-hero.jpg');
-      background-size: cover;
-      background-position: 60% 30%;
-      opacity: 0.55;
-    }
-    .hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to right, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.2) 100%);
-      pointer-events: none;
-    }
-    .hero__inner {
-      position: relative;
-      z-index: 1;
-      padding: 8rem 2rem 5rem;
-      max-width: 1080px;
-      margin: 0 auto;
-      width: 100%;
-    }
-    .hero__headline {
-      font-family: 'League Spartan', sans-serif;
-      font-size: clamp(3.5rem, 8vw, 7rem);
-      font-weight: 900;
-      color: var(--white);
-      margin-bottom: 1.5rem;
-      max-width: 14ch;
-      letter-spacing: -0.01em;
-      line-height: 0.92;
-    }
-    .hero__sub {
-      font-size: 1.2rem;
-      color: rgba(255,255,255,0.9);
-      max-width: 52ch;
-      line-height: 1.7;
-      margin-bottom: 2.5rem;
-      font-weight: 400;
-    }
-    .hero__actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    /* ── Problem split ── */
-    .problem-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 80vh;
-    }
-    .problem-split__text {
-      background: var(--butter-creme);
-      display: flex;
-      align-items: center;
-      padding: 6rem 5rem 6rem 2rem;
-    }
-    .problem-split__text-inner {
-      max-width: 520px;
-      margin-left: auto;
-    }
-    .problem-split__headline {
-      font-size: clamp(2.5rem, 4vw, 4rem);
-      color: var(--ink);
-      margin-bottom: 2rem;
-      line-height: 1.0;
-    }
-    .problem-split__body p {
-      font-size: 1.05rem;
-      color: var(--ink-mid);
-      line-height: 1.85;
-      margin-bottom: 1.1rem;
-    }
-    .problem-split__body p:last-child { margin-bottom: 0; }
-    .problem-split--flip { direction: rtl; }
-    .problem-split--flip > * { direction: ltr; }
-    .problem-split__kicker {
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: clamp(1.4rem, 2.5vw, 2rem);
-      color: var(--ink);
-      line-height: 1.15;
-      text-transform: uppercase;
-      text-align: center;
-      text-wrap: balance;
-      margin-top: 2.5rem;
-      padding-top: 2rem;
-      border-top: 3px solid var(--mystic-red);
-    }
-    .problem-split__image {
-      background-image: url('images/fftc-problem.jpg');
-      background-size: cover;
-      background-position: center top;
-      min-height: 600px;
-    }
-
-    /* ── Framework splits ── */
-    .framework-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 72vh;
-    }
-    .framework-split--flip { direction: rtl; }
-    .framework-split--flip > * { direction: ltr; }
-
-    .framework-split__image {
-      background-size: cover;
-      background-position: center center;
-      min-height: 520px;
-    }
-    .framework-split__text {
-      background: var(--butter-creme);
-      display: flex;
-      align-items: center;
-      padding: 5rem 5rem 5rem 5rem;
-    }
-    .framework-split--flip .framework-split__text {
-      padding: 5rem 5rem 5rem 5rem;
-    }
-    .framework-split--white .framework-split__text {
-      background: var(--white);
-    }
-    .framework-split__inner {
-      max-width: 480px;
-    }
-    .framework-split__num {
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: 6rem;
-      line-height: 1;
-      color: var(--mystic-red);
-      opacity: 0.25;
-      margin-bottom: -1rem;
-      letter-spacing: -0.02em;
-    }
-    .framework-split__title {
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: clamp(2.5rem, 4vw, 3.5rem);
-      text-transform: uppercase;
-      color: var(--ink);
-      line-height: 1.0;
-      margin-bottom: 1.25rem;
-      border-bottom: 3px solid var(--mystic-red);
-      padding-bottom: 1.25rem;
-    }
-    .framework-split__body {
-      font-size: 1.05rem;
-      color: var(--ink-mid);
-      line-height: 1.85;
-      margin-bottom: 1.1rem;
-    }
-    .framework-split__body:last-child { margin-bottom: 0; }
-    .framework-split__link {
-      display: inline-block;
-      margin-top: 1.25rem;
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--mystic-red-dark);
-      text-decoration: none;
-      border-bottom: 2px solid var(--mystic-red);
-      padding-bottom: 2px;
-      transition: color 0.15s, border-color 0.15s;
-    }
-    .framework-split__link:hover { color: var(--ink); border-color: var(--ink); }
-
-    /* ── Framework coda ── */
-    .framework-split__coda {
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: clamp(1.4rem, 2.5vw, 2rem);
-      text-transform: uppercase;
-      color: var(--ink);
-      line-height: 1.15;
-      text-align: center;
-      margin-top: 2rem;
-      padding-top: 2rem;
-      border-top: 3px solid var(--mystic-red);
-    }
-
-    /* ── Framework scripture ── */
-    .framework-scripture {
-      background: var(--light-grey);
-      text-align: center;
-      padding: 6rem 0;
-    }
-    .framework-scripture blockquote {
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: clamp(1.8rem, 3.5vw, 2.75rem);
-      color: var(--ink);
-      line-height: 1.25;
-      max-width: 28ch;
-      margin: 0 auto 1rem;
-    }
-    .framework-scripture cite {
-      font-size: 0.95rem;
-      color: var(--ink-light);
-      font-style: normal;
-      letter-spacing: 0.06em;
-    }
-
-    /* ── Workouts / DAILY FUEL ── */
-    .workouts-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      margin-top: 5rem;
-      align-items: start;
-    }
-    .workouts-split__text p {
-      font-size: 1.05rem;
-      color: var(--ink-mid);
-      line-height: 1.85;
-      margin-bottom: 1.1rem;
-      text-align: left;
-    }
-    .workouts-split__text p:last-child { margin-bottom: 0; }
-    .workouts-split__pull {
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
-      text-transform: uppercase;
-      color: var(--ink);
-      line-height: 1.15;
-      text-align: center !important;
-      padding-top: 1.5rem;
-      padding-bottom: 1.5rem;
-      border-top: 3px solid var(--mystic-red);
-      border-bottom: 3px solid var(--mystic-red);
-      margin-top: 0.5rem;
-      margin-bottom: 1.1rem;
-    }
-    .workouts-split__image img {
-      border-radius: 6px;
-      width: 100%;
-      max-width: 340px;
-      display: block;
-      margin: 0 auto;
-    }
-
-    /* ── Skills Carousel ── */
-    .skills-section { background: var(--white); padding: 6rem 0 5rem; overflow-x: hidden; }
-    .skills-section__eyebrow {
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.7rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--mystic-red);
-      text-align: center;
-      margin: 0 0 0.75rem;
-    }
-    .skills-section__headline {
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: clamp(2.2rem, 4vw, 3.2rem);
-      text-transform: uppercase;
-      color: var(--ink);
-      text-align: center;
-      line-height: 1.05;
-      margin: 0 0 3rem;
-    }
-    .skills-carousel-wrap { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
-    .skills-viewport { overflow: hidden; flex: 1; }
-    .skills-track { display: flex; gap: 1.25rem; transition: transform 0.38s cubic-bezier(.4,0,.2,1); }
-    .skill-card {
-      flex-shrink: 0;
-      width: calc((100% - 2 * 1.25rem) / 3);
-      background: var(--off-white);
-      border-radius: 8px;
-      border-top: 3px solid var(--mystic-red);
-      padding: 2rem 2rem;
-      box-sizing: border-box;
-    }
-    @media (max-width: 900px) {
-      .skill-card { width: calc((100% - 1.25rem) / 2); }
-    }
-    @media (max-width: 600px) {
-      .skill-card { width: 100%; }
-    }
-    .skill-card__eyebrow {
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.7rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--mystic-red);
-      margin: 0 0 0.5rem;
-    }
-    .skill-card__name {
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: clamp(1.4rem, 1.9vw, 2rem);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink);
-      line-height: 1.05;
-      margin: 0 0 0.35rem;
-      white-space: nowrap;
-    }
-    .skill-card__pop-label {
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.65rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-light);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      margin: 2rem 0 0.75rem;
-    }
-    .skill-point { margin-bottom: 1.4rem; }
-    .skill-point:last-child { margin: 0; }
-    .skill-point__text {
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--ink);
-      margin: 0 0 0.25rem;
-      line-height: 1.4;
-    }
-    .skill-point__verse {
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-style: italic;
-      color: var(--ink-mid);
-      margin: 0;
-      line-height: 1.55;
-    }
-    .skill-point__ref {
-      display: block;
-      font-style: normal;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--mystic-red);
-      margin-top: 0.15rem;
-    }
-    .skills-arrow {
-      background: transparent;
-      border: 1.5px solid rgba(0,0,0,0.15);
-      border-radius: 50%;
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.4rem;
-      color: var(--ink);
-      line-height: 1;
-      transition: border-color 0.15s, background 0.15s, color 0.15s;
-    }
-    .skills-arrow:hover:not([disabled]) { border-color: var(--mystic-red); color: var(--mystic-red); }
-    .skills-arrow[disabled] { opacity: 0.2; cursor: default; }
-    .skills-dots { display: flex; gap: 7px; justify-content: center; margin-top: 1.5rem; }
-    .skills-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--ink-light);
-      opacity: 0.3;
-      cursor: pointer;
-      border: none;
-      padding: 0;
-      transition: background 0.2s, opacity 0.2s, transform 0.2s;
-    }
-    .skills-dot.active { background: var(--mystic-red); opacity: 1; transform: scale(1.4); }
-    .skills-section__ref {
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      font-style: italic;
-      color: var(--ink-mid);
-      text-align: center;
-      max-width: 680px;
-      margin: 1.5rem auto 0;
-      line-height: 1.7;
-    }
-    .skills-section__ref span {
-      font-style: normal;
-      font-weight: 600;
-      font-size: 0.8rem;
-      color: var(--mystic-red);
-      letter-spacing: 0.05em;
-    }
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141211">
+<title>A free daily devotional you do, not just read | DAILY FUEL</title>
+<link rel="canonical" href="https://fitforthecross.com/">
+<meta property="og:url" content="https://fitforthecross.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Nutrition for your soul, where faith meets fitness. A guided session in your inbox every morning from Coach Trey, a pastor and coach. No sign-up needed.">
+<link rel="icon" type="image/png" href="/images/icons/favicon.png">
+<meta property="og:title" content="A daily devotional you do, not just read · DAILY FUEL">
+<meta property="og:description" content="Nutrition for your soul. A free daily devotional you do, not just read. Try a fuel session now, no sign-up needed.">
+<meta property="og:image" content="https://fitforthecross.com/home-preview/hero.jpg">
+<script>/* keep subscriber IDs out of Google tags and shared links */(function(){try{var u=new URL(location.href),k=0;["mc_eid","m"].forEach(function(p){if(u.searchParams.has(p)){u.searchParams.delete(p);k=1}});if(k)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4GXCXXJYKB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4GXCXXJYKB');gtag('config','AW-16954441745');</script>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/home-preview/poster-f0-720.webp 720w, /home-preview/poster-f0-1080.webp 1080w" imagesizes="(min-width:700px) 560px, 92vw" media="(max-width:1099px)" fetchpriority="high">
+<link rel="preload" href="/daily-fuel/guided/nh-500.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="/daily-fuel/guided/ls-800.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:LS;src:url(/daily-fuel/guided/ls-800.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:Body;src:url(/daily-fuel/guided/nh-500.otf);font-weight:500;font-display:swap}
+@font-face{font-family:Body;src:url(/daily-fuel/guided/nh-700.otf);font-weight:700;font-display:swap}
+:root{--ink:#141211;--ink2:#292727;--cr:#f1efe6;--cr2:#F1EFE6;--or:#FF5300;--mut:rgba(241,239,230,.72)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cr);font:500 17px/1.45 Body,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2{font-family:LS;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:2.55rem;line-height:.92}h1 em{font-style:normal;color:var(--or)}
+h2{font-size:2.05rem;line-height:.95}
+.eye{font:700 11px Body;letter-spacing:2.6px;text-transform:uppercase;color:var(--or)}
+p{text-wrap:pretty}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:var(--or);color:#141211;font:700 15px Body;letter-spacing:1.6px;text-transform:uppercase;text-decoration:none;width:100%;border:0;cursor:pointer}
+.btn:hover{background:#B83A00}
+.rule{height:9px;width:72px;position:relative;border-top:1px dashed currentColor;border-bottom:1px dashed currentColor;opacity:.75;margin-top:22px}.rule:before{content:"";position:absolute;left:0;right:0;top:2px;border-top:3px solid currentColor}
+.cream{background:var(--cr);color:var(--ink2)}
+.cream .eye{color:var(--or)}
+section{padding:64px 0}
+.draft{position:fixed;right:10px;bottom:10px;z-index:99;background:var(--or);color:#F1EFE6;font:700 10px Body;letter-spacing:1.6px;padding:4px 8px;border-radius:4px}
+.fpo{text-decoration:underline dotted rgba(255,83,0,.9);text-decoration-thickness:2px;text-underline-offset:4px}
+/* header + hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(/home-preview/hero.jpg) 46% 20%/cover}
+.hero .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,17,.65) 0%,rgba(20,18,17,0) 16%,rgba(20,18,17,0) 36%,rgba(20,18,17,.88) 58%,var(--ink) 70%)}
+header{position:relative;padding:16px 20px}header img{height:26px;display:block}
+.hero .txt{position:relative;margin-top:auto;padding:0 22px 26px}
+.hero p.s{font-size:1.15rem;line-height:1.3;margin-top:12px}
+.free{display:flex;align-items:baseline;gap:10px;margin-top:14px;white-space:nowrap}.free b{font:800 22px LS;text-transform:uppercase;color:var(--or)}.free span{font:500 15px Body;color:#E6E3D9;text-transform:none;letter-spacing:0}
+.hero .btn{margin-top:20px}
+.lk{display:block;text-align:center;font-size:.92rem;margin-top:14px;color:var(--mut)}.lk a{color:inherit;text-underline-offset:3px}
+/* beats */
+.beats{list-style:none;display:grid;gap:26px;margin-top:22px}
+.beats li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.beats b{font:800 1.6rem/1 LS;color:var(--or);padding-top:2px}
+.beats span{font-size:1.2rem;line-height:1.35;font-weight:500}
+.beats strong{display:block;font-weight:700}
+/* quotes */
+.qs{display:grid;gap:18px;margin-top:22px}
+blockquote{border-left:4px solid var(--or);padding:4px 0 4px 18px;font-size:1.25rem;line-height:1.35;font-weight:700}
+.cream blockquote cite{color:#6f6b66}
+blockquote cite{display:block;font:500 .85rem Body;font-style:normal;color:var(--mut);margin-top:10px;letter-spacing:.02em}
+/* why */
+.why p{font-size:1.15rem;margin-top:16px}
+.why .btn,.what .btn{margin-top:28px}
+/* what arrives */
+.items{display:grid;gap:14px;margin-top:24px}
+.item{background:#fff;border-radius:16px;padding:20px 20px 22px;border:1px solid rgba(41,39,39,.08)}
+.item .nm{font:800 1.15rem LS;letter-spacing:.01em;text-transform:uppercase}
+.item .nm i{font-style:normal;color:var(--or)}
+.item p{margin-top:8px;font-size:1.05rem;line-height:1.4}
+.free{font:800 1.6rem LS;text-transform:uppercase;margin-top:26px}
+/* coach */
+.coach{padding:0 0 64px}
+.coach .ph{height:440px;background:url(/home-preview/coach.jpg) center 20%/cover;position:relative}
+.coach .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,17,0) 55%,var(--ink) 98%)}
+.coach p{font-size:1.12rem;line-height:1.45;margin-top:16px}
+.sig{font:800 1rem LS;letter-spacing:.04em;text-transform:uppercase;margin-top:18px}.sig span{display:block;font:500 .85rem Body;letter-spacing:0;text-transform:none;color:var(--mut);margin-top:3px}
+/* folded */
+.fold{padding:40px 0}
+.fold .hd{font:700 11px Body;letter-spacing:2.6px;text-transform:uppercase;color:#6f6b66;margin-bottom:10px}
+details{border-top:1px solid rgba(41,39,39,.18)}details:last-of-type{border-bottom:1px solid rgba(41,39,39,.18)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;font:800 1.2rem/1.05 LS;text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:500 1.8rem/1 Body;color:var(--or);flex:none}
+details[open] summary:after{content:"–"}
+details .bd{padding:0 0 24px}details .bd p{margin-top:12px;font-size:1.02rem}
+details h3{font:800 1rem LS;text-transform:uppercase;margin-top:18px}
+details .n{color:var(--or);font:800 .9rem LS;margin-right:6px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.skills span{border:1.5px solid rgba(41,39,39,.35);border-radius:999px;padding:6px 12px;font:700 .8rem Body;letter-spacing:1.4px;text-transform:uppercase}
+.gal{font-style:italic;margin-top:14px}
+/* close */
+.close{padding:72px 0 56px}
+.close .hungry{font:800 2.1rem/.95 LS;text-transform:uppercase;text-wrap:balance;margin-top:40px}
+form{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+label{display:block;font:700 .7rem Body;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+input{width:100%;height:52px;border-radius:12px;border:1.5px solid rgba(241,239,230,.35);background:rgba(241,239,230,.06);color:var(--cr);font:500 1rem Body;padding:0 14px}
+.btn.cr{background:var(--cr);color:var(--ink)}
+.fine{font-size:.82rem;color:var(--mut);margin-top:12px;line-height:1.45}.fine a{color:inherit}
+.done{display:none}.done.on{display:block}
+[hidden]{display:none!important}
+/* name step after the email (signup.js .nx, SOCIAL MEDIA 12:05) */
+.nx-q{font:500 1.15rem/1.4 Body;color:var(--cr)}.nx-q b{font-weight:700}
+.nx-f{margin-top:14px}.nx-f button{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;border:0;background:var(--cr);color:var(--ink);font:700 15px Body;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer}
+.nx-m{font:500 1rem/1.45 Body;color:var(--mut);margin-top:12px}.nx-w{font-size:1.15rem;margin-top:0}.nx-w b{color:var(--cr)}
+.done p{font-size:1.15rem;margin-top:14px}.done .btn{margin-top:22px}
+footer{border-top:1px solid rgba(241,239,230,.12);padding:28px 0 60px;font-size:.82rem;color:var(--mut);line-height:1.6}
+footer img{height:16px;margin-bottom:12px;display:block}
+/* computer */
+@media (min-width:900px){
+ body{font-size:18px}
+ section{padding:96px 0}
+ h2{font-size:2.9rem}
+ .hero{flex-direction:row;min-height:min(100vh,860px)}
+ .hero .bg{right:auto;width:60%;background-position:42% 30%}
+ .hero .gr{background:linear-gradient(90deg,rgba(20,18,17,0) 42%,rgba(20,18,17,.9) 57%,var(--ink) 61%)}
+ header{position:absolute;left:40px;top:28px}
+ .hero .txt{margin:auto 6vw auto auto;width:440px;padding:0}
+ h1{font-size:4.2rem}
+ .hero .btn{width:320px}.lk{text-align:left}
+ .btn{width:320px}
+ .beats{grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+ .beats li{grid-template-columns:1fr;gap:12px}.beats span{font-size:1.35rem}.beats b{font-size:2.4rem}
+ .qs{grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
+ .why .wrap{max-width:760px}
+ .items{grid-template-columns:repeat(3,1fr);gap:20px}
+ .coach{padding:96px 0}
+ .coach .wrap{display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:center}
+ .coach .ph{height:520px;border-radius:20px;overflow:hidden}.coach .ph:after{display:none}
+ .fold .wrap{max-width:860px}
+ .close .wrap{display:grid;grid-template-columns:1fr 440px;gap:80px;align-items:start}
+ .close .hungry{margin-top:36px;font-size:3.2rem}
+ form{margin-top:0}
+ .close form .btn,.close .done .btn{width:100%}
+ .close .first{grid-column:1}
+}
 
 
-    /* ── Final CTA ── */
-    .final-cta {
-      background: linear-gradient(135deg, #ff7a3d 0%, #FF5300 60%, #d94700 100%);
-      padding: 8rem 0;
-      text-align: center;
-    }
-    .final-cta__headline {
-      font-size: clamp(3.5rem, 7vw, 6.5rem);
-      color: var(--white);
-      margin-bottom: 1.25rem;
-      line-height: 1.0;
-    }
-    .final-cta__sub {
-      font-size: 1.15rem;
-      color: rgba(255,255,255,0.88);
-      max-width: 50ch;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
-    }
-    .value-stack {
-      list-style: none;
-      padding: 0;
-      margin: 0 auto 3rem;
-      max-width: 580px;
-      text-align: left;
-    }
-    .value-stack li {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      padding: 1rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-    }
-    .value-stack li:last-child { border-bottom: none; }
-    .value-stack__check {
-      color: var(--white);
-      font-size: 1.2rem;
-      line-height: 1.4;
-      flex-shrink: 0;
-    }
-    .value-stack__label {
-      font-family: var(--font-head);
-      font-weight: 800;
-      font-size: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--white);
-      margin-bottom: 0.2rem;
-    }
-    .value-stack__desc {
-      font-size: 0.92rem;
-      color: rgba(255,255,255,0.72);
-      line-height: 1.6;
-    }
-    .final-cta__free {
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: clamp(1.4rem, 2.5vw, 2rem);
-      text-transform: uppercase;
-      color: var(--white);
-      margin: 0 0 2.5rem;
-      letter-spacing: 0.05em;
-    }
-    .final-cta__free span {
-      color: var(--white);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-    .final-cta__intro {
-      font-size: 1.1rem;
-      color: rgba(255,255,255,0.88);
-      max-width: 52ch;
-      margin: 0 auto 2rem;
-      line-height: 1.7;
-      text-align: center;
-    }
-    .final-cta__actions {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+/* phone: the session preview plays in "How it works" when it scrolls into view */
+.mpv{position:relative;display:block;width:82%;max-width:340px;aspect-ratio:9/16;margin:18px auto 8px;border-radius:22px;overflow:hidden;background:#0d0c0c;box-shadow:0 20px 44px rgba(20,18,17,.3)}
+.mpv .f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0}
+.mpv .f1{opacity:1}
+.mpv.go .f{animation:fin 1.5s ease forwards}.mpv.go .f1{animation:none}
+.mpv.go .f2{animation-delay:5s}.mpv.go .f3{animation-delay:10s}.mpv.go .f4{animation-delay:15s}.mpv.go .f5{animation-delay:20s}
+.mpv .pbtn{position:absolute;left:5.6%;right:5.6%;bottom:4%;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--or);color:#141211;font:700 15px Body;letter-spacing:1.6px;text-transform:uppercase;opacity:0}
+.mpv.go .pbtn{animation:fin 1.2s ease 25s forwards}
+@keyframes fin{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mpv .f,.mpv.go .f{animation:none}.mpv .f5,.mpv .pbtn{opacity:1}}
+@media (min-width:1100px){.mpv{display:none}}
+.dk,.sbar{display:none}
+/* phone: alt hero = the player (body.hp) */
+.player{display:none}
+body.hp .hero .bg{background-image:url(/home-preview/s_open.jpg);background-position:center 10%}
+body.hp .why{position:relative;overflow:hidden}
+body.hp .why .wbg{position:absolute;inset:0;background:url(/home-preview/hero.jpg) 40% 30%/cover}
+body.hp .why .wbg:after{content:"";position:absolute;inset:0;background:rgba(20,18,17,.78)}
+body.hp .why .wrap{position:relative}
+.cue{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 24px 0 15px;border-radius:30px;background:rgba(20,18,17,.4);color:#F1EFE6;font:700 15px/1 Body;letter-spacing:1.8px;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 24px rgba(13,12,12,.38),inset 0 1px 0 rgba(241,239,230,.14);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.cue .cd{width:30px;height:30px;border-radius:50%;background:var(--or);display:grid;place-items:center}.cue svg{width:18px;height:18px;fill:#F1EFE6}
+.dk,.sbar{display:none}
+/* ===== COMPUTER, round 2 (Trey 2:19–2:24 PM via APP ROADMAP) ===== */
+@media (min-width:1100px){
+ body{font-size:19px}
+ .wrap{max-width:1280px;padding:0 64px}
+ section{padding:130px 0}
+ h2{font-size:3.6rem;line-height:.93}
+ .eye,.fold .hd{font-size:14px;letter-spacing:3px}
+ .dk{display:block}
+ .sbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:50;height:66px;align-items:center;justify-content:space-between;padding:0 max(80px,calc((100vw - 1280px)/2 + 80px));background:rgba(20,18,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(241,239,230,.1);transform:translateY(-100%);transition:transform .25s}
+ .sbar.on{transform:none}.sbar img{height:32px}.sbar .btn{width:auto;height:44px;padding:0 24px;font-size:13px;border-radius:11px}
+ /* 1 HERO, edge to edge, huge headline on the dark side */
+ .hero{min-height:100vh;padding-bottom:230px}
+ .hero .bg{left:-24%;right:0;width:auto;background-position:30% 28%}
+ .hero .gr{background:linear-gradient(90deg,rgba(20,18,17,0) 30%,rgba(20,18,17,.55) 48%,rgba(20,18,17,.92) 62%)}
+ header{left:64px;top:34px}header img{height:32px}
+ .hero .txt{margin:auto max(64px,calc((100vw - 1280px)/2 + 64px)) auto auto;width:min(600px,44vw);padding-top:60px}
+ h1{font-size:clamp(4.6rem,5.6vw,5.6rem);line-height:.86}
+ .free{margin-top:20px}.free{gap:12px}.free b{font-size:30px}.free span{font-size:18px}
+ .hero p.s{font-size:1.5rem;line-height:1.36;margin-top:28px;max-width:30ch}
+ .hero .btn{width:360px;height:64px;font-size:16px;margin-top:36px}
+ .lk{font-size:1.05rem;margin-top:18px;text-align:left}
+ /* 2 HOW IT WORKS: the product, big, overlapping the hero */
+ .hiw{padding-top:0}
+ .hiw .wrap{margin-top:-230px;position:relative;z-index:3}
+ .hiw .eye{display:none}
+ body.hp .hiw .eye{display:block}
+ .beats{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:18px}
+ .beats li{grid-template-columns:auto 1fr;gap:14px;align-items:start}
+ .beats .st{grid-column:1/-1;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px rgba(20,18,17,.35);margin-bottom:22px}
+ .beats b{font-size:2.6rem}.beats span{font-size:1.5rem;line-height:1.3}
+ /* 6 COACH: photo runs to the page edge, words beside */
+ .coach{padding:0}
+ .coach .wrap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0!important;align-items:stretch}
+ .coach .ph{height:auto;min-height:760px;border-radius:0;background-position:center 18%}.coach .ph:after{display:none}
+ .coach .wrap>div:last-child{padding:120px max(64px,calc((100vw - 1280px)/2 + 64px)) 120px 80px!important;display:flex;flex-direction:column;justify-content:center}
+ .coach p{font-size:1.55rem;line-height:1.45;margin-top:24px;max-width:30ch}
+ .sig{font-size:1.1rem}
+ .figs{display:flex;gap:64px;margin-top:44px;padding-top:30px;border-top:1px solid rgba(241,239,230,.18)}
+ .figs span{display:block;font-size:1rem;color:var(--mut);margin-bottom:10px}.figs b{display:block;font:800 4.4rem/1 LS;color:var(--or)}
+ /* 3 QUOTES: one centred moment, big type */
+ .qs{grid-template-columns:1fr 1fr;gap:72px;margin-top:56px}
+ blockquote{font-size:2rem;line-height:1.28;padding-left:28px;border-left-width:6px}
+ blockquote cite,.cream blockquote cite{font-size:1.1rem;margin-top:18px}
+ /* 4 WHY: a statement, centred, the biggest type on the page */
+ .why .wrap{max-width:1180px;text-align:center}
+ .why h2{font-size:clamp(5rem,7vw,7.6rem);line-height:.88}
+ .why .wt{max-width:640px;margin:40px auto 0}
+ .why p{font-size:1.5rem}.why .wt p:first-child{margin-top:0}
+ .why .btn{width:360px;margin:40px auto 0}
+ /* 5 FUEL: heading left, cards */
+ .items{gap:28px;margin-top:52px}.item{padding:36px 32px 38px;border-radius:22px}.item .nm{font-size:1.6rem}.item p{font-size:1.2rem;margin-top:14px}
+ .frow{display:flex;align-items:center;justify-content:space-between;margin-top:48px}.frow .free{margin:0;font-size:2.8rem}.frow .btn{margin:0;width:360px}
+ /* 7 GO DEEPER: a narrow reading column */
+ .fold{padding:96px 0}.fold .wrap{max-width:960px}
+ summary{font-size:1.7rem;padding:30px 0}details .bd p{font-size:1.15rem}
+ /* 8 CLOSE: the line across the top, then two paths side by side */
+ .close{padding:140px 0 120px}
+ .cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h h" "b f";column-gap:0;row-gap:56px;max-width:1180px}
+ .cg .first{display:contents}
+ .cg .hungry{grid-area:h;margin:0;font-size:clamp(4rem,5.6vw,6rem);text-align:center}
+ .cg .first .btn{grid-area:b;align-self:center;justify-self:center;width:400px;height:72px;font-size:17px}
+ .cg>div:last-child{grid-area:f;padding-left:72px;border-left:1px solid rgba(241,239,230,.18)}
+ form{margin:0}.close form .btn,.close .done .btn{width:100%}
+ label{font-size:.8rem}input{height:56px;font-size:1.05rem}
+ .fine{font-size:.95rem}
+ footer{font-size:.95rem}footer .wrap{max-width:1280px}
+ /* ALT HERO: the player is the hero (body.hp) */
+ body.hp .hero{padding-bottom:0;min-height:100vh}
+ body.hp .hero .bg,body.hp .hero .gr{display:none}
+ body.hp .hero{background:linear-gradient(90deg,var(--ink) 0,var(--ink) 56%,var(--cr) 56%,var(--cr) 100%)}
+ body.hp .hero .txt{position:absolute;left:max(64px,calc((100vw - 1280px)/2 + 64px));top:50%;transform:translateY(-50%);margin:0;width:min(600px,42vw);padding:0}
+ /* HERO: the session inside the phone (SOCIAL MEDIA 07:12, Trey 7:04 AM Dec 13) */
+ body.hp .hero .lk{display:none}
+ .hb{display:flex;gap:12px;margin-top:36px}
+ body.hp .hero .hb .btn{display:flex;width:auto;height:62px;padding:0 24px;font-size:14px;letter-spacing:1.4px;margin:0;white-space:nowrap}
+ .hcol{display:flex;position:absolute;left:78%;top:50%;transform:translate(-50%,-50%);flex-direction:column;align-items:center;z-index:3}
+ .intro{font:800 28px LS;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);margin-bottom:20px;text-align:center;white-space:nowrap;transition:opacity .4s}.intro em{font-style:normal;color:var(--or)}
+ /* flagship phone, black edge (SOCIAL MEDIA 07:45, Trey 7:32 AM) */
+ .hph{--h:calc(.9 * min(88.9vh,calc(100vh - 100px),calc(40vw * 19.5 / 9)));position:relative;height:var(--h);width:calc(var(--h) * 9 / 19.5);border-radius:15%/7%;padding:2.6%;background:#050505;box-shadow:0 0 0 2.5px #1d1c1b,0 0 0 3.5px #3a3836,0 0 0 5px #121111,0 0 0 6px #050505,0 50px 90px rgba(20,18,17,.4),0 16px 30px rgba(20,18,17,.25);transition:height .6s ease,width .6s ease}
+ .hph:before{content:"";position:absolute;inset:-5px;border-radius:15.6%/7.3%;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 22%,rgba(255,255,255,0) 78%,rgba(255,255,255,.14));pointer-events:none;mix-blend-mode:screen;z-index:-1}
+ .hph i.bt{position:absolute;width:3px;background:linear-gradient(90deg,#141312,#3a3836);border-radius:2px}
+ .hph .b1{left:-8px;top:19%;height:4%}.hph .b2{left:-8px;top:25.5%;height:7.5%}.hph .b3{left:-8px;top:34.5%;height:7.5%}.hph .b4{right:-8px;top:28%;height:11%;background:linear-gradient(270deg,#141312,#3a3836)}
+ .hsc{position:relative;width:100%;height:100%;border-radius:12.6%/5.9%;overflow:hidden;background:#0d0c0c;isolation:isolate}
+ .hsc .isl{position:absolute;left:50%;top:1.6%;width:29%;height:3.5%;transform:translateX(-50%);background:#0D0C0C;border-radius:999px;z-index:8}
+ .demo{position:absolute;inset:0;display:block}
+ .demo .f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fin 1.5s ease forwards}
+ .demo .dc{background:#0d0c0c;display:flex;align-items:center}.demo .dc img,.demo .dc video{position:absolute;left:0;width:100%;height:auto;aspect-ratio:786/1704;top:0;height:100%;object-fit:cover}.demo .dc video{opacity:0;transition:opacity .3s}.demo .dc video.on{opacity:1}
+ .demo .f1{opacity:1;animation:none}.demo .f2{animation-delay:5s}.demo .f3{animation-delay:10s}.demo .f4{animation-delay:15s}.demo .f5{animation-delay:20s}
+  /* same button as the hero's "Try a fuel session" (14 px type, 1.4 px spacing, 14 px corners), site height 56 px (Trey, Dec 13) */
+ .demo .pbtn{position:absolute;left:5.6%;right:5.6%;bottom:5%;height:56px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--or);color:#141211;font:700 14px Body;letter-spacing:1.4px;text-transform:uppercase;z-index:2;opacity:0;animation:fin 1.2s ease 25s forwards}
+ .demo:hover .pbtn{background:#B83A00}
+ @keyframes fin{to{opacity:1}}
+ @media (prefers-reduced-motion:reduce){.demo .f{animation:none}.demo .f5,.demo .pbtn{opacity:1}}
+ .hdim{position:absolute;top:0;bottom:0;z-index:2;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+ .hdim.l{left:0;width:56%;background:rgba(13,12,12,.7)}.hdim.r{left:56%;right:0;background:rgba(20,18,17,.55)}
+ body.one-on .hdim{opacity:1;visibility:visible;transition:opacity .5s}
+ body.one-on .intro{opacity:0;visibility:hidden;height:0;margin:0;overflow:hidden}
+ body.one-on .hph{--h:calc(.9 * min(95.6vh,calc(100vh - 44px),calc(42vw * 19.5 / 9)))}
+ .sbar .sb{display:flex;gap:10px}
+ body.hp .hiw .wrap{margin-top:0}
+ body.hp .hiw{padding-top:120px}
+ body.hp .why{padding:170px 0}
+ /* ===== POSTER HERO (SOCIAL MEDIA 10:55, Trey 10:42–10:54 Dec 14): one dark field, poster phone, inline email ===== */
+ body.hp .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center;padding:104px max(80px,calc((100vw - 1280px)/2 + 80px)) 36px;min-height:100vh;background:var(--ink);isolation:isolate}
+ body.hp .hero .bg{display:block;inset:0;background:url(/home-preview/hero-arena.jpg) center 35%/cover;opacity:.7;z-index:-2}
+ body.hp .hero .gr{display:block;z-index:-1;background:linear-gradient(90deg,rgba(20,18,17,.92) 0%,rgba(20,18,17,.80) 38%,rgba(20,18,17,.35) 62%,rgba(20,18,17,.25) 100%),linear-gradient(180deg,rgba(20,18,17,.35),rgba(20,18,17,0) 30%,rgba(20,18,17,0) 70%,rgba(20,18,17,.6))}
+ body.hp header{padding:0;position:absolute;left:max(80px,calc((100vw - 1280px)/2 + 80px));right:max(80px,calc((100vw - 1280px)/2 + 80px));top:40px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+ body.hp header .min{display:block;font:500 14px Body;color:var(--mut)}
+ body.hp .hero .txt{position:static;transform:none;width:auto;max-width:680px;margin:0;padding:0}
+ .eb{display:flex;align-items:center;gap:16px;font:700 13px Body;letter-spacing:2.8px;text-transform:uppercase;color:var(--or)}.eb:before{content:"";width:36px;height:2px;background:var(--or)}
+ body.hp .hero h1{font-size:clamp(68px,6.2vw,92px);line-height:.9;margin-top:18px}
+ body.hp .hero p.s{font-size:20px;line-height:1.42;margin-top:22px;max-width:31ch;color:#E6E3D9}
+ body.hp .hero .hb{display:none}
+ body.hp .hero .btn.b1{display:inline-flex;gap:14px;width:auto;height:64px;padding:0 32px;font-size:19px;letter-spacing:1.2px;margin-top:28px;box-shadow:0 10px 30px rgba(255,83,0,.28)}
+ .btn .pl{width:0;height:0;border-left:13px solid #141211;border-top:8px solid transparent;border-bottom:8px solid transparent}
+ body.hp .hero .free{margin-top:16px}
+ .hf{display:flex;flex-direction:row;gap:0;padding:0;margin-top:22px;width:min(560px,100%);height:64px;border:1.5px solid rgba(241,239,230,.28);border-radius:14px;overflow:hidden;background:rgba(241,239,230,.05)}
+ .hf:focus-within{border-color:rgba(241,239,230,.6)}
+ .hf input{flex:1;min-width:0;width:auto;height:100%;margin:0;border-radius:0;box-shadow:none;border:0;background:none;padding:0 20px;font:500 17px Body;color:var(--cr);outline:none}.hf input::placeholder{color:rgba(241,239,230,.55)}
+ .hf button{width:auto;height:100%;margin:0;border-radius:0;flex:none;border:0;padding:0 22px;background:var(--cr);color:var(--ink);font:700 14px Body;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap;cursor:pointer}.hf button:hover{background:#E6E3D9}.hf button[disabled]{opacity:.6}
+ .hf.bad{border-color:var(--or)}
+ .hfm{margin-top:10px;font:500 15px Body;color:var(--mut)}.hfm b{color:var(--cr)}
+ .hfw{min-height:146px;margin-top:22px}.hfw .hf{margin-top:0}.hfw+.proof{margin-top:0}
+ .hfw .nx-q{font-size:18px}.hfw .nx-f{display:flex;flex-direction:row;gap:0;margin-top:12px;width:min(560px,100%);height:64px;border:1.5px solid rgba(241,239,230,.6);border-radius:14px;overflow:hidden;background:rgba(241,239,230,.05)}
+ .hfw .nx-f input{flex:1;min-width:0;height:100%;border:0;border-radius:0;background:none;padding:0 20px;font:500 17px Body;outline:none}
+ .hfw .nx-f button{height:100%;border-radius:0;padding:0 26px;font-size:14px;letter-spacing:1.4px}
+ .hfw .nx-m{font-size:15px;margin-top:10px}.hfw .nx-w{font-size:18px;line-height:1.45;max-width:30ch;color:var(--mut)}
+ /* slim bar: email field in the bar (SOCIAL MEDIA 11:55 mock) */
+ .sbar .bf{display:flex;flex-direction:row;gap:0;margin:0;height:44px;width:420px;border:1.5px solid rgba(241,239,230,.24);border-radius:11px;overflow:hidden;background:rgba(241,239,230,.05)}
+ .sbar .bf:focus-within{border-color:rgba(241,239,230,.6)}.sbar .bf.bad{border-color:var(--or)}
+ .sbar .bf input,.sbar .nx-f input{flex:1;min-width:0;height:100%;border:0;border-radius:0;background:none;padding:0 16px;font:500 15px Body;outline:none}
+ .sbar .bf button,.sbar .nx-f button{height:100%;border:0;border-radius:0;padding:0 16px;background:var(--cr);color:var(--ink);font:700 12px Body;letter-spacing:1.3px;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+ .sbar .sb{align-items:center}.sbar .btn .pl{border-left-width:10px;border-top-width:6px;border-bottom-width:6px}.sbar .btn{gap:10px}
+ .sbar .nx{display:flex;align-items:center;gap:12px}.sbar .nx-q{font-size:15px;white-space:nowrap}
+ .sbar .nx-f{display:flex;flex-direction:row;gap:0;margin:0;height:44px;width:260px;border:1.5px solid rgba(241,239,230,.6);border-radius:11px;overflow:hidden;background:rgba(241,239,230,.05)}
+ .sbar .nx[data-stage=ask] .nx-m{display:none}.sbar .nx-w{font-size:15px;white-space:nowrap}
+ .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .proof{margin-top:34px;max-width:640px;border-top:1px solid rgba(241,239,230,.14);padding-top:22px;display:flex;gap:18px;align-items:center}
+ .proof img{width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid rgba(241,239,230,.25)}
+ .proof p{font:500 15px/1.45 Body;color:var(--mut)}.proof p b{color:var(--cr);font-weight:700}
+ body.hp .hcol{position:relative;left:auto;top:auto;transform:none;margin-right:60px;isolation:isolate;display:block}
+ .glow{position:absolute;left:50%;top:52%;width:1000px;height:1000px;transform:translate(-38%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(255,83,0,.55),rgba(255,83,0,.22) 45%,rgba(255,83,0,.07) 75%,rgba(255,83,0,0));filter:blur(14px)}
+ body.hp .hph,body.hp.one-on .hph{--h:min(760px,calc(100vh - 150px));box-shadow:0 0 0 2.5px #1d1c1b,0 0 0 3.5px #3a3836,0 0 0 5px #121111,0 0 0 6px #050505,0 50px 90px rgba(0,0,0,.55)}
+ .poster{position:absolute;inset:0;display:block;color:var(--cr);text-decoration:none}
+ .poster .vid{position:absolute;left:0;right:0;top:3.5%;height:68%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#0D0C0C 7%);mask-image:linear-gradient(180deg,transparent 0,#0D0C0C 7%);background:url(/home-preview/poster-trey.jpg) center 18%/cover}
+ .poster .vid:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,12,0) 50%,#0d0c0c 98%)}
+ .poster .play{position:absolute;left:50%;top:44%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--or);box-shadow:0 0 0 10px rgba(255,83,0,.22),0 12px 30px rgba(13,12,12,.4);transition:transform .2s}
+ .poster:hover .play{transform:scale(1.06)}
+ .poster .play:after{content:"";position:absolute;left:34px;top:27px;border-left:22px solid #141211;border-top:15px solid transparent;border-bottom:15px solid transparent}
+ .poster .card{position:absolute;left:7%;right:7%;bottom:6.5%;display:block}
+ .poster .k{display:block;font:700 11px Body;letter-spacing:2.4px;color:var(--or);text-transform:uppercase}
+ .poster .t{display:block;font:800 30px/.98 LS;text-transform:uppercase;margin-top:8px;text-wrap:balance}
+ .poster q{display:block;font:500 15px/1.42 Body;margin-top:12px;quotes:"\201C" "\201D";text-wrap:balance}
+ .poster .r{display:block;font:700 11px Body;letter-spacing:2px;color:var(--or);margin-top:6px}
+ .poster .bar{display:block;margin-top:18px;height:3px;background:rgba(241,239,230,.22);border-radius:2px;position:relative}.poster .bar:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6%;background:var(--or);border-radius:2px}
+ .poster .tm{display:flex;justify-content:space-between;font:500 12px Body;color:var(--mut);margin-top:8px}
+ .hph .ppl{position:absolute;z-index:6;display:flex;align-items:center;gap:9px;background:var(--cr);color:var(--ink);font:700 14px Body;padding:11px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.35);white-space:nowrap;transition:opacity .4s}
+ .hph .ppl:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
+ .hph .p1{left:-96px;top:52%}.hph .p2{left:72%;top:19%} /* clear of Trey's head (Trey, Dec 14) */
+ body.one-on .hph .ppl{opacity:0;pointer-events:none}
+ body.hp .hdim.l{width:100%}body.hp .hdim.r{display:none}
+ body.hp .intro{display:none}
+ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+}
 
-    /* ── Footer ── */
-    .footer {
-      background: var(--ink);
-      padding: 3rem 0;
-    }
-    .footer__inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-    }
-    .footer__brand {
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: 1rem;
-      color: rgba(255,255,255,0.5);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .footer__brand span {
-      color: rgba(255,255,255,0.25);
-      font-weight: 400;
-      font-size: 0.85rem;
-      display: block;
-      margin-top: 0.25rem;
-    }
-    .footer__brand .footer__org-link {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    .footer__brand .footer__org-link:hover { color: rgba(255,255,255,0.7); }
-    .footer__brand .footer__nonprofit {
-      text-transform: none;
-      letter-spacing: 0.02em;
-    }
-    .footer__link {
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.4);
-      text-decoration: none;
-    }
-    .footer__link:hover { color: rgba(255,255,255,0.7); }
-    .footer__socials {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-    }
-    .footer__social {
-      color: rgba(255,255,255,0.4);
-      transition: color 0.2s;
-      display: flex;
-      align-items: center;
-    }
-    .footer__social:hover { color: rgba(255,255,255,0.85); }
-    .footer__social svg { width: 20px; height: 20px; fill: currentColor; }
+.err{color:#FF5300}
+.btn[disabled]{opacity:.6;cursor:default}
+footer a{color:inherit}
+.soc{display:flex;gap:16px;margin:14px 0 4px}.soc a{display:block;width:22px;height:22px;color:var(--mut)}.soc svg{width:100%;height:100%;fill:currentColor}
+@media (min-width:1100px){
+ /* ===== HOW IT WORKS, three phones (SOCIAL MEDIA 12:38, Trey 12:36 Dec 14) ===== */
+ body.hp .hiw .wrap{padding:0 80px}
+ body.hp .hiw .eye,body.hp .hiw .beats{display:none}
+ .hiw h2.dk{font-size:clamp(56px,5vw,76px);line-height:.9;color:var(--ink)}
+ .hw3.dk{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px;list-style:none}
+ .hw3 li{display:flex;flex-direction:column;align-items:center}.hw3 li:first-child{align-items:flex-start}.hw3 li:last-child{align-items:flex-end}
+ .sph{display:block;position:relative;width:290px;height:calc(290px * 19.5 / 9);border-radius:15%/7%;padding:2.6%;background:#050505;box-shadow:0 0 0 2px #1d1c1b,0 0 0 3px #3a3836,0 0 0 4px #121111,0 0 0 5px #050505,0 34px 60px rgba(20,18,17,.28),0 10px 22px rgba(20,18,17,.18);transition:transform .2s}
+ .sph:hover{transform:translateY(-4px)}.sph:focus-visible{outline:3px solid var(--or);outline-offset:8px}
+ .sph i.bt{position:absolute;width:3px;background:linear-gradient(90deg,#141312,#3a3836);border-radius:2px}
+ .sph .b1{left:-7px;top:19%;height:4%}.sph .b2{left:-7px;top:25.5%;height:7.5%}.sph .b3{left:-7px;top:34.5%;height:7.5%}.sph .b4{right:-7px;top:28%;height:11%;background:linear-gradient(270deg,#141312,#3a3836)}
+ .sph .hsc{display:block}.sph .isl{display:block}.sph .hsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .hw3 .cap{display:flex;gap:14px;align-items:flex-start;width:290px;margin-top:34px}
+ .hw3 .cap b{font:800 44px/.8 LS;color:#B83A00;flex:none;width:30px}
+ .hw3 .cap span{font:500 20px/1.36 Body;color:var(--ink);text-wrap:pretty}
+ .hwc.dk{display:flex;flex-direction:column;align-items:center;margin-top:70px}
+ .hwc .btn{display:inline-flex;gap:14px;width:auto;height:64px;padding:0 34px;font-size:19px;letter-spacing:1.2px;box-shadow:0 10px 30px rgba(255,83,0,.25)}
+ .hwc .free{margin-top:16px;gap:12px}.hwc .free b{font-size:30px;color:#B83A00}.hwc .free span{font-size:18px;color:#6F6B66}
+ /* ===== COACH PROOF BLOCK (SOCIAL MEDIA 12:55, Trey 12:50–12:53 Dec 14) ===== */
+ body.hp .coach .ph{background:var(--ink)}
+ body.hp .coach .wrap>div:last-child{padding:110px max(80px,calc((100vw - 1280px)/2 + 80px)) 110px 80px!important}
+ body.hp .coach h2{font-size:64px;line-height:.92}
+ body.hp .coach p{font-size:22px;margin-top:24px}
+ body.hp .coach .sig{font-size:16px;letter-spacing:.08em}
+ body.hp .figs{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:34px;padding-top:26px;border-top-color:rgba(241,239,230,.16)}
+ body.hp .figs span{font-size:15px;margin-bottom:0}body.hp .figs b{font-size:64px;margin-top:8px;white-space:nowrap}
+ .cqs.dk{display:flex;flex-direction:column;gap:22px;margin-top:34px}
+ .cqs blockquote{border-left:4px solid var(--or);padding:2px 0 2px 18px;font:700 19px/1.38 Body;color:var(--cr);text-wrap:pretty}
+ .cqs blockquote cite{font:500 14px Body;margin-top:8px;letter-spacing:0}
+ body.hp .wil{display:none}
+}
+@media (min-width:1100px) and (max-width:1279px){.sbar{gap:24px}.sbar .nx-f{width:160px}.sbar .bf{width:380px}.sbar .nx-w{white-space:normal;font-size:14px;line-height:1.25;max-width:460px;text-align:right}}
+@media (min-width:1100px){
+ /* ===== WHY section (SOCIAL MEDIA 1:40 PM, Trey 1:35 Dec 14): words left, photo panel right, joined to Coach Trey by a hairline ===== */
+ body.hp .why{padding:0;background:#0d0c0c;border-top:1px solid rgba(241,239,230,.12)}
+ body.hp .why .wbg{inset:0 0 0 auto;width:48%;background:none}
+ body.hp .why .wbg:after{background:linear-gradient(90deg,#0d0c0c 0%,rgba(13,12,12,.75) 22%,rgba(13,12,12,.25) 50%,rgba(13,12,12,.1) 100%),linear-gradient(180deg,rgba(13,12,12,.35),rgba(13,12,12,0) 25%,rgba(13,12,12,0) 75%,rgba(13,12,12,.45))}
+ body.hp .why .wrap{max-width:1280px;padding:120px 80px;text-align:left}
+ body.hp .why .eb{margin-bottom:18px}
+ body.hp .why h2 span{display:block}
+ body.hp .why .wt{max-width:620px;margin:30px 0 0}
+ body.hp .why p{font-size:21px;line-height:1.45;color:#E6E3D9}
+ body.hp .why .mb{display:none}
+ .wyc.dk{display:block}
+ .wyc .btn{display:inline-flex;gap:14px;width:auto;height:64px;padding:0 32px;margin-top:36px;font-size:19px;letter-spacing:1.2px;box-shadow:0 10px 30px rgba(255,83,0,.22)}
+ .wyc .free{margin-top:16px;gap:12px}.wyc .free b{font-size:30px}.wyc .free span{font-size:18px}
+ /* one headline size across the page (consultant: 72 / 64 / 100.8 / 57.6 before) */
+ body.hp section h2,body.hp .hiw h2.dk,body.hp .why h2,body.hp .coach h2{font-size:64px;line-height:.92}
+}
+/* phones keep their look for the new desktop-only bits */
+.fold{background:var(--cr2)}.free em{font-style:normal}.what .hb2,.close .or,.close .tc{display:none}
+.btn.cr:hover,.nx-f button:hover{background:#E6E3D9}
+footer a:hover,.soc a:hover{color:var(--cr)}
+@media (min-width:1100px){
+ /* ===== WHAT YOU GET (SOCIAL MEDIA 2:35 PM, Trey 1:54 Dec 14) ===== */
+ body.hp .what{padding:0}
+ body.hp .what .wrap{max-width:1280px;padding:120px 80px}
+ body.hp .what .eb,body.hp .fold .hd{color:#B83A00;margin-bottom:18px}body.hp .what .eb:before,body.hp .fold .hd:before{background:#B83A00}
+ body.hp .what h2{max-width:1100px}
+ body.hp .items{grid-template-columns:1.45fr 1fr 1fr;gap:28px;margin-top:56px}
+ body.hp .item{border:1px solid rgba(20,18,17,.12);border-radius:20px;padding:34px 32px 38px}
+ body.hp .item .nm{font-size:30px}body.hp .item .nm i{color:#B83A00}body.hp .item p{font:500 19px/1.48 Body;margin-top:16px}
+ body.hp .item.lead{background:#141211;border-color:#141211;color:var(--cr);padding:40px 40px 44px}
+ body.hp .item.lead .nm{font-size:36px}body.hp .item.lead .nm i{color:var(--or)}body.hp .item.lead p{font-size:22px;color:#E6E3D9;max-width:28ch}
+ body.hp .frow{margin-top:56px}body.hp .frow .free{font:800 64px/1 LS;text-transform:uppercase}body.hp .frow .free em{color:#B83A00}
+ body.hp .what .mb{display:none}
+ body.hp .what .hb2{display:inline-flex;gap:14px;width:auto;height:64px;padding:0 32px;margin:0;font-size:19px;letter-spacing:1.2px;box-shadow:0 10px 30px rgba(255,83,0,.22)}
+ /* ===== GO DEEPER ===== */
+ body.hp .fold{padding:0;background:var(--cr);border-top:1px solid rgba(20,18,17,.14)}
+ body.hp .fold .wrap{max-width:1280px;padding:96px 80px 120px}
+ body.hp .fold .hd{display:flex;align-items:center;gap:16px;font:700 13px Body;letter-spacing:2.8px}body.hp .fold .hd:before{content:"";width:36px;height:2px}
+ body.hp details{border-top:1px solid rgba(20,18,17,.14)}body.hp details:last-of-type{border-bottom:1px solid rgba(20,18,17,.14)}
+ body.hp summary{font:800 26px/1.05 LS;padding:28px 0}
+ body.hp summary:after{content:"";width:24px;height:24px;background:linear-gradient(#B83A00,#B83A00) center/24px 2.5px no-repeat,linear-gradient(#B83A00,#B83A00) center/2.5px 24px no-repeat}
+ body.hp details[open] summary:after{content:"";background:linear-gradient(#B83A00,#B83A00) center/24px 2.5px no-repeat}
+ body.hp details .bd{max-width:720px;padding:4px 0 48px}body.hp details .bd p{font:500 19px/1.55 Body;margin-top:16px}body.hp details .bd p:first-child{margin-top:0}
+ body.hp details h3{position:relative;font:800 30px/1 LS;margin-top:36px;padding:6px 0 0 104px}
+ body.hp details .n{position:absolute;left:0;top:0;margin:0;font:800 56px/.9 LS;color:#B83A00}
+ body.hp details h3+p{padding-left:104px;margin-top:10px!important}
+ body.hp details h3~p:last-child{margin-top:32px}
+ /* ===== CLOSE (SOCIAL MEDIA 2:58 PM, version B, Trey 2:43/2:45 Dec 14): sign-up left, OR, Try right ===== */
+ body.hp .close{padding:0}
+ body.hp .close .wrap.cg{max-width:1280px;padding:120px 80px;grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr);grid-template-areas:"h h h" "f o t";column-gap:0;row-gap:64px;align-items:start}
+ body.hp .cg .hg{grid-area:h;font:800 64px/.92 LS;text-transform:uppercase;text-align:left}
+ body.hp .cg .hungry,body.hp .cg .first .btn,body.hp .close .done{display:none!important}
+ body.hp .cg>div:nth-of-type(1){grid-area:f;padding:0;border:0;min-height:var(--clh,290px)}
+ body.hp .close label{font:700 13px Body;letter-spacing:2.4px;margin-bottom:10px}
+ body.hp .close input{height:64px;border:1.5px solid rgba(241,239,230,.55);border-radius:14px;background:rgba(241,239,230,.05);padding:0 20px;font:500 18px Body}
+ body.hp .close input::placeholder{color:rgba(241,239,230,.55)}
+ body.hp .close form.bad input[type=email]{border-color:var(--or)!important}
+ body.hp .close .vmsg{margin-top:10px;font:700 15px Body;color:var(--or)}
+ body.hp .close form .btn{height:64px;margin-top:14px!important;background:var(--or);color:#141211;font-size:17px;letter-spacing:1.4px;box-shadow:0 10px 30px rgba(255,83,0,.2)}
+ body.hp .close form .btn:hover{background:#B83A00}
+ body.hp .close .fine{margin-top:14px;font:500 15px/1.5 Body}
+ body.hp .close .nx-q{font:500 20px Body;margin-bottom:12px}
+ body.hp .close .nx-f{margin:0}body.hp .close .nx-f input{border-color:rgba(241,239,230,.8)}
+ body.hp .close .nx-f button{width:100%;height:64px;margin-top:14px;font-size:17px;letter-spacing:1.4px}
+ body.hp .close .nx-m{margin-top:14px;font:500 16px/1.5 Body;color:#E6E3D9}
+ body.hp .close .cw{font:800 40px/1 LS;text-transform:uppercase;color:var(--cr)}body.hp .close .cw em{font-style:normal;color:var(--or)}
+ body.hp .close .dr{width:64px;height:8px;margin:16px 0 4px;border-top:1px dashed rgba(241,239,230,.8);border-bottom:1px dashed rgba(241,239,230,.8);position:relative}body.hp .close .dr:after{content:"";position:absolute;left:0;right:0;top:1.5px;border-top:2.5px solid var(--cr)}
+ body.hp .close .cw~.nx-m{font-size:20px;line-height:1.45;color:#E6E3D9}
+ body.hp .close .or{display:block;grid-area:o;position:relative;align-self:stretch;min-height:var(--clh,290px)}
+ body.hp .close .or:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(241,239,230,.16)}
+ body.hp .close .or span{position:absolute;left:50%;top:59px;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--ink);border:1px solid rgba(241,239,230,.3);display:grid;place-items:center;font:700 12px Body;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}
+ body.hp .close .tc{display:block;grid-area:t;padding:25px 0 0;border:0}body.hp .close #f,body.hp .close .nx{max-width:none;width:100%}
+ body.hp .close .tc .btn{display:inline-flex;gap:14px;width:auto;height:64px;padding:0 32px;font-size:19px;letter-spacing:1.2px}
+ body.hp .close .tc .free{margin-top:16px;gap:12px}body.hp .close .tc .free b{font-size:30px}body.hp .close .tc .free span{font-size:18px}
+ /* the bar's bad-email message hangs under the bar */
+ .sbar .sb{position:relative}.sbar .vmsg{position:absolute;left:0;top:calc(100% + 12px);margin:0;padding:8px 14px;border-radius:10px;background:#141211;border:1px solid rgba(255,83,0,.5);font:700 14px Body;white-space:nowrap}
+ body.hp .hfw .vmsg{font:700 15px Body}
+ /* ===== FOOTER (APP ROADMAP 2:45 PM, all six) ===== */
+ body.hp footer{border-top:1px solid rgba(241,239,230,.24);padding:48px 0 64px;font-size:15px;line-height:1.65}
+ body.hp footer .wrap{max-width:1280px;padding:0 80px}
+ body.hp footer img{height:26px;width:auto;margin-bottom:14px}
+ body.hp footer a{text-decoration:underline;text-underline-offset:3px}
+ body.hp .soc{gap:4px;margin:10px 0 0 -10px}body.hp .soc a{width:44px;height:44px;display:grid;place-items:center;text-decoration:none}body.hp .soc svg{width:24px;height:24px}
+ body.hp footer .niv{max-width:760px;font-size:14px;line-height:1.6;margin-top:14px}
+}
+/* round 2 (APP ROADMAP 3:25 PM) + Coach Trey credentials (SOCIAL MEDIA 3:50 PM) */
+.btn{transition:background-color .15s,transform .15s}
+.btn .pl{flex:none;width:0;height:0;border-left:11px solid #141211;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-right:12px}
+.sbar:not(.on) .vmsg{display:none!important}
+.sbar.m-pin{transform:none!important}.sbar.m-gone{transform:translateY(-100%)!important}
+@media (min-width:1100px){
+ .btn .pl{margin-right:0;border-left-width:13px;border-top-width:8px;border-bottom-width:8px}
+ .sbar .btn .pl{border-left-width:10px;border-top-width:6px;border-bottom-width:6px}
+ body.hp .hf{border-color:rgba(241,239,230,.55)}
+ body.hp .sbar .bf{height:48px;border-color:rgba(241,239,230,.55)}body.hp .sbar .bf button{font-size:14px}
+ body.hp .sbar .btn{height:48px;font-size:14px}
+ body.hp .sbar .nx-f{height:48px}body.hp .sbar .nx-f button{font-size:14px}
+ body.hp .hiw{padding-bottom:120px}
+ body.hp .coach .wrap>div:last-child{padding-top:120px!important;padding-bottom:120px!important}
+ body.hp summary:focus-visible{outline:2px solid #FF5300;outline-offset:3px}
+ body.hp .coach .eb{margin-bottom:18px}
+ body.hp .coach .sig{display:none}
+ .cred.dk{display:block;list-style:none;margin:22px 0 0;padding:0}
+ .cred li{display:flex;align-items:center;gap:12px;font:700 17px/1.35 Body;color:var(--cr)}.cred li+li{margin-top:8px}
+ .cred li:before{content:"";flex:none;width:14px;height:2px;background:var(--or)}
+}
+/* Coach Trey button (SOCIAL MEDIA 3:40 PM, Trey 3:35 PM "keep it") */
+@media (min-width:1100px){
+ .ctc.dk{display:block;margin-top:40px}
+ .ctc .btn{display:inline-flex;gap:14px;width:auto;height:64px;padding:0 32px;margin:0;font-size:19px;letter-spacing:1.2px;box-shadow:0 10px 30px rgba(255,83,0,.22)}
+ .ctc .free{margin-top:16px;gap:12px}.ctc .free b{font-size:30px}.ctc .free span{font-size:18px}
+}
+/* How it works eyebrow (APP ROADMAP 3:45 PM, Trey 3:40 PM) */
+@media (min-width:1100px){body.hp .hiw .hwe{display:flex;color:#B83A00;margin-bottom:16px}body.hp .hiw .hwe:before{background:#B83A00}}
+/* ================= PHONES + TABLETS (< 1100 px), APP ROADMAP 4:30 PM + consultant's mobile plan, Dec 14. Computers never get body.mo. ================= */
+.hcard,.stk{display:none}
+@media (max-width:1099px){
+ body.mo{--g:20px;--pad:72px;--ctl:56px;--h1:clamp(36px,calc(4px + 10vw),48px);--h2:clamp(30px,calc(6px + 7.2vw),38px);--ocr:#B83A00;--mu2:#bdbab0;--bd:#e6e3d9;-webkit-tap-highlight-color:transparent}
+ body.mo .wrap{max-width:none;margin:0;padding:0 max(var(--g),env(safe-area-inset-right)) 0 max(var(--g),env(safe-area-inset-left))}
+ body.mo h2{font-size:var(--h2);line-height:.95;text-wrap:balance}
+ body.mo .dk{display:block}
+ body.mo .eb{display:flex;align-items:center;gap:10px;font:700 12px Body;letter-spacing:.18em;text-transform:uppercase;color:var(--or);margin-bottom:12px}
+ body.mo .eb:before{content:"";flex:none;width:28px;height:2px;background:currentColor}
+ body.mo .cream .eb,body.mo .fold .hd{color:var(--ocr)}
+ /* buttons + FREE line */
+ body.mo .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:var(--ctl);margin:0;padding:0 20px;border-radius:14px;font:700 16px Body;letter-spacing:1.2px;box-shadow:none}
+ body.mo .btn .pl{margin:0;border-left-width:11px;border-top-width:7px;border-bottom-width:7px}
+ body.mo .btn:active{background:#B83A00;transform:scale(.98)}body.mo .btn.cr:active{background:#E6E3D9}
+ body.mo .free{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:12px;white-space:normal}
+ body.mo .free b{font:800 20px LS;color:var(--or)}body.mo .free span{font:500 15px Body;color:var(--bd)}
+ body.mo .cream .free b{color:var(--ocr)}body.mo .cream .free span{color:#6F6B66}
+ /* HERO */
+ body.mo .hero{display:block;min-height:0;padding:0 0 40px;overflow:hidden;background:var(--ink)}
+ body.mo .hero .bg{display:block;inset:0;background:url(/home-preview/hero-arena-1280.jpg) center 30%/cover;opacity:.16;filter:blur(6px)}
+ body.mo .hero .gr{background:linear-gradient(180deg,rgba(20,18,17,.4),var(--ink) 85%)}
+ body.mo .hero .hdim,body.mo .hero .hcol,body.mo .hero .hb{display:none!important}
+ body.mo .hero header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 max(var(--g),env(safe-area-inset-right)) 0 max(var(--g),env(safe-area-inset-left));margin-top:env(safe-area-inset-top)}
+ body.mo .hero header img{height:24px}
+ body.mo .hero header .min{display:block;max-width:150px;font:500 12px/1.3 Body;color:var(--mu2);text-align:right;text-wrap:balance}
+ body.mo .hero .txt{margin:0;width:auto;padding:8px max(var(--g),env(safe-area-inset-right)) 0 max(var(--g),env(safe-area-inset-left))}
+ body.mo .hero h1{font-size:var(--h1);line-height:.95}
+ body.mo .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0)}
+ body.mo .hero .s{margin-top:14px;font:500 17px/1.45 Body;color:var(--bd);max-width:600px}
+ body.mo .hcard{display:block;position:relative;margin-top:22px;height:clamp(200px,calc(100svh - 440px),384px);border-radius:20px;overflow:hidden;background:#0d0c0c;box-shadow:0 0 60px rgba(255,83,0,.18)}
+ body.mo .hcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+ body.mo .hcg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,12,0) 30%,rgba(13,12,12,.78) 62%,rgba(13,12,12,.95) 100%)}
+ body.mo .hcc{position:absolute;left:18px;right:96px;bottom:16px;display:block;color:var(--cr)}
+ body.mo .hcc .k{display:block;font:700 12px Body;letter-spacing:.16em;text-transform:uppercase;color:var(--or)}
+ body.mo .hcc .t{display:block;font:800 26px/1 LS;text-transform:uppercase;margin-top:4px}
+ body.mo .hcc .bar{display:block;height:3px;margin-top:12px;border-radius:2px;background:linear-gradient(90deg,var(--or) 6%,rgba(241,239,230,.25) 6%)}
+ body.mo .hcc .tm{display:flex;justify-content:space-between;margin-top:6px;font:500 12px Body;color:var(--mu2)}
+ body.mo .hcard .play{position:absolute;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:var(--or);box-shadow:0 0 0 6px rgba(255,83,0,.25)}
+ body.mo .hcard .play:after{content:"";position:absolute;left:26px;top:21px;border-left:17px solid #141211;border-top:11px solid transparent;border-bottom:11px solid transparent}
+ body.mo .hero .b1{margin-top:20px;box-shadow:0 10px 30px rgba(255,83,0,.25)}
+ body.mo .hfw{min-height:0;margin-top:36px}
+ body.mo .hf{display:flex;flex-direction:column;gap:10px;width:100%;height:auto;margin:0;border:0;border-radius:0;overflow:visible;background:none}
+ body.mo .hf input{width:100%;height:var(--ctl);border:1.5px solid rgba(241,239,230,.55);border-radius:14px;background:rgba(241,239,230,.06);padding:0 16px;font:500 16px Body;color:var(--cr)}
+ body.mo .hf input::placeholder{color:#BDBAB0}
+ body.mo .hf button{height:var(--ctl);border:0;border-radius:14px;background:var(--cr);color:var(--ink);font:700 16px Body;letter-spacing:1.2px;text-transform:uppercase}
+ body.mo .hf.bad input{border-color:var(--or)}
+ body.mo .hfw .vmsg,body.mo .close .vmsg{min-height:36px;margin:0;padding-top:8px;font:700 14px Body;color:var(--or)}
+ body.mo .hfw .vmsg[hidden],body.mo .close .vmsg[hidden]{display:block!important;visibility:hidden}
+ body.mo .hfm{margin-top:8px;font:500 14px Body;color:var(--mut)}
+ body.mo .hfw .nx-q{font:500 17px/1.4 Body;color:var(--cr)}body.mo .hfw .nx-q b{font-weight:700}
+ body.mo .nx-f{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+ body.mo .nx-f input{width:100%;height:var(--ctl);border:1.5px solid rgba(241,239,230,.8);border-radius:14px;background:rgba(241,239,230,.06);padding:0 16px;font:500 16px Body;color:var(--cr)}
+ body.mo .nx-f button{width:100%;height:var(--ctl);font-size:16px;letter-spacing:1.2px}
+ body.mo .nx-m{font:500 15px/1.45 Body;color:var(--mut);margin-top:12px}
+ body.mo .proof{display:flex;margin-top:28px;max-width:600px;gap:14px;padding-top:20px}
+ body.mo .proof{border-top:1px solid rgba(241,239,230,.16);align-items:center}
+ body.mo .proof img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid rgba(241,239,230,.25)}
+ body.mo .proof p{font:500 15px/1.45 Body;color:var(--mut)}body.mo .proof b{color:var(--cr)}
+ /* HOW IT WORKS: three stacked rows */
+ body.mo .hiw{padding:var(--pad) 0}
+ body.mo .hiw .wrap{margin:0}
+ body.mo .hiw h2{color:var(--ink)}
+ body.mo .hw3{display:flex;flex-direction:column;gap:24px;margin:28px 0 0;padding:0;list-style:none}
+ body.mo .hw3 li{display:grid;grid-template-columns:128px 1fr;gap:20px;align-items:center}
+ body.mo .sph{display:block;position:relative;width:128px;height:276px;border-radius:24px;padding:4px;background:#050505;box-shadow:0 0 0 1px #3a3836,0 16px 32px rgba(20,18,17,.28)}
+ body.mo .sph i.bt{display:none}
+ body.mo .sph .hsc{display:block;position:relative;width:120px;height:268px;border-radius:20px;overflow:hidden}
+ body.mo .sph .hsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ body.mo .sph .isl{display:block;position:absolute;left:35.5%;top:1.6%;width:29%;height:3.5%;border-radius:99px;background:#000}
+ body.mo .hw3 .cap{display:block;width:auto;margin:0}
+ body.mo .hw3 .cap b{display:block;font:800 40px/.9 LS;color:var(--ocr);width:auto}
+ body.mo .hw3 .cap span{display:block;margin-top:8px;font:500 18px/1.4 Body;color:#292727}
+ body.mo .hwc{display:block;margin-top:40px}
+ /* COACH TREY */
+ body.mo .coach{padding:0 0 var(--pad)}
+ body.mo .coach .wrap{display:block!important;padding:0!important}
+ body.mo .coach .ph{height:300px;background:url(/home-preview/coach-m780.jpg) center/cover;position:relative}
+ body.mo .coach .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,17,0) 55%,var(--ink))}
+ body.mo .coach .wrap>div:last-child{position:relative;margin-top:-28px;padding:0 max(var(--g),env(safe-area-inset-right)) 0 max(var(--g),env(safe-area-inset-left))!important;display:block}
+ body.mo .coach p{font:500 17px/1.55 Body;color:var(--bd);margin-top:20px}
+ body.mo .cred{list-style:none;margin:20px 0 0;padding:0}
+ body.mo .cred li{display:flex;align-items:center;gap:12px;font:700 16px/1.35 Body;color:var(--cr)}body.mo .cred li+li{margin-top:10px}
+ body.mo .cred li:before{content:"";flex:none;width:16px;height:2px;background:var(--or)}
+ body.mo .figs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;padding:20px 0;border-top:1px solid rgba(241,239,230,.14);border-bottom:1px solid rgba(241,239,230,.14)}
+ body.mo .figs span{display:block;font:500 13px Body;color:var(--mu2)}body.mo .figs b{display:block;margin-top:6px;font:800 34px/1 LS;color:var(--or)}
+ body.mo .cqs{display:flex;flex-direction:column;gap:24px;margin-top:28px}
+ body.mo .cqs blockquote{margin:0;padding-left:16px;border-left:3px solid var(--or);font:700 17px/1.45 Body;color:var(--cr)}
+ body.mo .cqs cite{display:block;margin-top:8px;font:500 14px Body;font-style:normal;color:var(--mu2)}
+ body.mo .ctc{margin-top:36px}
+ /* WHY */
+ body.mo .why{padding:0 0 var(--pad);background:#0d0c0c;border-top:1px solid rgba(241,239,230,.12);text-align:left;min-height:0}
+ body.mo .why .wbg{position:relative;inset:auto;display:block;width:auto;height:300px;opacity:1;background:url(/home-preview/runner-m780.jpg) center/cover}
+ body.mo .why .wbg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,12,0) 55%,#0d0c0c)}
+ body.mo .why .wrap{position:relative;margin-top:-28px;max-width:none;text-align:left}
+ body.mo .why h2 span{display:block}
+ body.mo .why .wt{max-width:640px;margin:0}
+ body.mo .why p{font:500 17px/1.55 Body;color:var(--bd);margin-top:16px}
+ body.mo .why .wyc{margin-top:36px}
+ /* WHAT YOU GET */
+ body.mo .what{padding:var(--pad) 0}
+ body.mo .items{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+ body.mo .item{border-radius:16px;padding:22px 20px;background:#fff;border:1px solid rgba(20,18,17,.12)}
+ body.mo .item .nm{font:800 19px LS}body.mo .item .nm i{color:var(--ocr)}
+ body.mo .item p{font:500 16px/1.5 Body;color:#292727;margin-top:8px}
+ body.mo .item.lead{background:#141211;border-color:#141211;color:var(--cr)}body.mo .item.lead .nm i{color:var(--or)}body.mo .item.lead p{color:var(--bd)}
+ body.mo .frow{display:block;margin-top:36px}
+ body.mo .frow .free{display:block;margin:0 0 24px;font:800 var(--h2)/.95 LS;text-transform:uppercase;color:var(--ink)}
+ body.mo .frow .free em{color:var(--ocr)}
+ body.mo .frow .hb2{display:flex}
+ /* GO DEEPER */
+ body.mo .fold{padding:var(--pad) 0;background:var(--cr);border-top:1px solid rgba(20,18,17,.12)}
+ body.mo .fold .hd{display:flex;align-items:center;gap:10px;font:700 12px Body;letter-spacing:.18em;margin-bottom:12px}
+ body.mo .fold .hd:before{content:"";width:28px;height:2px;background:currentColor}
+ body.mo details{border-top:1px solid rgba(20,18,17,.14)}body.mo details:last-of-type{border-bottom:1px solid rgba(20,18,17,.14)}
+ body.mo summary{min-height:64px;padding:12px 0;font:800 18px/1.15 LS;gap:12px}
+ body.mo summary:after{content:"";flex:none;width:44px;height:44px;background:linear-gradient(var(--ocr),var(--ocr)) center/18px 2.5px no-repeat,linear-gradient(var(--ocr),var(--ocr)) center/2.5px 18px no-repeat}
+ body.mo details[open] summary:after{background:linear-gradient(var(--ocr),var(--ocr)) center/18px 2.5px no-repeat}
+ body.mo summary:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+ body.mo details .bd{padding:4px 0 32px}body.mo details .bd p{font:500 17px/1.6 Body;margin-top:16px}body.mo details .bd p:first-child{margin-top:0}
+ body.mo details h3{font:800 22px/1 LS;margin-top:28px}body.mo details .n{display:block;font:800 40px/.9 LS;color:var(--ocr);margin:0 0 6px}
+ /* CLOSE */
+ body.mo .close{padding:var(--pad) 0}
+ body.mo .close .wrap.cg{display:block}
+ body.mo .close .hg{margin:0 0 28px;font-size:var(--h2);line-height:.95;text-align:left}
+ body.mo .close .hg br{display:none}
+ body.mo .close .done{display:none!important}
+ body.mo .close .cg>div{padding:0;border:0}
+ body.mo .close label{display:block;font:700 12px Body;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;color:var(--cr)}
+ body.mo .close input{height:var(--ctl);border:1.5px solid rgba(241,239,230,.55);border-radius:14px;background:rgba(241,239,230,.06);padding:0 16px;font:500 16px Body}
+ body.mo .close input::placeholder{color:#BDBAB0}
+ body.mo .close form.bad input[type=email]{border-color:var(--or)!important}
+ body.mo .close form .btn{margin-top:0!important;background:var(--or);color:#141211}
+ body.mo .close .fine{margin-top:14px;font:500 14px/1.45 Body;color:rgba(241,239,230,.72)}
+ body.mo .close .fine a{display:inline-block;padding:10px 0;margin:-10px 0}
+ body.mo .close .nx-q{font:500 18px/1.4 Body;color:var(--cr)}body.mo .close .nx-q b{font-weight:700}
+ body.mo .close .or{display:flex;align-items:center;gap:14px;margin:28px 0}
+ body.mo .close .or:before,body.mo .close .or:after{content:"";flex:1;height:1px;background:rgba(241,239,230,.16)}
+ body.mo .close .or span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(241,239,230,.3);font:700 12px Body;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}
+ body.mo .close .tc{display:block;padding:0}
+ /* FOOTER */
+ body.mo footer{border-top:1px solid rgba(241,239,230,.24);padding:40px 0 calc(32px + env(safe-area-inset-bottom));font:500 14px/1.6 Body;color:var(--mu2)}
+ body.mo footer img{height:26px;width:auto;margin-bottom:12px}
+ body.mo footer .wrap>a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+ body.mo .soc{gap:4px;margin:4px 0 0 -10px}body.mo .soc a{width:44px;height:44px;display:grid;place-items:center}body.mo .soc svg{width:24px;height:24px}
+ body.mo footer .niv{max-width:36em;margin-top:12px;font-size:13px;line-height:1.55}
+ /* STICKY BAR */
+ body.mo .stk{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:14px max(var(--g),env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(var(--g),env(safe-area-inset-left));background:linear-gradient(180deg,rgba(20,18,17,0),rgba(20,18,17,.92) 22%,#141211);transform:translateY(100%);opacity:0;pointer-events:none;transition:transform .2s ease-out,opacity .2s ease-out}
+ body.mo .stk.on{transform:none;opacity:1;pointer-events:auto}
+ body.mo .stk .free{margin-top:8px}body.mo .stk .free b{font-size:17px}body.mo .stk .free span{font-size:14px}
+ @media (max-width:339px){body.mo{--g:16px}}
+ @media (prefers-reduced-motion:reduce){body.mo .stk{transition:none}body.mo .btn:active{transform:none}}
+}
+/* TABLETS 700-1099 */
+@media (min-width:700px) and (max-width:1099px){
+ body.mo{--g:40px;--pad:96px;--h1:clamp(56px,calc(8px + 7vw),72px);--h2:48px}
+ body.mo .eb,body.mo .fold .hd{font-size:13px;letter-spacing:2.8px;gap:16px;margin-bottom:16px}body.mo .eb:before,body.mo .fold .hd:before{width:36px}
+ body.mo .hero .txt{max-width:680px}
+ body.mo .hcard{max-width:560px;height:420px}
+ body.mo .hero .b1,body.mo .hwc .btn,body.mo .ctc .btn,body.mo .wyc .btn,body.mo .frow .hb2{width:auto;display:inline-flex;padding:0 32px}
+ body.mo .hero .free,body.mo .ctc .free,body.mo .wyc .free{justify-content:flex-start}
+ body.mo .hf{flex-direction:row;gap:0;max-width:600px;border:1.5px solid rgba(241,239,230,.55);border-radius:14px;overflow:hidden;background:rgba(241,239,230,.06)}
+ body.mo .hf input{flex:1;min-width:0;border:0;border-radius:0;background:none}body.mo .hf button{border-radius:0;padding:0 22px}
+ body.mo .hf.bad{border-color:var(--or)}
+ body.mo .hw3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+ body.mo .hw3 li{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+ body.mo .sph{width:208px;height:454px;border-radius:34px}body.mo .sph .hsc{width:200px;height:446px;border-radius:30px}
+ body.mo .hwc{text-align:center}body.mo .hwc .free{justify-content:center}
+ body.mo .coach .ph,body.mo .why .wbg{height:auto;aspect-ratio:16/9}
+ body.mo .coach .wrap>div:last-child,body.mo .why .wt{max-width:720px}
+ body.mo .items{display:grid;grid-template-columns:1fr 1fr}body.mo .item.lead{grid-column:1/-1}
+ body.mo .frow{display:flex;align-items:center;justify-content:space-between;gap:24px}body.mo .frow .free{margin:0}
+ body.mo .close .wrap.cg{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);grid-template-areas:"h h h" "f o t";align-items:start}
+ body.mo .close .hg{grid-area:h}body.mo .close .cg>div:nth-of-type(1){grid-area:f}
+ body.mo .close .or{grid-area:o;flex-direction:column;margin:0;align-self:stretch;padding-top:26px}
+ body.mo .close .or:before{flex:none;height:0}body.mo .close .or:after{width:1px;height:auto}
+ body.mo .close .tc{grid-area:t;padding-top:26px}
+ body.mo .stk .btn{max-width:420px;margin:0 auto}
+}
+/* PHONES + TABLETS, TRY (Trey, Dec 14 4:45 PM): the bottom bar is the one Try button between the hero and the close.
+   To undo: delete this block and set KEEP=0 in the bar script. */
+body.mo .hwc,body.mo .ctc,body.mo .wyc,body.mo .frow .hb2{display:none!important}
+body.mo .frow .free{margin:0}
+/* SOCIAL MEDIA brand check (Dec 14 6:20 PM) */
+body.mo .figs>div{display:flex;flex-direction:column;justify-content:flex-end}
+body.mo .fold summary{text-wrap:balance}
+body.mo .fold:has(details[open]){padding-bottom:120px}
+/* APP ROADMAP 5:30 PM (consultant's mobile audit, Trey's decisions) */
+/* Decision 1: phone hero = Try + FREE only; the email sign-up lives in the close and at the end of the session */
+body.mo .hfw{display:none!important}
+body.mo .hero .free{margin-top:14px}
+body.mo .hero .free b{font-size:22px}
+body.mo .hero .free span{font-size:17px}
+/* PHONE HERO = OPTION 3 v2 (Trey's pick, Dec 15 9:08 AM; SOCIAL MEDIA 9:15 AM): logo, headline, the card (true first frame, one play disc, the whole card is the tap), FREE under it; sentence + words-only proof row below the first screen; bar from How it works */
+body.mo .hero header .min,body.mo .hero .eb,body.mo .hero .b1,body.mo .proof img{display:none!important}
+body.mo .hero .txt{display:flex;flex-direction:column}
+body.mo .hero h1{order:1}body.mo .hcard{order:2}body.mo .hero .txt>.free{order:3}body.mo .hero .s{order:4;margin-top:30px}body.mo .hero .proof{order:5}
+body.mo .hcard{--pd:92px;margin-top:20px;height:clamp(300px,calc(100svh - 140px - 2.85*var(--h1) - env(safe-area-inset-top)),640px);box-shadow:0 20px 50px rgba(13,12,12,.5)}
+body.mo .hcard img{object-position:center top}
+body.mo .hcg{background:linear-gradient(180deg,rgba(13,12,12,0) 45%,rgba(13,12,12,.6))}
+body.mo .pcw{position:absolute;left:50%;top:79%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:12px}
+body.mo .pc{position:relative;width:var(--pd);height:var(--pd);border-radius:50%;background:var(--or);box-shadow:0 0 0 12px rgba(255,83,0,.25),0 14px 34px rgba(13,12,12,.45)}
+body.mo .pc:after{content:"";position:absolute;left:38%;top:29%;border-left:calc(var(--pd)*.3) solid #141211;border-top:calc(var(--pd)*.2) solid transparent;border-bottom:calc(var(--pd)*.2) solid transparent}
+body.mo .tap{font:700 14px Body;color:#F1EFE6;background:rgba(20,18,17,.55);padding:6px 12px;border-radius:999px;white-space:nowrap}
+body.mo .hcard:active .pc{transform:scale(.96)}
+@media (max-height:700px){body.mo .hcard{--pd:80px}body.mo .pcw{top:80%}}
+/* BAR, SECOND STATE (APP ROADMAP 10:25 AM, Dec 15; Trey 10:09 AM): after a start of 30 s or more, or the end screen: Sign up + Keep watching. Same height. */
+body.mo .stk .s2{display:none}body.mo .stk.after .s1{display:none}body.mo .stk.after .s2{display:block}
+body.mo .stk .r2{display:flex;gap:8px}
+body.mo .stk .r2 .su{flex:1;min-width:0;width:auto;padding:0 10px;white-space:nowrap;font-size:15px;letter-spacing:.6px}
+body.mo .stk .kw{flex:none;display:flex;align-items:center;gap:8px;height:var(--ctl);padding:0 12px;border-radius:14px;border:1.5px solid rgba(241,239,230,.6);background:rgba(241,239,230,.06);color:#f1efe6;font:700 15px Body;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.mo .stk .kw .pl{display:block;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+body.mo .stk.lt .kw{border-color:rgba(20,18,17,.35);background:#fff;color:#141211}
+body.mo .stk .kw:active{transform:scale(.98)}
+@media (max-width:380px){body.mo .stk .r2 .su{font-size:14px;letter-spacing:.2px;padding:0 8px}body.mo .stk .kw{padding:0 10px;gap:6px;font-size:14px}}
+@media (min-width:700px){body.mo .stk .r2{max-width:520px;margin:0 auto}}
+/* THE SENTENCE ON PHONES = PULL-QUOTE (Trey's pick "2", Dec 15 10:53 AM; SOCIAL MEDIA 11:00 AM, treatments-css.js T['2']) */
+.hero .s.t em{font-style:normal;color:inherit}
+body.mo .hero .s.t{font:700 clamp(21px,5.85vw,24px)/1.22 Body;color:#f1efe6;letter-spacing:-.2px;max-width:none;text-wrap:balance;margin-top:56px;border-left:4px solid #FF5300;padding:4px 0 4px 20px}
+body.mo .hero .s.t .l{display:block}body.mo .hero .s.t .l+.l{margin-top:6px}
+body.mo .hero .s.t em{color:#FF5300}body.mo .hero .s.t .nw{white-space:nowrap}
+body.mo .hero .proof{margin-top:36px}
+body.mo .hero .proof p{font-size:14px}
+/* Decision 2: the bar is a frosted band that matches the section behind it (dark by default, .lt on cream) */
+html{background:#141211}
+body.mo .stk{background:rgba(20,18,17,.84);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-top:1px solid rgba(241,239,230,.1)}
+body.mo .stk .free b{font-size:20px;color:#FF5300}
+body.mo .stk .free span{font-size:16px;color:#e6e3d9}
+body.mo .stk.lt{background:rgba(241,239,230,.88);border-top-color:rgba(20,18,17,.1)}
+body.mo .stk.lt .free b{color:#B83A00}
+body.mo .stk.lt .free span{color:#6F6B66}
+/* sharper photos on 3x phones, loaded only as they come near the screen */
+body.mo .coach .ph{background-image:url(/home-preview/coach-m780.jpg);background-image:-webkit-image-set(url(/home-preview/coach-m780.jpg) 1x,url(/home-preview/coach-m1170.jpg) 2x);background-image:image-set(url(/home-preview/coach-m780.webp) type("image/webp") 1x,url(/home-preview/coach-m1170.webp) type("image/webp") 2x,url(/home-preview/coach-m780.jpg) type("image/jpeg") 1x,url(/home-preview/coach-m1170.jpg) type("image/jpeg") 2x)}
+body.mo .why .wbg{background-image:url(/home-preview/runner-m780.jpg);background-image:-webkit-image-set(url(/home-preview/runner-m780.jpg) 1x,url(/home-preview/runner-m1170.jpg) 2x);background-image:image-set(url(/home-preview/runner-m780.webp) type("image/webp") 1x,url(/home-preview/runner-m1170.webp) type("image/webp") 2x,url(/home-preview/runner-m780.jpg) type("image/jpeg") 1x,url(/home-preview/runner-m1170.jpg) type("image/jpeg") 2x)}
+body.mo .coach .ph:not(.in),body.mo .why .wbg:not(.in){background-image:none}
+/* tap areas and small type */
+body.mo .close .fine a{padding:13px 0;margin:-13px 0}
+/* Trey (iPhone, Dec 14): close email field and button sat 60 px apart; no reserved message line, so 12 px */
+body.mo .close .vmsg[hidden]{display:none!important}
+body.mo .close .vmsg{min-height:0;padding:0}
+/* Dec 15 · Coach + runner: SOCIAL MEDIA's crops in fixed 4:5 boxes (desktop + tablet); the browser no longer picks the crop */
+@media (min-width:1100px){
+ body.hp .coach .ph{min-height:0;background:#141211 url(/home-preview/coach-dt1x.jpg) center top/100% auto no-repeat;background-image:-webkit-image-set(url(/home-preview/coach-dt1x.jpg) 1x,url(/home-preview/coach-dt2x.jpg) 2x);background-image:image-set(url(/home-preview/coach-dt1x.webp) type("image/webp") 1x,url(/home-preview/coach-dt2x.webp) type("image/webp") 2x,url(/home-preview/coach-dt1x.jpg) type("image/jpeg") 1x,url(/home-preview/coach-dt2x.jpg) type("image/jpeg") 2x)}
+ body.hp .why{min-height:calc(min(48vw,800px) * 1.25)}
+ body.hp .why .wbg{display:flex;align-items:center;justify-content:center}
+ body.hp .why .wbg:before{content:"";display:block;width:min(100%,800px);aspect-ratio:4/5;background:url(/home-preview/runner-d1x.jpg) center/cover;background-image:-webkit-image-set(url(/home-preview/runner-d1x.jpg) 1x,url(/home-preview/runner-d2x.jpg) 2x);background-image:image-set(url(/home-preview/runner-d1x.webp) type("image/webp") 1x,url(/home-preview/runner-d2x.webp) type("image/webp") 2x,url(/home-preview/runner-d1x.jpg) type("image/jpeg") 1x,url(/home-preview/runner-d2x.jpg) type("image/jpeg") 2x)}
+ body.hp .why .wbg:after{background:linear-gradient(90deg,#0d0c0c 0%,rgba(13,12,12,0) 10%)}
+ body.hp .why .wt{max-width:min(620px,calc(52vw - max(0px,(100vw - 1280px) / 2) - 112px))}
+ body.hp .coach .ph:not(.in),body.hp .why .wbg:not(.in):before{background-image:none}
+}
+@media (min-width:700px) and (max-width:1099px){
+ body.mo .coach .ph,body.mo .why .wbg{aspect-ratio:4/5;width:min(100%,560px);margin:0 auto;background:url(/home-preview/coach-d1x.jpg) center/cover;background-image:-webkit-image-set(url(/home-preview/coach-d1x.jpg) 1x,url(/home-preview/coach-d2x.jpg) 2x);background-image:image-set(url(/home-preview/coach-d1x.webp) type("image/webp") 1x,url(/home-preview/coach-d2x.webp) type("image/webp") 2x,url(/home-preview/coach-d1x.jpg) type("image/jpeg") 1x,url(/home-preview/coach-d2x.jpg) type("image/jpeg") 2x)}
+ body.mo .why .wbg{background:url(/home-preview/runner-d1x.jpg) center/cover;background-image:-webkit-image-set(url(/home-preview/runner-d1x.jpg) 1x,url(/home-preview/runner-d2x.jpg) 2x);background-image:image-set(url(/home-preview/runner-d1x.webp) type("image/webp") 1x,url(/home-preview/runner-d2x.webp) type("image/webp") 2x,url(/home-preview/runner-d1x.jpg) type("image/jpeg") 1x,url(/home-preview/runner-d2x.jpg) type("image/jpeg") 2x)}
+ body.mo .coach .ph:not(.in),body.mo .why .wbg:not(.in){background-image:none}
+}
+/* Dec 15 · desktop hero: spacing (SOCIAL MEDIA 2:40 PM) + the phone shows the session's first frame */
+@media (min-width:1100px){
+ body.hp:not(.mo) .hero .s.t{margin-top:15px;max-width:none}
+ body.hp:not(.mo) .hero .s.t .l:nth-child(2):after{content:"\A";white-space:pre}
+ body.hp .hero .txt .btn.b1{margin-top:36px}
+ body.hp .hfw{min-height:0;margin-top:36px}
+ body.hp .hfw+.proof{margin-top:40px}
+ body.hp .proof{padding-top:24px}
+ body.hp .poster .vid{top:7.5%;height:92.5%;-webkit-mask-image:none;mask-image:none;background:url(/home-preview/poster-f0-1080.jpg) 0 0/cover;background-image:-webkit-image-set(url(/home-preview/poster-f0-1080.webp) 1x);background-image:image-set(url(/home-preview/poster-f0-1080.webp) type("image/webp"),url(/home-preview/poster-f0-1080.jpg) type("image/jpeg"))}
+ body.hp .poster .vid:after{display:none}
+ body.hp .hph .p2{left:82%;top:60%}
+ body.hp .poster .play{top:79%;width:92px;height:92px;margin:-46px 0 0 -46px}
+ body.hp .poster .play:after{left:35px;top:28px;border-left:28px solid #141211;border-top:18px solid transparent;border-bottom:18px solid transparent}
+ body.hp .poster .ctp{position:absolute;left:50%;top:calc(79% + 62px);transform:translateX(-50%);font:700 15px Body;color:#F1EFE6;background:rgba(20,18,17,.55);padding:7px 14px;border-radius:999px;white-space:nowrap}
+}
+/* Dec 17 tablet fixes (SOCIAL MEDIA 5:55 PM): header stays in the flow at 900–1099 like below 900; How-it-works phones shrink to fit at ~700 */
+@media (min-width:900px) and (max-width:1099px){body.mo .hero header{position:relative;top:auto;left:auto;right:auto}}
+@media (min-width:700px) and (max-width:1099px){body.mo .sph{width:min(208px,100%);height:auto;aspect-ratio:208/454}body.mo .sph .hsc{width:100%;height:100%}}
+/* resize reload: a blink of ink, never a half-set-up layout */
+html.swap{background:#141211}html.swap body{visibility:hidden}
+</style>
+<link rel="stylesheet" href="/daily-fuel/one/one.css?v=cf081f3893">
+</head><body>
+<script>(function(){
+ /* Layout is chosen once (hp = computer, mo = phone/tablet). If the window crosses 1100 px later
+    (window drag, iPad rotation, split screen), reload at the same scroll spot so it always matches a fresh load.
+    Never while the session player is open or someone is typing in a form: wait until they're done. */
+ var q=matchMedia('(min-width:1100px)'),b=document.body,m=q.matches?'hp':'mo';b.classList.add(m);
+ try{var r=sessionStorage.getItem('fftc_hp_y');if(r!==null){sessionStorage.removeItem('fftc_hp_y');var y=function(){scrollTo({top:+r*document.documentElement.scrollHeight,behavior:'instant'})};addEventListener('load',function(){y();setTimeout(y,300)})}}catch(e){}
+ function busy(){if(b.classList.contains('one-on'))return true;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return true;
+  return [].some.call(document.querySelectorAll('form input[type=email],form input[name=fname]'),function(i){return i.value})}
+ function go(){if((q.matches?'hp':'mo')===m)return;if(busy()){setTimeout(go,1000);return}
+  try{sessionStorage.setItem('fftc_hp_y',String(scrollY/document.documentElement.scrollHeight))}catch(e){}document.documentElement.classList.add('swap');location.reload()}
+ var t;function ch(){b.classList.remove('hp','mo');b.classList.add(q.matches?'hp':'mo');clearTimeout(t);t=setTimeout(go,250)}
+ q.addEventListener?q.addEventListener('change',ch):q.addListener(ch);
+})()</script>
+<div class="sbar" id="sbar"><img src="/home-preview/wm.png?v=oscar2" alt="Fit for the Cross"><span class="sb"><form class="bf" id="bf" novalidate><input type="email" autocomplete="email" inputmode="email" placeholder="Your email address" aria-label="Email"><button type="submit">Sign up for DAILY&nbsp;FUEL</button></form><a class="btn" href="/start/" data-pos="sbar"><span class="pl"></span>Try a fuel session</a></span></div>
 
-    /* ── Balanced text — no orphans at any viewport ── */
-    .section-head,
-    .banner__headline,
-    .banner__sub,
-    .banner__kicker,
-    .hero__headline,
-    .hero__sub,
-    .framework-split__title,
-    .framework-split__coda,
-    .workouts-split__pull,
-    .skills-section__headline,
-    .skills-section__ref,
-    .final-cta__headline,
-    .final-cta__sub { text-wrap: balance; }
+<!-- 1 HERO -->
+<div class="hero">
+ <div class="bg"></div><div class="gr"></div>
+ <header><img src="/home-preview/wm.png?v=oscar2" alt="Fit for the Cross"><span class="min dk">A free ministry of The Hope Project</span></header>
+ <div class="txt">
+  <div class="eb dk">Introducing DAILY&nbsp;FUEL</div>
+  <h1>A devotional<br>you <em>do,</em><br>not&nbsp;just&nbsp;read.</h1>
+  <p class="s t"><span class="l">Your body needs fuel <span class="nw">every day.</span></span> <span class="l">So does <span class="nw">your soul.</span></span> <span class="l">DAILY&nbsp;FUEL is <em>nutrition for your&nbsp;soul.</em></span></p>
+  <a class="hcard" href="/start/" data-pos="hero_card" aria-label="Try a fuel session"><picture><source media="(min-width:1100px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source type="image/webp" srcset="/home-preview/poster-f0-720.webp 720w, /home-preview/poster-f0-1080.webp 1080w" sizes="(min-width:700px) 560px, 92vw"><img src="/home-preview/poster-f0-720.jpg" srcset="/home-preview/poster-f0-720.jpg 720w, /home-preview/poster-f0-1080.jpg 1080w" sizes="(min-width:700px) 560px, 92vw" alt="" width="720" height="1280" fetchpriority="high"></picture><span class="hcg"></span><span class="pcw"><span class="pc"></span><span class="tap">Tap to start today&rsquo;s session</span></span></a>
+  <div class="hb"><a class="btn" href="/start/" data-pos="hero"><span class="pl"></span>Try a fuel session</a><a class="btn cr dk" href="#signup" data-one="form">Sign up for DAILY FUEL</a></div>
+  <a class="btn b1 dk" href="/start/" data-pos="hero"><span class="pl"></span>Try a fuel session</a>
+  <p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p>
+  <div class="hfw dk"><form class="hf" id="hf" novalidate><label class="vh" for="hfe">Email</label><input id="hfe" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Your email address"><button type="submit">Sign up for DAILY&nbsp;FUEL</button></form>
+  <p class="hfm" id="hfm" hidden>That didn&rsquo;t go through. Please check your email address and try again.</p></div>
+  <div class="proof dk"><img src="/home-preview/coach-104.jpg" alt="" width="52" height="52"><p><b>Led by Coach Trey,</b> an ordained pastor and fitness coach with over 15&nbsp;years of experience. M.A.&nbsp;in Christian Leadership, Dallas Theological&nbsp;Seminary.</p></div>
+ </div>
+ <div class="hdim l"></div><div class="hdim r"></div>
+ <div class="hcol dk"><div class="glow"></div>
+  <div class="hph"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><div class="hsc" id="hsc">
+   <a class="poster" href="/start/" data-pos="hero_phone" aria-label="Try a fuel session"><span class="vid"></span><span class="play"></span>
+    <span class="ctp">Click to start today&rsquo;s session</span></a>
+   <span class="isl"></span></div>
+   <span class="ppl p1">200,000+ sessions shipped</span><span class="ppl p2">Guided by Coach Trey</span></div></div>
+</div>
 
-    /* ── Fuel lightbox link (hidden on desktop, shown on mobile) ── */
-    .fuel-preview-link {
-      display: none;
-      margin-top: 1rem;
-      margin-bottom: 1.5rem;
-      align-self: flex-start;
-      text-align: left;
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--mystic-red);
-      text-decoration: none;
-      border-bottom: 2px solid var(--mystic-red);
-      padding-bottom: 2px;
-    }
+<!-- 2 THREE BEATS -->
+<section class="cream hiw"><div class="wrap">
+ <div class="eb dk hwe">A fuel session</div>
+ <h2 class="dk">How it works</h2>
+ <ol class="hw3 dk">
+  <li><a class="sph" href="/start/" data-pos="how_it_works"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><span class="hsc"><img src="/home-preview/hiw-coach.jpg" srcset="/home-preview/hiw-coach-400.jpg 400w, /home-preview/hiw-coach.jpg 660w" sizes="(min-width:1100px) 660px, (min-width:700px) 400px, 120px" decoding="async" alt="Coach Trey welcomes you to today&rsquo;s DAILY FUEL session" width="660" height="1472" loading="lazy"><span class="isl"></span></span></a><div class="cap"><b>1</b><span>Open today&rsquo;s session. Coach Trey gets you ready.</span></div></li>
+  <li><a class="sph" href="/start/" data-pos="how_it_works"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><span class="hsc"><img src="/home-preview/hiw-grat.jpg" srcset="/home-preview/hiw-grat-400.jpg 400w, /home-preview/hiw-grat.jpg 660w" sizes="(min-width:1100px) 660px, (min-width:700px) 400px, 120px" decoding="async" alt="The Gratitude screen: Psalm 107:1 and a prompt to thank God" width="660" height="1472" loading="lazy"><span class="isl"></span></span></a><div class="cap"><b>2</b><span>Then it&rsquo;s just you and God. Praying, giving thanks, sitting with a Bible&nbsp;verse.</span></div></li>
+  <li><a class="sph" href="/start/" data-pos="how_it_works"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><span class="hsc"><img src="/home-preview/hiw-fed.jpg" srcset="/home-preview/hiw-fed-400.jpg 400w, /home-preview/hiw-fed.jpg 660w" sizes="(min-width:1100px) 660px, (min-width:700px) 400px, 120px" decoding="async" alt="Your soul is fed for the day, with Psalm 107:1" width="660" height="1472" loading="lazy"><span class="isl"></span></span></a><div class="cap"><b>3</b><span>Your soul is fed for the&nbsp;day.</span></div></li>
+ </ol>
+ <div class="hwc dk"><a class="btn" href="/start/" data-pos="how_it_works"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div>
+</div></section>
 
-    /* ── Responsive ── */
-    @media (max-width: 900px) {
-      .problem-split { grid-template-columns: 1fr; min-height: unset; }
-      .problem-split__text { padding: 4rem 2rem; }
-      .problem-split__text-inner { max-width: 100%; margin-left: 0; }
-      .problem-split__image { min-height: 360px; order: -1; }
-      .framework-split { grid-template-columns: 1fr; min-height: unset; }
-      .framework-split--flip { direction: ltr; }
-      .framework-split__image { min-height: 360px; order: 1; }
-      .framework-split__text,
-      .framework-split--flip .framework-split__text { padding: 4rem 2rem; align-items: flex-start; }
-      .framework-split__inner { max-width: 100%; width: 100%; }
-      .workouts-split { grid-template-columns: 1fr; gap: 3rem; }
-      .workouts-split__image img { max-width: 100%; }
-      .skills-grid { grid-template-columns: repeat(3, 1fr); }
-      .skills-grid .skill-cell__name { writing-mode: horizontal-tb; transform: none; font-size: 0.9rem; }
-      .skills-grid .skill-cell { padding: 1.25rem 0.5rem; }
-    }
-    @media (max-width: 600px) {
-      .gethsemane-image { min-height: 220px !important; background-position: center 35% !important; order: -1; }
-      .banner { padding: 4rem 0; }
-      .skills-section { padding: 4rem 0; }
-      .final-cta { padding: 4rem 0; }
-      .skills-arrow { display: none; }
-      .skills-carousel-wrap { gap: 0; }
-      .hero__sub { font-size: 1.05rem; }
-      .hero__actions { flex-direction: column; align-items: flex-start; }
-      .final-cta__actions { flex-direction: column; align-items: center; }
-      .footer__inner { flex-direction: column; text-align: center; }
-      .workouts-split__image { display: none; }
-      .workouts-split { margin-top: 2rem; }
-      .workouts-split__text p { line-height: 1.7; margin-bottom: 0.75rem; }
-      .fuel-preview-link { display: block; width: fit-content; }
-      .nav__logo-text { font-size: 1rem; letter-spacing: 0.06em; }
-      .nav__cta { font-size: 0.75rem; padding: 0.5rem 1rem; white-space: nowrap; }
-    }
-
-    /* ── Fuel lightbox ── */
-    .fuel-lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.88);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-    .fuel-lightbox.is-open { display: flex; }
-    .fuel-lightbox__inner {
-      position: relative;
-      max-width: 100%;
-      max-height: 90vh;
-    }
-    .fuel-lightbox__inner img {
-      display: block;
-      max-width: 100%;
-      max-height: 88vh;
-      border-radius: 6px;
-    }
-    .fuel-lightbox__close {
-      position: absolute;
-      top: -2.25rem;
-      right: 0;
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 1.6rem;
-      line-height: 1;
-      cursor: pointer;
-      padding: 0.25rem 0.5rem;
-      font-family: var(--font-head);
-      font-weight: 700;
-    }
-
-    /* ── Signup Modal ── */
-    .signup-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.75);
-      z-index: 2000;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-    .signup-modal.is-open { display: flex; }
-    .signup-modal__box {
-      background: var(--off-white);
-      border-radius: 8px;
-      padding: 3rem 2.5rem;
-      max-width: 480px;
-      width: 100%;
-      position: relative;
-    }
-    .signup-modal__close {
-      position: absolute;
-      top: 1rem;
-      right: 1.25rem;
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      line-height: 1;
-      cursor: pointer;
-      color: var(--ink-mid);
-      font-family: var(--font-head);
-      font-weight: 700;
-    }
-    .signup-modal__kicker {
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--mystic-red);
-      margin-bottom: 0.5rem;
-    }
-    .signup-modal__headline {
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: 2rem;
-      line-height: 1.05;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 0.5rem;
-      text-wrap: balance;
-    }
-    .signup-modal__sub {
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      color: var(--ink-mid);
-      margin-bottom: 2rem;
-      line-height: 1.5;
-    }
-    .signup-modal__row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-    .signup-modal__field {
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 1rem;
-      min-width: 0;
-    }
-    .signup-modal__field label {
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-mid);
-      margin-bottom: 0.35rem;
-    }
-    .signup-modal__field input {
-      font-family: var(--font-body);
-      font-size: 1rem;
-      padding: 0.65rem 0.85rem;
-      border: 1.5px solid #d0cfc9;
-      border-radius: 4px;
-      background: #fff;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.15s;
-      width: 100%;
-    }
-    .signup-modal__field input:focus { border-color: var(--mystic-red); }
-    .signup-modal__submit {
-      width: 100%;
-      margin-top: 0.5rem;
-      padding: 1rem;
-      background: var(--mystic-red);
-      color: #141211;
-      border: none;
-      border-radius: 4px;
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: 1.1rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .signup-modal__submit:hover { background: var(--mystic-red-dark); }
-    .signup-modal__submit:disabled { background: var(--mystic-red); cursor: default; }
-    .signup-modal__submit-dots { display: none; gap: 5px; align-items: center; justify-content: center; }
-    .signup-modal__submit-dots span { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: fftc-dot-pulse 1.2s ease-in-out infinite; }
-    .signup-modal__submit-dots span:nth-child(2) { animation-delay: .2s; }
-    .signup-modal__submit-dots span:nth-child(3) { animation-delay: .4s; }
-    @keyframes fftc-dot-pulse { 0%,80%,100%{opacity:.3;transform:scale(.75)} 40%{opacity:1;transform:scale(1)} }
-    .signup-modal__submit.is-sending .signup-modal__submit-text { display: none; }
-    .signup-modal__submit.is-sending .signup-modal__submit-dots { display: flex; }
-    .signup-modal__success {
-      display: none;
-      text-align: center;
-      padding: 1rem 0;
-    }
-    .signup-modal__success-icon {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
-    }
-    .signup-modal__success h3 {
-      font-family: var(--font-head);
-      font-weight: 900;
-      font-size: 1.75rem;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 0.5rem;
-    }
-    .signup-modal__success p {
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      color: var(--ink-mid);
-      line-height: 1.5;
-    }
-    @media (max-width: 480px) {
-      .signup-modal__box { padding: 2.5rem 1.5rem; }
-      .signup-modal__row { grid-template-columns: 1fr; gap: 0; }
-    }
-      /* NIV notice (Biblica terms; HQ Nov 23) */
-    .footer__niv{max-width:560px;margin:24px auto 0;text-align:center;font-family:var(--font-body);font-weight:500;font-size:11.5px;line-height:1.5;letter-spacing:.01em;text-transform:none;color:rgba(255,255,255,.3);text-wrap:pretty}
-  </style>
-</head>
-<body>
-
-  <!-- Nav -->
-  <div class="nav-wrap">
-    <nav class="nav">
-      <a href="/" class="nav__logo">
-        <span class="nav__logo-text">Fit for the Cross</span>
-      </a>
-      <a href="#" class="nav__cta" data-modal="signup">Get Your First FUEL</a>
-    </nav>
+<!-- 6 COACH -->
+<section class="coach"><div class="wrap" style="padding:0">
+ <div class="ph" role="img" aria-label="Coach Trey"></div>
+ <div style="padding:4px 22px 0">
+  <div class="eb dk">Your coach</div>
+  <h2>Who&rsquo;s Coach&nbsp;Trey?</h2>
+  <p>I&rsquo;m Trey. I&rsquo;ve been a coach since 2010, and I have a master&rsquo;s in Christian Leadership from Dallas Theological Seminary. I&rsquo;ve shipped more than 200,000 DAILY&nbsp;FUEL sessions, and I&rsquo;d love to send you one.</p>
+  <ul class="cred dk"><li>Ordained Pastor</li><li>CrossFit Level 2 Trainer</li><li>Founder and Director of The Hope Project</li></ul>
+  <div class="figs dk"><div><span>Coaching since</span><b>2010</b></div><div><span>DAILY FUEL sessions shipped</span><b>200,000+</b></div></div>
+  <div class="cqs dk">
+   <blockquote>&ldquo;It&rsquo;s easy to find, doesn&rsquo;t take too much time, gets you engaged with God, and right to the point. Love it!&rdquo;<cite>Casey, Austin</cite></blockquote>
+   <blockquote>&ldquo;I am trying to find an easy way to share this on social media to give to my friends too.&rdquo;<cite>Jeri Lyn, College Station</cite></blockquote>
+   <blockquote>&ldquo;I love the variety and the structure. It adds quality to my quality time with God.&rdquo;<cite>Zach, Alamogordo, NM</cite></blockquote>
   </div>
+  <div class="ctc dk"><a class="btn" href="/start/" data-pos="coach"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div>
+ </div>
+</div></section>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero__bg"></div>
-    <div class="hero__inner">
-      <h1 class="section-head hero__headline">Nutrition for your soul.</h1>
-      <p class="hero__sub">Your soul was made to be fed by God. Fit for the Cross™ is the structured nutrition program that delivers the ancient spiritual disciplines — the same practices the church has used for centuries — so your soul gets what it needs, every day, without having to figure it out&nbsp;yourself.</p>
-      <div class="hero__actions">
-        <a href="#" class="btn btn--red" data-modal="signup" style="width: 100%; max-width: 360px; text-align: center;">Start Fueling</a>
-        <a href="https://thehopeproject.co" class="btn btn--outline-white" style="width: 100%; max-width: 360px; text-align: center;">Bring It to Your Gym</a>
-      </div>
-    </div>
-  </section>
+<!-- 4 WHY -->
+<section class="why"><div class="wbg"></div><div class="wrap">
+ <div class="eb dk">Why DAILY&nbsp;FUEL</div>
+ <h2><span>The problem isn&rsquo;t</span> <span>access.</span> <span>It&rsquo;s&nbsp;structure.</span></h2>
+ <div class="wt"><p>You have 24/7, uninterrupted access to God. Access has never been the problem.</p>
+ <p>Nobody gets fit by wandering around the gym. You need a plan and a coach. Your soul is no different. DAILY&nbsp;FUEL gives you both.</p>
+ <div class="wyc dk"><a class="btn" href="/start/" data-pos="after_structure"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div></div>
+</div></section>
 
-  <!-- Framework intro -->
-  <section class="banner banner--white" style="padding-top: 4rem; padding-bottom: 4rem;">
-    <div class="container">
-      <h2 class="section-head banner__headline">Spiritual Growth Is Not&nbsp;Random.</h2>
-      <p class="banner__sub">It follows a process — the same kind of process that produces physical transformation. After years of spiritual training and more than 1,500 sessions delivered to people around the world, we understand what you need for spiritual growth and what it can&nbsp;produce.</p>
-    </div>
-  </section>
+<!-- 5 WHAT ARRIVES -->
+<section class="cream what"><div class="wrap">
+ <div class="eb dk">What you get</div>
+ <h2>Fuel for every day, every week, every&nbsp;month.</h2>
+ <div class="items">
+  <div class="item lead"><div class="nm"><i>Daily</i> FUEL</div><p>A fresh session in your inbox every morning. About 15 minutes. Open it whenever your day allows.</p></div>
+  <div class="item"><div class="nm"><i>Weekly</i> FUEL</div><p>Every Friday, Coach Trey writes to you. One letter to send you into the weekend encouraged.</p></div>
+  <div class="item"><div class="nm"><i>Monthly</i> FUEL</div><p>At the start of each month, Coach Trey shows you the plan. One focus, like hope or grace, and a look at what&rsquo;s ahead.</p></div>
+ </div>
+ <div class="frow"><div class="free">All of it. <em>Free.</em></div>
+ <a class="btn hb2" href="/start/" data-pos="after_fuel"><span class="pl"></span>Try a fuel session</a></div>
+</div></section>
 
-  <!-- Framework 01: Fuel -->
-  <div class="framework-split">
-    <div class="framework-split__image" style="background-image: url('images/fftc-fuel.jpg'); background-position: center 30%;"></div>
-    <div class="framework-split__text">
-      <div class="framework-split__inner">
-        <div class="framework-split__num">01</div>
-        <div class="framework-split__title">Fuel</div>
-        <p class="framework-split__body">What you put in your body affects what your body can do — and spiritually, the same is true. You need spiritual nutrition, and we deliver that through DAILY FUEL: a structured training session designed to nourish your soul.</p>
-        <a href="#daily-fuel" class="framework-split__link">Learn more about DAILY FUEL &rarr;</a>
-      </div>
-    </div>
+<!-- 7 FOLDED -->
+<section class="cream fold"><div class="wrap">
+ <div class="hd">Go deeper</div>
+ <details><summary>Spiritual growth is not random.</summary><div class="bd">
+  <p>It follows a process — the same kind of process that produces physical transformation. After years of spiritual training and more than 200,000 sessions shipped to people around the world, we understand what you need for spiritual growth and what it can produce.</p>
+  <h3><span class="n">01</span>Fuel</h3><p>What you put in your body affects what your body can do — and spiritually, the same is true. You need spiritual nutrition, and we deliver that through DAILY FUEL: a structured training session designed to nourish your soul.</p>
+  <h3><span class="n">02</span>Life</h3><p>God has a workout for you every day — and life is the gym. The difficult conversation you didn't see coming. The moment you have to choose patience when frustration is winning. The day you have to find joy even though nothing is going your way. Life is where your spiritual capacity is revealed and refined.</p>
+  <h3><span class="n">03</span>Adaptation</h3><p>The evidence that your spiritual training is working. A gradual, measurable shift in how you respond, who you are becoming, and what your life actually looks like. Adaptations are the first-fruits of the Spirit's transformation.</p>
+  <h3><span class="n">04</span>Transformation</h3><p>When the changes God is doing on the inside become visible on the outside. Transformation is the result of many spiritual training cycles faithfully overseen by the Holy Spirit.</p>
+  <p><strong>You create the conditions. The Spirit does what only He can do.</strong></p>
+ </div></details>
+ <details><summary>Train your soul every day.</summary><div class="bd">
+  <p>At its core, Fit for the Cross™ is all about daily spiritual training — delivered through DAILY FUEL. Drawing on the principles of strength training and the methodology of functional fitness, every DAILY FUEL session is designed to supply the spiritual nourishment you need for the challenges of life.</p>
+  <p>Every morning, a FUEL session lands in your inbox. One day it's Bible study. The next it's prayer, or stillness, or journaling, or worship. These are the same practices the ancient church used.</p>
+  <p>But we mix it up. Because the same exercise repeated the same way produces the same result — and eventually, little or no result at all. Variety prevents the plateau that can lead to a spiritual rut. Plus it keeps it fresh, keeps it fun, and keeps you from having to figure out what you're going to do.</p>
+  <p>Each month follows a training focus that shapes everything — the books of the Bible you study, the verses of the day, and the monthly capstone sessions, which build in duration throughout the month. Think 4 minutes of silence in week one, growing to 12 minutes of silence by week four.</p>
+  <p>That's progressive overload applied to the soul.</p>
+ </div></details>
+ <details><summary>This is what spiritual fitness looks like.</summary><div class="bd">
+  <p>If you want to look like a bodybuilder, you need to train like a bodybuilder. The same is true for any sport. So what does it look like to train for godliness?</p>
+  <p>If you want to look like a follower of Jesus, you need to train like He did. He fasted. He prayed. He went into solitude. He read and memorized Scripture. He worshipped. He did the disciplines.</p>
+  <p>But what people often miss isn't what He did — it's what it produced. The Bible doesn't describe Jesus' shoulders or quads. It describes His kindness, His faithfulness, His love. Scripture calls these the fruits of the Spirit — the visible evidence of a life trained in godliness.</p>
+  <p>At Fit for the Cross™, we call them spiritual skills. Not because they're easy. Because they can be trained. And like any great training program, over time they become proof that something real is happening — that the training is working.</p>
+  <div class="skills"><span>Love</span><span>Joy</span><span>Peace</span><span>Patience</span><span>Kindness</span><span>Goodness</span><span>Faithfulness</span><span>Gentleness</span><span>Self-control</span></div>
+  <p class="gal">&ldquo;But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control.&rdquo; Galatians 5:22–23</p>
+  <p>The world doesn't see your spiritual training. They see the evidence of it.</p>
+ </div></details>
+</div></section>
+
+<!-- 8 CLOSE -->
+<section class="close" id="signup"><div class="wrap cg">
+ <h2 class="hg dk">Your soul will be hungry <br>again tomorrow.</h2>
+ <div>
+  <form id="f" novalidate>
+   <div><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Your email address"></div>
+   <p class="vmsg" id="fvm" hidden></p>
+   <button class="btn cr" style="margin-top:4px">Sign up for DAILY&nbsp;FUEL</button>
+   <p class="fine">One email each morning, plus a few extras from Coach Trey. Free. Unsubscribe anytime. <a href="/privacy/">Privacy policy</a></p>
+   <p class="fine err" id="ferr" hidden>That didn&rsquo;t go through. Please check your email address and try again.</p>
+  </form>
+  <div class="done" id="done">
+   <a class="btn" href="/start/" data-pos="after_signup"><span class="pl"></span>Try a fuel session</a>
   </div>
+ </div>
+ <div class="or dk" aria-hidden="true"><span>or</span></div>
+ <div class="tc dk"><a class="btn cr" href="/start/" data-pos="close"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div>
+</div></section>
 
-  <!-- Framework 02: Life -->
-  <div class="framework-split framework-split--flip">
-    <!-- alt: url('images/fftc-life.jpg') center 30% -->
-    <div class="framework-split__image" style="background-image: url('images/fftc-life-1.jpg'); background-position: 30% center;"></div>
-    <div class="framework-split__text framework-split__text--white" style="background: var(--white);">
-      <div class="framework-split__inner">
-        <div class="framework-split__num">02</div>
-        <div class="framework-split__title">Life</div>
-        <p class="framework-split__body">God has a workout for you every day — and life is the gym. The difficult conversation you didn't see coming. The moment you have to choose patience when frustration is winning. The day you have to find joy even though nothing is going your way. Life is where your spiritual capacity is revealed and refined.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Framework 03: Adaptation -->
-  <div class="framework-split">
-    <!-- alt: url('images/fftc-adaptation.jpg') center center -->
-    <div class="framework-split__image" style="background-image: url('images/fftc-adaptation-3.jpg'); background-position: center 20%;"></div>
-    <div class="framework-split__text">
-      <div class="framework-split__inner">
-        <div class="framework-split__num">03</div>
-        <div class="framework-split__title">Adaptation</div>
-        <p class="framework-split__body">The evidence that your spiritual training is working. A gradual, measurable shift in how you respond, who you are becoming, and what your life actually looks like. Adaptations are the first-fruits of the Spirit's transformation.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Framework 04: Transformation -->
-  <div class="framework-split framework-split--flip">
-    <!-- alt: url('images/fftc-transformation.jpg') center top -->
-    <div class="framework-split__image" style="background-image: url('images/fftc-transformation-6.jpg'); background-position: center 20%;"></div>
-    <div class="framework-split__text" style="background: var(--white);">
-      <div class="framework-split__inner">
-        <div class="framework-split__num">04</div>
-        <div class="framework-split__title">Transformation</div>
-        <p class="framework-split__body">When the changes God is doing on the inside become visible on the outside. Transformation is the result of many spiritual training cycles faithfully overseen by the Holy&nbsp;Spirit.</p>
-        <p class="framework-split__coda">You create the conditions.<br>The Spirit does what only He can do.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Problem -->
-  <section class="problem-split problem-split--flip" style="display:none;">
-    <div class="problem-split__text">
-      <div class="problem-split__text-inner">
-        <h2 class="section-head problem-split__headline">The Problem Isn't Access. It's Structure.</h2>
-        <div class="problem-split__body">
-          <p>You have 24/7, uninterrupted access to God. Access has never been the problem.</p>
-          <p>The problem is that most people treat their spiritual life the way a casual gym-goer treats a treadmill — they show up when they feel like it, do what feels comfortable, and wonder why nothing truly changes. They have access to everything they need. But what they really need is a structured spiritual training program.</p>
-          <p>When you train your body without structure, you plateau. When you train your soul without structure, you can miss. You can miss the depth of connection God is already making available to you. And when life gets hard — and it will — you can find yourself underprepared for the intensity of it.</p>
-        </div>
-        <p class="problem-split__kicker">Fit for the Cross™ gives your spiritual life the same training structure your fitness life already has.</p>
-      </div>
-    </div>
-    <div class="problem-split__image"></div>
-  </section>
-
-  <!-- The Workouts -->
-  <section class="banner banner--butter" id="daily-fuel" style="padding-top: 4rem; padding-bottom: 4rem;">
-    <div class="container">
-      <h2 class="section-head banner__headline">Train Your Soul Every&nbsp;Day.</h2>
-      <div class="workouts-split">
-        <div class="workouts-split__text">
-          <p>At its core, Fit for the Cross™ is all about daily spiritual training — delivered through DAILY FUEL. Drawing on the principles of strength training and the methodology of functional fitness, every DAILY FUEL session is designed to supply the spiritual nourishment you need for the challenges of life.</p>
-          <a class="fuel-preview-link" href="#" id="fuel-preview-trigger">View a FUEL Session →</a>
-          <p>Every morning, a FUEL session lands in your inbox. Sessions draw from 22 different spiritual disciplines — including Bible study, prayer, fasting, stillness, journaling, and worship — and our development team ensures you touch all 22 disciplines at least once a month. Most sessions can be completed in 15 minutes or less. You're training with the same spiritual practices as the ancient church.</p>
-          <p>But we mix it up. Because the same exercise repeated the same way produces the same result — and eventually, little or no result at all. Variety prevents the plateau that can lead to a spiritual rut. Plus it keeps it fresh, keeps it fun, and keeps you from having to figure out what you're going to do.</p>
-          <p>Each month follows a training focus that shapes everything — the books of the Bible you study, the verses of the day, and the monthly capstone sessions, which build in duration throughout the month. Think 4 minutes of silence in week one, growing to 12 minutes of silence by week four.</p>
-          <p class="workouts-split__pull">That's progressive overload applied to the soul.</p>
-          <p>Fit for the Cross™ also publishes a weekly email with devotionals, worship playlists, and tips and advice for getting the most out of your time with God, all included in your training — and all for free.</p>
-        </div>
-        <div class="workouts-split__image">
-          <img src="images/daily-fuel.png" alt="DAILY FUEL sample" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Transformation: copy + painting -->
-  <div class="framework-split">
-    <div class="framework-split__text" style="background: var(--light-grey);">
-      <div class="framework-split__inner">
-        <h2 class="section-head framework-split__title" style="font-size: clamp(2rem, 3.5vw, 3rem);">This Is What Spiritual Fitness Looks Like.</h2>
-        <p class="framework-split__body">If you want to look like a bodybuilder, you need to train like a bodybuilder. The same is true for any sport. So what does it look like to train for godliness?</p>
-        <p class="framework-split__body">If you want to look like a follower of Jesus, you need to train like He did. He fasted. He prayed. He went into solitude. He read and memorized Scripture. He worshipped. He did the disciplines.</p>
-        <p class="framework-split__body">But what people often miss isn't what He did — it's what it produced. The Bible doesn't describe Jesus' shoulders or quads. It describes His kindness, His faithfulness, His love. Scripture calls these the fruits of the Spirit — the visible evidence of a life trained in godliness.</p>
-        <p class="framework-split__body">At Fit for the Cross™, we call them spiritual skills. Not because they're easy. Because they can be trained. And like any great training program, over time they become proof that something real is happening — that the training is working.</p>
-      </div>
-    </div>
-    <div class="framework-split__image gethsemane-image" style="background-image: url('images/Christ_in_Gethsemane.jpg'); background-position: center top; min-height: 680px;"></div>
-  </div>
-
-  <!-- Skills Carousel -->
-  <section class="skills-section">
-    <div class="container">
-      <p class="skills-section__eyebrow">The Evidence of Spiritual Training</p>
-      <h2 class="skills-section__headline">The Fit for the Cross™<br>Nine Spiritual Skills</h2>
-      <div class="skills-carousel-wrap">
-        <button class="skills-arrow" id="skills-prev" aria-label="Previous skill">&#8249;</button>
-        <div class="skills-viewport">
-          <div class="skills-track" id="skills-track"></div>
-        </div>
-        <button class="skills-arrow" id="skills-next" aria-label="Next skill">&#8250;</button>
-      </div>
-      <div class="skills-dots" id="skills-dots"></div>
-      <p class="skills-section__ref">"But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness,<br>faithfulness, gentleness, and self-control." &nbsp;&nbsp;&nbsp;<span>Galatians 5:22–23</span></p>
-      <div class="banner__divider" style="margin: 3rem auto 2rem;"></div>
-      <p class="banner__kicker">The world doesn't see your spiritual training. They see the evidence of it.</p>
-    </div>
-  </section>
-
-
-  <!-- Final CTA -->
-  <section class="final-cta" id="get-started">
-    <div class="container">
-      <h2 class="section-head final-cta__headline">Start Fueling Your Soul</h2>
-      <p class="final-cta__intro">Fit for the Cross™ is not another devotional or Bible study — it's a structured spiritual nutrition program built on the ancient disciplines. When you join, you'll receive:</p>
-      <ul class="value-stack">
-        <li>
-          <span class="value-stack__check">&#10003;</span>
-          <div>
-            <p class="value-stack__label">Daily FUEL — In Your Inbox Every Morning</p>
-            <p class="value-stack__desc">Each session draws from 22 spiritual disciplines — structured, progressive, and varied so you never plateau. Most sessions complete in 15 minutes or less.</p>
-          </div>
-        </li>
-        <li>
-          <span class="value-stack__check">&#10003;</span>
-          <div>
-            <p class="value-stack__label">Monthly Training Focus with Deep-Dive Disciplines</p>
-            <p class="value-stack__desc">Every session is shaped by a monthly theme — with intentional focus on specific disciplines. Imagine a month built around fasting, or a quarterly retreat designed around solitude.</p>
-          </div>
-        </li>
-        <li>
-          <span class="value-stack__check">&#10003;</span>
-          <div>
-            <p class="value-stack__label">Featured Spiritual Skills in Every Session</p>
-            <p class="value-stack__desc">The nine spiritual skills are woven into your FUEL sessions — so you're always training toward the visible evidence of a life shaped by God.</p>
-          </div>
-        </li>
-        <li>
-          <span class="value-stack__check">&#10003;</span>
-          <div>
-            <p class="value-stack__label">Weekly Devotionals, Worship Playlists &amp; Coaching Tips</p>
-            <p class="value-stack__desc">Every week, a curated email with devotionals, worship playlists, and tips to help you get the most out of your time with God.</p>
-          </div>
-        </li>
-        <li>
-          <span class="value-stack__check">&#10003;</span>
-          <div>
-            <p class="value-stack__label">Access to Our Coaches</p>
-            <p class="value-stack__desc">Connect with our coaches through digital gatherings and in-person events. You'll get personal insights and real-world feedback on how to get the most out of your training.</p>
-          </div>
-        </li>
-      </ul>
-      <p class="final-cta__free">All of it. <span>Free.</span></p>
-      <div class="final-cta__actions">
-        <a href="#" class="btn btn--white" data-modal="signup" style="color: var(--mystic-red); border: 2px solid transparent; width: 100%; max-width: 360px; text-align: center;">Start Fueling</a>
-        <a href="https://thehopeproject.co" class="btn btn--outline-white" style="width: 100%; max-width: 360px; text-align: center;">Bring It to Your Gym</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <div class="footer__brand">
-          Fit for the Cross™
-          <span>Powered by <a href="https://hopeinatx.org" class="footer__org-link">The Hope Project</a></span>
-          <span class="footer__nonprofit">A free ministry of The Hope Project of Austin, a 501(c)(3) nonprofit</span>
-          <span class="footer__nonprofit">Contact: <a href="mailto:training@fitforthecross.com" class="footer__org-link">training@fitforthecross.com</a> · <a href="/privacy/" class="footer__org-link">Privacy</a></span>
-        </div>
-        <div class="footer__socials">
-          <!-- Instagram -->
-          <a href="https://instagram.com/thefitforthecross" class="footer__social" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          </a>
-          <!-- TikTok -->
-          <a href="https://tiktok.com/@fitforthecross" class="footer__social" target="_blank" rel="noopener" aria-label="TikTok">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg>
-          </a>
-          <!-- YouTube -->
-          <a href="https://youtube.com/@fitforthecross" class="footer__social" target="_blank" rel="noopener" aria-label="YouTube">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          </a>
-        </div>
-      </div>
-      <p class="footer__niv">Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>
-    </div>
-  </footer>
-
-
-  <script>
-  (function() {
-    const skills = [
-      {
-        name: 'Love',
-        points: [
-          { text: 'Love God first', verse: 'Love the Lord your God with all your heart… and love your neighbor as yourself.', ref: 'Matthew 22:37–39' },
-          { text: 'Put others\' needs above your own', verse: 'In humility value others above yourselves.', ref: 'Philippians 2:3' },
-          { text: 'Give when it costs', verse: 'Greater love has no one than this: to lay down one\'s life for one\'s friends.', ref: 'John 15:13' },
-        ]
-      },
-      {
-        name: 'Joy',
-        points: [
-          { text: 'Welcome the load', verse: 'Consider it pure joy… whenever you face trials of many kinds.', ref: 'James 1:2–3' },
-          { text: 'Give thanks in everything', verse: 'Give thanks in all circumstances.', ref: '1 Thessalonians 5:18' },
-          { text: 'Celebrate what God has done', verse: 'The LORD has done great things for us, and we are filled with joy.', ref: 'Psalm 126:3' },
-        ]
-      },
-      {
-        name: 'Peace',
-        points: [
-          { text: 'Remember God\'s with you', verse: 'Do not be afraid; do not be discouraged, for the LORD your God will be with you wherever you go.', ref: 'Joshua 1:9' },
-          { text: 'Stay calm', verse: 'Do not be anxious about anything… and the peace of God will guard your hearts and minds.', ref: 'Philippians 4:6–7' },
-          { text: 'Make peace', verse: 'Blessed are the peacemakers.', ref: 'Matthew 5:9' },
-        ]
-      },
-      {
-        name: 'Patience',
-        points: [
-          { text: 'Keeps in step with the Spirit', verse: 'Since we live by the Spirit, let us keep in step with the Spirit.', ref: 'Galatians 5:25' },
-          { text: 'Slow to become angry', verse: 'Everyone should be quick to listen, slow to speak and slow to become angry.', ref: 'James 1:19' },
-          { text: 'Endures adversity', verse: 'Though the righteous fall seven times, they rise again.', ref: 'Proverbs 24:16' },
-        ]
-      },
-      {
-        name: 'Kindness',
-        points: [
-          { text: 'Serves others willingly', verse: 'The greatest among you will be your servant.', ref: 'Matthew 23:11' },
-          { text: 'Speaks with grace and purpose', verse: 'Let your conversation be always full of grace, seasoned with salt, so that you may know how to answer everyone.', ref: 'Colossians 4:6' },
-          { text: 'Shows compassion', verse: 'Be kind and compassionate to one another.', ref: 'Ephesians 4:32' },
-        ]
-      },
-      {
-        name: 'Goodness',
-        points: [
-          { text: 'Does what is right', verse: 'Learn to do right; seek justice.', ref: 'Isaiah 1:17' },
-          { text: 'Produces good works', verse: 'Created in Christ Jesus to do good works.', ref: 'Ephesians 2:10' },
-          { text: 'Refuses compromise', verse: 'Hate what is evil; cling to what is good.', ref: 'Romans 12:9' },
-        ]
-      },
-      {
-        name: 'Faithfulness',
-        points: [
-          { text: 'Can be counted on', verse: 'Many claim to have unfailing love, but a faithful person who can find?', ref: 'Proverbs 20:6' },
-          { text: 'Honors God in the small things', verse: 'Whoever can be trusted with very little can also be trusted with much.', ref: 'Luke 16:10' },
-          { text: 'Finishes what they start', verse: 'Well done, good and faithful servant.', ref: 'Matthew 25:21' },
-        ]
-      },
-      {
-        name: 'Gentleness',
-        points: [
-          { text: 'Receives correction', verse: 'Whoever heeds life-giving correction will be at home among the wise.', ref: 'Proverbs 15:31' },
-          { text: 'Restores the fallen', verse: 'Restore that person gently.', ref: 'Galatians 6:1' },
-          { text: 'Makes others feel safe', verse: 'A bruised reed he will not break, a smoldering wick he will not snuff out.', ref: 'Isaiah 42:3' },
-        ]
-      },
-      {
-        name: 'Self-Control',
-        points: [
-          { text: 'Practices discipline', verse: 'I discipline my body and keep it under control.', ref: '1 Corinthians 9:27' },
-          { text: 'Controls their words', verse: 'Those who guard their mouths and their tongues keep themselves from calamity.', ref: 'Proverbs 21:23' },
-          { text: 'Takes thoughts captive', verse: 'We take captive every thought to make it obedient to Christ.', ref: '2 Corinthians 10:5' },
-        ]
-      },
-    ];
-
-    const track = document.getElementById('skills-track');
-    const dotsEl = document.getElementById('skills-dots');
-    const prev = document.getElementById('skills-prev');
-    const next = document.getElementById('skills-next');
-    let cur = 0; // current page index
-
-    skills.forEach(function(s) {
-      var card = document.createElement('div');
-      card.className = 'skill-card';
-      card.innerHTML =
-        '<p class="skill-card__eyebrow">Spiritual Skill</p>' +
-        '<p class="skill-card__name">' + s.name + '</p>' +
-        '<p class="skill-card__pop-label">Points of Performance</p>' +
-        s.points.map(function(p) {
-          return '<div class="skill-point">' +
-            '<p class="skill-point__text">' + p.text + '</p>' +
-            '<p class="skill-point__verse">' + p.verse + ' <span class="skill-point__ref">' + p.ref + '</span></p>' +
-            '</div>';
-        }).join('');
-      track.appendChild(card);
-    });
-
-    function getVisible() {
-      var w = window.innerWidth;
-      if (w <= 600) return 1;
-      if (w <= 900) return 2;
-      return 3;
-    }
-
-    function pageCount() {
-      return Math.ceil(skills.length / getVisible());
-    }
-
-    function buildDots() {
-      dotsEl.innerHTML = '';
-      var pages = pageCount();
-      for (var i = 0; i < pages; i++) {
-        var dot = document.createElement('button');
-        dot.className = 'skills-dot' + (i === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', 'Page ' + (i + 1));
-        (function(idx) { dot.addEventListener('click', function() { go(idx); }); })(i);
-        dotsEl.appendChild(dot);
-      }
-    }
-
-    function go(n) {
-      cur = Math.max(0, Math.min(n, pageCount() - 1));
-      var cardEl = track.children[0];
-      if (!cardEl) return;
-      var gap = 20; // 1.25rem in px
-      var perCard = cardEl.offsetWidth + gap;
-      var visible = getVisible();
-      track.style.transform = 'translateX(-' + (cur * visible * perCard) + 'px)';
-      document.querySelectorAll('.skills-dot').forEach(function(d, i) {
-        d.classList.toggle('active', i === cur);
-      });
-      prev.disabled = cur === 0;
-      next.disabled = cur === pageCount() - 1;
-    }
-
-    buildDots();
-    go(0);
-
-    var lastW = window.innerWidth;
-    window.addEventListener('resize', function() {
-      if (window.innerWidth === lastW) return;
-      lastW = window.innerWidth;
-      cur = 0;
-      buildDots();
-      go(0);
-    });
-
-    prev.addEventListener('click', function() { go(cur - 1); });
-    next.addEventListener('click', function() { go(cur + 1); });
-
-    var viewport = document.querySelector('.skills-viewport');
-    var tx = 0, ty = 0, swiping = false;
-    viewport.addEventListener('touchstart', function(e) {
-      tx = e.touches[0].clientX;
-      ty = e.touches[0].clientY;
-      swiping = false;
-    }, { passive: true });
-    viewport.addEventListener('touchmove', function(e) {
-      var dx = Math.abs(e.touches[0].clientX - tx);
-      var dy = Math.abs(e.touches[0].clientY - ty);
-      if (dx > dy && dx > 8) { swiping = true; e.preventDefault(); }
-    }, { passive: false });
-    viewport.addEventListener('touchend', function(e) {
-      if (!swiping) return;
-      var dx = e.changedTouches[0].clientX - tx;
-      if (Math.abs(dx) > 30) go(cur + (dx < 0 ? 1 : -1));
-      swiping = false;
-    });
-    viewport.addEventListener('touchcancel', function() { swiping = false; });
-  })();
-  </script>
-
-  <!-- Fuel lightbox -->
-  <!-- Signup Modal -->
-  <div class="signup-modal" id="signup-modal" role="dialog" aria-modal="true" aria-labelledby="signup-modal-headline">
-    <div class="signup-modal__box">
-      <button class="signup-modal__close" id="signup-modal-close" aria-label="Close">✕</button>
-      <div id="signup-modal-form-wrap">
-        <p class="signup-modal__kicker">Join Fit for the Cross</p>
-        <h2 class="signup-modal__headline" id="signup-modal-headline">Get Your First FUEL</h2>
-        <p class="signup-modal__sub">Your soul was made to be fed by God. DAILY FUEL delivers the ancient spiritual disciplines to your inbox every morning at 5AM.</p>
-        <iframe name="mc-hidden-frame" style="display:none;" aria-hidden="true"></iframe>
-        <form action="https://hopeinatx.us20.list-manage.com/subscribe/post?u=08c28cafddc184dc979b74298&amp;id=6951e60d22&amp;f_id=007b59eef0" method="post" id="signup-modal-form" target="mc-hidden-frame" novalidate>
-          <div class="signup-modal__row">
-            <div class="signup-modal__field">
-              <label for="mc-fname">First Name</label>
-              <input type="text" name="FNAME" id="mc-fname" autocomplete="given-name" required />
-            </div>
-            <div class="signup-modal__field">
-              <label for="mc-lname">Last Name</label>
-              <input type="text" name="LNAME" id="mc-lname" autocomplete="family-name" required />
-            </div>
-          </div>
-          <div class="signup-modal__field">
-            <label for="mc-email">Email Address</label>
-            <input type="email" name="EMAIL" id="mc-email" autocomplete="email" required />
-          </div>
-          <input type="hidden" name="tags" value="4217686,4217630,4217688,4217687" />
-          <input type="hidden" name="SOURCE" id="mc-source" value="" />
-          <!-- Mailchimp bot protection -->
-          <div style="position:absolute;left:-5000px;" aria-hidden="true">
-            <input type="text" name="b_08c28cafddc184dc979b74298_6951e60d22" tabindex="-1" value="" />
-          </div>
-          <button type="submit" class="signup-modal__submit">
-            <span class="signup-modal__submit-text">Send My First FUEL →</span>
-            <span class="signup-modal__submit-dots"><span></span><span></span><span></span></span>
-          </button>
-        </form>
-      </div>
-      <div class="signup-modal__success" id="signup-modal-success">
-        <div class="signup-modal__success-icon">✓</div>
-        <h3>You're In.</h3>
-        <p>Your first DAILY FUEL arrives tomorrow at 5AM. Welcome to Fit for the Cross.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="fuel-lightbox" id="fuel-lightbox" role="dialog" aria-modal="true">
-    <div class="fuel-lightbox__inner">
-      <button class="fuel-lightbox__close" id="fuel-lightbox-close" aria-label="Close">✕</button>
-      <img src="images/daily-fuel.png" alt="DAILY FUEL sample session" />
-    </div>
-  </div>
-
-  <script>
-    (function() {
-      var trigger = document.getElementById('fuel-preview-trigger');
-      var lightbox = document.getElementById('fuel-lightbox');
-      var close = document.getElementById('fuel-lightbox-close');
-      if (!trigger || !lightbox) return;
-      trigger.addEventListener('click', function(e) {
-        e.preventDefault();
-        lightbox.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-      });
-      function closeLightbox() {
-        lightbox.classList.remove('is-open');
-        document.body.style.overflow = '';
-      }
-      close.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', function(e) {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') closeLightbox();
-      });
-    })();
-  </script>
-
-  <script>
-    (function() {
-      var modal = document.getElementById('signup-modal');
-      var closeBtn = document.getElementById('signup-modal-close');
-      var form = document.getElementById('signup-modal-form');
-      var formWrap = document.getElementById('signup-modal-form-wrap');
-      var success = document.getElementById('signup-modal-success');
-
-      function openModal() {
-        modal.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-        var first = document.getElementById('mc-fname');
-        if (first) setTimeout(function() { first.focus(); }, 50);
-      }
-
-      function closeModal() {
-        modal.classList.remove('is-open');
-        document.body.style.overflow = '';
-      }
-
-      // Wire all CTA buttons with data-modal="signup"
-      document.querySelectorAll('[data-modal="signup"]').forEach(function(btn) {
-        btn.addEventListener('click', function(e) {
-          e.preventDefault();
-          openModal();
-        });
-      });
-
-      // Record where this visitor came from (first touch) and send it to Mailchimp's SOURCE field
-      (function () {
-        var field = document.getElementById('mc-source');
-        if (!field) return;
-        var p = new URLSearchParams(location.search), src = '';
-        if (p.get('utm_source')) {
-          src = [p.get('utm_source'), p.get('utm_medium'), p.get('utm_campaign')].filter(Boolean).join(' / ');
-        } else if (p.has('gclid') || p.has('gbraid') || p.has('wbraid')) {
-          src = 'google / cpc';
-        } else if (document.referrer) {
-          try {
-            var host = new URL(document.referrer).hostname.replace(/^www\./, '');
-            if (host && host !== location.hostname.replace(/^www\./, '')) src = host + ' / referral';
-          } catch (e) {}
-        }
-        var saved = '';
-        try { saved = localStorage.getItem('fftc_source') || ''; } catch (e) {}
-        if (!saved && src) { try { localStorage.setItem('fftc_source', src); } catch (e) {} }
-        field.value = (saved || src || 'direct').slice(0, 250);
-        // Mailchimp's form endpoint only reliably saves extra fields passed on the form action URL,
-        // so mirror SOURCE there too (per Mailchimp's "track signup location" method)
-        var srcForm = document.getElementById('signup-modal-form');
-        if (srcForm) {
-          var act = srcForm.getAttribute('action').replace(/&SOURCE=[^&]*/, '');
-          srcForm.setAttribute('action', act + '&SOURCE=' + encodeURIComponent(field.value));
-        }
-      })();
-
-      // Open signup modal via ?join query param (Instagram-safe) or #join hash
-      if (new URLSearchParams(location.search).has('join') || location.hash === '#join') {
-        openModal();
-      }
-
-      closeBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', function(e) {
-        if (e.target === modal) closeModal();
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
-      });
-
-      // Submit via hidden iframe so tags pass through correctly
-      var frame = document.querySelector('iframe[name="mc-hidden-frame"]');
-      frame.addEventListener('load', function() {
-        if (!form.dataset.submitted) return;
-        if (typeof gtag === 'function') {
-          gtag('event', 'sign_up', { method: 'daily_fuel_modal' });
-          // Google Ads conversion: DAILY FUEL Signup
-          gtag('event', 'conversion', { 'send_to': 'AW-16954441745/ueitCMiawLEdEJGAwZQ_' });
-        }
-        formWrap.style.display = 'none';
-        success.style.display = 'block';
-      });
-
-      form.addEventListener('submit', function(e) {
-        var fname = document.getElementById('mc-fname').value.trim();
-        var email = document.getElementById('mc-email').value.trim();
-        if (!fname || !email) {
-          e.preventDefault();
-          document.getElementById('mc-fname').focus();
-          return;
-        }
-        form.dataset.submitted = 'true';
-        var submitBtn = form.querySelector('.signup-modal__submit');
-        submitBtn.classList.add('is-sending');
-        submitBtn.disabled = true;
-      });
-    })();
-  </script>
-
-</body>
-</html>
+<footer><div class="wrap">
+ <img src="/home-preview/wm.png?v=oscar2" alt="Fit for the Cross">
+ Fit for the Cross™ · Powered by The Hope Project<br>
+ A free ministry of The Hope Project of Austin, <span style="white-space:nowrap">a 501(c)(3) nonprofit</span><br>
+ Contact: <a href="mailto:training@fitforthecross.com">training@fitforthecross.com</a> · <a href="/privacy/">Privacy</a>
+ <div class="soc"><a href="https://instagram.com/thefitforthecross" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a><a href="https://tiktok.com/@fitforthecross" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.77-.39 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 107.13 6.29V8.69a8.19 8.19 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg></a><a href="https://youtube.com/@fitforthecross" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3 3 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3 3 0 00.5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3 3 0 002.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3 3 0 002.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61595523733564" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"></path></svg></a></div><br>
+ <p class="niv">Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>
+</div></footer>
+<div class="stk" id="stk" aria-hidden="true" inert><div class="s1"><a class="btn" href="/start/" data-pos="sticky" tabindex="-1"><span class="pl"></span>Try a fuel session</a><p class="free"><b>Free.</b> <span>No sign-up needed to try&nbsp;it.</span></p></div><div class="s2"><div class="r2"><a class="btn su" href="#signup" data-bar="signup" tabindex="-1">Sign up for DAILY&nbsp;FUEL</a><button class="kw" type="button" data-bar="keep" tabindex="-1"><span class="pl"></span>Keep watching</button></div><p class="free"><b>Free.</b> <span>One email each morning.</span></p></div></div>
+<script>{const m=document.getElementById('mpv');if(m&&'IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){m.classList.add('go');o.disconnect()}},{threshold:.6});o.observe(m)}else if(m)m.classList.add('go')}{const q=new URLSearchParams(location.search).get('hero');if(window.matchMedia('(min-width:1100px)').matches)document.body.classList.add('hp');}{const b=document.getElementById('sbar'),h=document.querySelector('.hero');if(b&&h&&'IntersectionObserver' in window){new IntersectionObserver(e=>b.classList.toggle('on',!e[0].isIntersecting),{threshold:0}).observe(h)}}</script>
+<script>
+/* GA4: which "Try a fuel session" was used (by position). No personal data. */
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-pos]');if(!a||typeof gtag!=='function')return;var p={position:a.dataset.pos};
+ /* the bottom bar: which section was in the middle of the screen (anonymous) */
+ if(a.dataset.pos==='sticky'){var m=innerHeight/2,S=[['.hiw','how_it_works'],['.coach','coach'],['.why','why'],['.what','what_you_get'],['.fold','go_deeper']];for(var i=0;i<S.length;i++){var el=document.querySelector(S[i][0]);if(el){var r=el.getBoundingClientRect();if(r.top<=m&&r.bottom>m){p.section=S[i][1];break}}}}
+ gtag('event','try_session',p);},true);
+</script>
+<script>
+/* Phones + tablets: the bottom "Try a fuel session" bar. Shows once the hero button has scrolled off the top and STAYS UP
+   (Trey's try, Dec 14); hides from the close down, while a field has focus (keyboard), and while the session is open.
+   KEEP=0 brings back the old rule (also hide while another Try button is on screen). */
+(function(){
+ /* Coach + Why photos (all screens): load as they come near the screen (checked on every scroll) */
+ var lz=[].slice.call(document.querySelectorAll('.coach .ph,.why .wbg'));
+ function near(){lz=lz.filter(function(e){if(e.getBoundingClientRect().top<innerHeight+800){e.classList.add('in');return false}return true})}
+ near();addEventListener('scroll',near,{passive:true});addEventListener('resize',near);
+})();
+(function(){if(!document.body.classList.contains('mo'))return;
+ var bar=document.getElementById('stk'),hb=document.querySelector('.hiw'),cl=document.getElementById('signup');if(!bar||!hb||!cl)return;
+ var KEEP=1,others=KEEP?[]:[].slice.call(document.querySelectorAll('a[href^="/start/"]')).filter(function(a){return !bar.contains(a)});
+ var foc=false,ft=0,vh0=window.visualViewport?visualViewport.height:innerHeight,on=false,q=0;
+ function vis(e){var r=e.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight}
+ var LT=['.hiw','.what','.fold'].map(function(q){return document.querySelector(q)}).filter(Boolean),tc=document.querySelector('meta[name=theme-color]'),tone='';
+ function setTone(){var y=innerHeight-50,lt=LT.some(function(e){var r=e.getBoundingClientRect();return r.top<=y&&r.bottom>y}),t=on&&lt?'lt':'dk';if(t!==tone){tone=t;bar.classList.toggle('lt',lt);if(tc)tc.setAttribute('content',t==='lt'?'#f1efe6':'#141211')}}
+ var after=false,joined=false,sent=false;
+ function mode(){var a=!!(window.FFTCOne&&FFTCOne.tried());joined=joined||!!(window.FFTCOne&&FFTCOne.signed());if(a!==after){after=a;bar.classList.toggle('after',a)}}
+ document.addEventListener('fftc:tried',function(){mode();sch()});document.addEventListener('fftc:joined',function(){joined=true;sch()});
+ bar.addEventListener('click',function(e){var b=e.target.closest('[data-bar]');if(!b||!window.FFTCOne)return;e.preventDefault();if(b.dataset.bar==='signup')FFTCOne.form('bar');else FFTCOne.resume()});
+ function upd(){q=0;var H=innerHeight,show=!joined&&(after||hb.getBoundingClientRect().top<H*.9)&&cl.getBoundingClientRect().top>H&&!foc&&!document.body.classList.contains('one-on')&&!others.some(vis);
+  if(window.visualViewport&&vh0-visualViewport.height>150)show=false;
+  if(show!==on){on=show;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.inert=!on;[].forEach.call(bar.querySelectorAll('a,button'),function(x){x.tabIndex=on?0:-1})}
+  if(on&&after&&!sent){sent=true;if(typeof gtag==='function')gtag('event','bar_state',{state:'after_try'})}}
+ function sch(){mode();upd();setTone()}
+ addEventListener('scroll',sch,{passive:true});addEventListener('resize',sch);if(window.visualViewport)visualViewport.addEventListener('resize',sch);
+ document.addEventListener('focusin',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){clearTimeout(ft);foc=true;sch()}});
+ document.addEventListener('focusout',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){clearTimeout(ft);ft=setTimeout(function(){foc=false;sch()},300)}});
+ new MutationObserver(sch).observe(document.body,{attributes:true,attributeFilter:['class']});
+ /* with the keyboard up, keep the field and its button in view */
+ document.addEventListener('focusin',function(e){if(e.target.type==='email'||e.target.name==='fname'){setTimeout(function(){var f=e.target.closest('form');if(f&&document.activeElement===e.target&&f.scrollIntoView)f.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},350)}});
+ upd();setTone();addEventListener('load',sch);
+})();
+</script>
+<script src="/daily-fuel/one/signup.js?v=47939d62c9"></script>
+<script src="/daily-fuel/one/one.js?v=995e9431dc" data-mode="home" data-live="1" data-inline="#hsc" data-id="011cccdaa89f407040cfa78d9854198b" data-dur="766.5"></script>
+<script>
+/* Sign-up, one field everywhere (Dec 14): hero, slim bar, bottom. signup.js handles Mailchimp, the name step and GA4 (sign_up / name_given by method; no personal data). */
+/* Dec 22: on computers (body.hp, 1100+) the three-step look Trey approved (signup.js v2): hero in place, the bar opens a panel, the bottom form stacked. Phones unchanged. */
+var V2=document.body.classList.contains('hp');document.getElementById('f').classList.add('m-or');
+FFTCSignup.mount(document.getElementById('hf'),{method:'home_hero',err:document.getElementById('hfm'),v2:V2?'hero':''});
+FFTCSignup.mount(document.getElementById('bf'),{method:'home_bar',v2:V2?'panel':''});
+FFTCSignup.mount(document.getElementById('f'),{method:'home_bottom',err:document.getElementById('ferr'),vmsg:document.getElementById('fvm'),v2:V2?'stack':'phone',onstage:function(st,nx,fn){if(st!=='done')return;document.getElementById('done').classList.add('on');
+ /* computers: the close's welcome as the mock (League Spartan, name in orange, double rule) */
+ if(document.body.classList.contains('hp')&&!V2){var e=document.createElement('em');e.textContent=fn?fn+'.':'DAILY\u00a0FUEL.';nx.innerHTML='<div class="cw">'+(fn?'Welcome, ':'Welcome to ')+'</div><div class="dr"></div><p class="nx-m">Look for Coach Trey in your inbox tomorrow morning.</p>';nx.firstChild.appendChild(e)}}});
+/* GA4: each "Go deeper" row opened, once per row per page view. Anonymous. */
+document.querySelectorAll('.fold details').forEach(function(d,i){var s=0;d.addEventListener('toggle',function(){if(d.open&&!s){s=1;if(typeof gtag==='function')gtag('event','go_deeper_open',{row:i+1})}})});
+</script>
+</body></html>
