@@ -315,13 +315,12 @@
   /* ---------- the form: LIVE (data-live="1" + signup.js) posts to Mailchimp, method first_session; otherwise a prototype that sends nothing ---------- */
   const LIVE = ME.dataset.live === '1' && window.FFTCSignup;
   var MF = { method: 'first_session', err: $('.err') };
-  // touch screens: once the keyboard closes, put the player back at the top so the whole screen shows, X included
+  // touch screens: when the name or welcome screen appears, put the player back at the top so the whole screen shows, X included
   const TOUCH = matchMedia('(pointer:coarse)').matches;
   function settle() {
     const a = document.activeElement; if (a && a.blur && O.contains(a) && a.tagName === 'INPUT') a.blur();
     setTimeout(() => { O.querySelectorAll('.lay').forEach(l => { l.scrollTop = 0; }); const y = scrollY; scrollTo(0, y + 1); scrollTo(0, y); }, 120);
   }
-  if (TOUCH) O.addEventListener('focusout', e => { if (e.target.tagName === 'INPUT') setTimeout(() => { if (!O.contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') settle(); }, 60); });
   if (LIVE) { const p = $('.proto'); if (p) p.remove(); }
   // after the email: name step, then welcome (SOCIAL MEDIA 12:05 words). Follows a sign-up from any form on the page.
   const WA = '<button class="wa" data-a="again">Watch again</button>';
@@ -345,6 +344,11 @@
       };
       nf.addEventListener('submit', e => { e.preventDefault(); go(e.target.fname.value); });
       DONE.querySelector('.sk').addEventListener('click', () => go(''));
+      // touch screens (Trey's iPhone, Dec 23): the keyboard closing on the first tap could swallow it, so Continue and Skip answer when the finger lifts
+      if (TOUCH) {
+        nf.querySelector('button').addEventListener('touchend', e => { e.preventDefault(); go(nf.fname.value); });
+        DONE.querySelector('.sk').addEventListener('touchend', e => { e.preventDefault(); go(''); });
+      }
     } else {
       const lg = fname && fname.length > 12 ? ' class="l2"' : fname && fname.length > 7 ? ' class="l1"' : ''; // long names: a step smaller so the screen still fits
       DONE.innerHTML = '<div class="hd"><h2' + lg + '>' + (fname ? 'We\u2019re so excited you\u2019re here, <em>' + esc(fname) + '.</em>' : 'We\u2019re so excited you\u2019re <em>here.</em>') + '</h2>' +
