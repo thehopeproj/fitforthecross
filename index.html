@@ -979,6 +979,5 @@ document.querySelectorAll('.fold details').forEach(function(d,i){var s=0;d.addEv
 (function(){var d=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit'}).format(new Date()).slice(0,7);
 var T={'2026-12':'/wallpapers/2026-12/arena-thumb.jpg','2027-01':'/wallpapers/2027-01/photo-thumb.jpg'},k=Object.keys(T).filter(function(m){return m<=d}).pop()||'2026-12';
 document.querySelectorAll('.wpc').forEach(function(a){a.querySelector('img').src=T[k];a.addEventListener('click',function(){if(typeof gtag==='function')gtag('event','wallpaper_click',{method:a.dataset.wp,transport_type:'beacon'})})});
-document.addEventListener('fftc:joined',function(){document.body.classList.add('fj')});
 document.addEventListener('fftc:named',function(){document.body.classList.add('fj','fn')});})();</script>
 </body></html>
