@@ -44,14 +44,34 @@
   .nf p{margin-top:1rem;color:var(--ink-light)}
   .nf .go{display:inline-block;margin-top:2rem;padding:1rem 1.6rem;border-radius:12px;background:var(--red);color:#fff;font-family:var(--head);font-weight:800;text-transform:uppercase;letter-spacing:.08em;text-decoration:none}
 </style>
-</head>
-<body>
-<main class="nf">
-<h1>Page not found.</h1>
-<p><a href="/">Go to the home page</a></p>
-<a class="go" href="/start/">Try a fuel session</a>
-</main>
-
+<style>
+@font-face{font-family:LS;src:url(/daily-fuel/guided/ls-800.ttf);font-weight:800}
+@font-face{font-family:Body;src:url(/daily-fuel/guided/nh-500.otf);font-weight:500}
+@font-face{font-family:Body;src:url(/daily-fuel/guided/nh-700.otf);font-weight:700}
+body{margin:0;background:#141211}
+main.x404{max-width:none!important;margin:0!important;padding:0!important;text-align:left!important}.x404{position:relative;width:100%;min-height:100vh;background:#141211;color:#F1EFE6;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.x404 .bg{position:absolute;inset:0;background:url(/home-preview/hero-arena.jpg) center 35%/cover;opacity:.55;z-index:-2}
+.x404 .gr{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,18,17,.95) 0%,rgba(20,18,17,.85) 45%,rgba(20,18,17,.45) 100%),linear-gradient(180deg,rgba(20,18,17,.4),rgba(20,18,17,0) 30%,rgba(20,18,17,0) 70%,#141211)}
+.x404 header{padding:32px 80px}.x404 header img{height:34px;display:block}
+.x404 .in{margin:auto 0;padding:0 80px 80px;max-width:1280px;box-sizing:border-box;width:100%;margin-left:max(0px,calc((100vw - 1280px)/2))}
+.x404 .eb{font:700 13px Body;letter-spacing:.22em;text-transform:uppercase;color:#FF5300}
+.x404 h1{font:800 clamp(56px,7vw,104px)/.92 LS;text-transform:uppercase;margin:0;max-width:12ch;text-wrap:balance}
+.x404 h1 em{font-style:normal;color:#FF5300}
+.x404 p{font:500 22px/1.45 Body;color:#E6E3D9;margin:24px 0 0;max-width:34ch}
+.x404 .cta{display:flex;gap:16px;margin-top:48px;flex-wrap:wrap}
+.x404 .cta a{display:inline-flex;align-items:center;justify-content:center;gap:14px;height:64px;padding:0 32px;border-radius:14px;font:700 16px Body;letter-spacing:1.4px;text-transform:uppercase;text-decoration:none;white-space:nowrap;box-sizing:border-box}
+.x404 .cta .p{background:#FF5300;color:#141211;box-shadow:0 10px 30px rgba(255,83,0,.28)}
+.x404 .cta .p i{width:0;height:0;border-left:12px solid #141211;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.x404 .cta .s{background:#F1EFE6;color:#141211}
+.x404 .fr{font:500 15px Body;color:rgba(241,239,230,.72);margin-top:16px}.x404 .fr b{color:#F1EFE6}
+@media (max-width:700px){.x404 header{padding:20px}.x404 header img{height:28px}.x404 .in{padding:0 20px 48px}.x404 h1{font-size:44px}.x404 p{font-size:18px;margin-top:16px}.x404 .cta{flex-direction:column;gap:12px;margin-top:32px}.x404 .cta a{width:100%;height:56px;font-size:15px}}
+</style></head>
+<body><main class="x404"><div class="bg"></div><div class="gr"></div>
+<header><img src="/home-preview/wm.png?v=oscar2" alt="Fit for the Cross"></header>
+<div class="in"><h1>Looks&nbsp;like this page took&nbsp;a rest&nbsp;<em>day.</em></h1>
+<p>Sorry, we couldn&rsquo;t find that page.</p>
+<div class="cta"><a class="p" href="/start/"><i></i>Try a fuel session</a><a class="s" href="/">Go to the home page</a></div>
+<p class="fr"><b>Free.</b> No sign-up needed to try&nbsp;it.</p></div></main>
 <div class="sf" role="contentinfo"><div class="sfw">
  <img src="/home-preview/wm.png?v=oscar2" alt="Fit for the Cross">
  Fit for the Cross™ · Powered by The Hope Project<br>
@@ -60,5 +80,4 @@
  <div class="soc"><a href="https://instagram.com/thefitforthecross" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a><a href="https://tiktok.com/@fitforthecross" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.77-.39 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 107.13 6.29V8.69a8.19 8.19 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg></a><a href="https://youtube.com/@fitforthecross" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3 3 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3 3 0 00.5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3 3 0 002.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3 3 0 002.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61595523733564" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"></path></svg></a></div><br>
  <p class="niv">Scripture quotations taken from The Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.</p>
 </div></div>
-</body>
-</html>
+</body></html>
