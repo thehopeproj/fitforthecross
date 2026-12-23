@@ -94,7 +94,7 @@ window.FFTCSignup = (() => {
   document.head.appendChild(css);
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MSG = 'Look for Coach Trey in your inbox tomorrow morning.';
-  /* Dec 22 home sign-up (Trey 3:52 PM; SOCIAL MEDIA 3:53 designs): mount(form, {v2:'hero'|'stack'|'panel'}).
+  /* Dec 22 home sign-up (Trey 3:52 PM; SOCIAL MEDIA 3:53 designs): mount(form, {v2:'hero'|'stack'|'panel'|'phone'}).
      1 sending: the button fills with orange while the request is out. 2 "You're in." + first name. 3 the welcome.
      'panel' (the top bar): the bar keeps its email box; steps 2 and 3 open in a panel under the bar,
      the welcome stays PANEL_MS, then the panel slides up and the bar tucks away. Pages without v2 are unchanged. */
@@ -130,6 +130,12 @@ window.FFTCSignup = (() => {
     '.m-stack .m-eye{font-size:40px}.m-stack .m-f{display:block;width:100%;height:auto;border:0;border-radius:0;overflow:visible;background:none}',
     '.m-stack .m-f input{display:block;width:100%;height:64px;border:1.5px solid rgba(241,239,230,.85);border-radius:14px;background:rgba(241,239,230,.07)}',
     '.m-stack .m-f button{display:block;width:100%;height:64px;margin-top:12px;border-radius:14px}.m-stack .m-skip{width:100%}',
+    /* phones (body.mo), the bottom form (SOCIAL MEDIA 4:28 PM, Trey 4:27): stacked, phone sizes, Skip left-aligned */
+    '.m-ph .m-eye{font-size:34px}.m-ph .m-q{margin-top:16px}',
+    '.m-ph .m-f input{height:var(--ctl,56px);padding:0 16px;font-size:16px}',
+    '.m-ph .m-f button{height:var(--ctl,56px);font:700 16px Body;letter-spacing:1.2px}',
+    '.m-ph .m-skip{width:auto;margin-top:0;padding:13px 0;text-align:left;font-size:16px;line-height:18px}',
+    '.m-ph .m-done{font-size:26px}.m-ph .m-ck{font-size:17px}',
     /* the top-bar panel */
     '.m-pan{position:absolute;left:0;right:0;z-index:2;padding:28px 32px 32px;background:#141211;border:1px solid rgba(241,239,230,.1);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 24px 48px rgba(0,0,0,.45);overflow:hidden;transform-origin:top;animation:mDown .25s ease both}',
     '.m-pan.m-up{animation:mUp .25s ease both}@keyframes mDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}@keyframes mUp{to{opacity:0;transform:translateY(-12px)}}',
@@ -165,7 +171,7 @@ window.FFTCSignup = (() => {
       '<p class="m-q">What\u2019s your first name?</p>' +
       '<form class="m-f" novalidate><input name="fname" placeholder="First name" aria-label="First name" autocomplete="given-name" maxlength="40"><button type="submit">Continue</button></form>' +
       '<button type="button" class="m-skip">Skip for now</button>';
-    return '<p class="m-done">We\u2019re so excited you\u2019re here' + (fname ? ', <b>' + esc(fname) + '.</b>' : '.') + '</p>' +
+    return '<p class="m-done">We\u2019re so excited you\u2019re here' + (fname ? (box && box.v2 === 'phone' ? ',\u00a0<b>' : ', <b>') + esc(fname) + '.</b>' : '.') + '</p>' +
       '<p class="m-ck"><i class="m-c">' + CK + '</i><span>A welcome from Coach Trey is on its way to your inbox.</span></p>' +
       '<p class="m-ck"><i class="m-c">' + CK + '</i><span>Your first DAILY\u00a0FUEL arrives tomorrow morning.</span></p>';
   }
@@ -194,7 +200,7 @@ window.FFTCSignup = (() => {
     box.form.hidden = true; if (box.err) box.err.hidden = true; if (box.vm) box.vm.hidden = true;
     let nx = box.nx;
     if (!nx) { nx = box.nx = document.createElement('div'); box.form.after(nx); }
-    nx.className = 'nx m-x m-in' + (box.v2 === 'stack' ? ' m-stack' : '');
+    nx.className = 'nx m-x m-in' + (box.v2 === 'stack' ? ' m-stack' : box.v2 === 'phone' ? ' m-stack m-ph' : '');
     nx.dataset.stage = stage;
     if (box.bw) nx.style.setProperty('--bw', box.bw + 'px');
     nx.innerHTML = v2html(stage, fname, box); wire(nx);
