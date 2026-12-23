@@ -141,3 +141,6 @@
 .o1 .lay.e2 h2+.ln{margin-top:calc(6*var(--u))}
 .o1 .lay.e2 .ln .ck{width:calc(6.5*var(--u));height:calc(6.5*var(--u));margin-top:.05em}
 .o1 .lay.e2 h2.l1{font-size:calc(9*var(--u))}.o1 .lay.e2 h2.l2{font-size:calc(7.5*var(--u))}
+/* Dec 23 (SOCIAL MEDIA 6:49 AM, Trey 6:48): room between the photo and the text. Photo min(44cqh, 100cqh - 124u); text starts 8u below it */
+.o1 .lay.e2{--ph:min(44cqh,calc(100cqh - 124*var(--u)));padding-top:calc(var(--ph) + 8*var(--u))}
+.o1 .lay.e2::before{height:var(--ph)}
