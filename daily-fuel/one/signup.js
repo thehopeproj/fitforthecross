@@ -50,7 +50,7 @@ window.FFTCSignup = (() => {
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ step: 'email', email, method, source: source() }) });
       const d = await r.json().catch(() => ({}));
-      if (d.ok && d.t) { st.t = d.t; res = 'ok'; } else if (d.error === 'email') res = 'bad';
+      if (d.ok && d.t) { st.t = d.t; res = 'ok'; } else if (d.error === 'email') res = 'bad'; else if (d.why) console.warn('FFTC sign-up refused:', d.why);
     } catch (e) {}
     if (res === 'fail' && await jsonp(email)) res = 'ok'; // site function unreachable: still sign them up
     if (res === 'ok') {

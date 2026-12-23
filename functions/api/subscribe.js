@@ -98,14 +98,14 @@ async function stepEmail(req, key, body) {
     });
     if (!r.ok) {
       const e = await r.json().catch(() => ({}));
-      return out(req, { ok: false, error: /fake|invalid/i.test(e.detail || '') ? 'email' : 'mc' }, 400);
+      return out(req, { ok: false, error: /fake|invalid/i.test(e.detail || '') ? 'email' : 'mc', why: cleanText(e.title, 80) }, 400); // why: Mailchimp's short error title (no address), for debugging
     }
     isNew = true;
   } else if (g.ok) {
     const { status } = await g.json();
     // someone who left the list comes back only by confirming by email (Mailchimp's rule); everyone else is already in
     if (status === 'unsubscribed' || status === 'cleaned') await mc(key, `/lists/${LIST_ID}/members/${hash}`, 'PATCH', { status: 'pending' });
-  } else return out(req, { ok: false, error: 'mc' }, 502);
+  } else return out(req, { ok: false, error: 'mc', why: 'lookup ' + g.status }, 502);
   // the three FUEL tags now (so nobody misses tomorrow's email); the welcome tag waits for the name step
   const w = await welcomeTagId(key);
   const dfNew = isNew && centralDate() < DF_NEW_UNTIL;
