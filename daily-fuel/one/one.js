@@ -343,7 +343,7 @@
       DONE.innerHTML = '<div class="hd"><h2' + lg + '>' + (fname ? 'We\u2019re so excited you\u2019re here, <em>' + esc(fname) + '.</em>' : 'We\u2019re so excited you\u2019re <em>here.</em>') + '</h2>' +
         '<p class="ln"><i class="ck">' + CK + '</i><span>A welcome from Coach Trey is on its way to your inbox.</span></p>' +
         '<p class="ln"><i class="ck">' + CK + '</i><span>Your first DAILY\u00a0FUEL arrives tomorrow morning.</span></p></div>' +
-        '<div class="bt"><a class="btn cr" href="' + WP.href + '">' + WP.label + '</a>' + WA + '</div>';
+        '<div class="bt"><a class="btn cr" href="' + WP.href + '">' + WP.label + '</a>' + '<button class="wa" data-a="done">Close this window</button>' + '</div>'; // Trey, Dec 23 7:00 AM: the welcome's way out
       DONE.querySelector('a.btn').addEventListener('click', () => { if (typeof gtag === 'function') gtag('event', 'wallpaper_click', { method: 'first_session', transport_type: 'beacon' }); });
     }
     if (atForm) { FORM.classList.remove('on'); DONE.classList.add('on'); }

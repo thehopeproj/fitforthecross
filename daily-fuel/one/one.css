@@ -16,7 +16,6 @@
 .o1 .x{position:absolute;right:calc(env(safe-area-inset-right) + 16px);top:calc(env(safe-area-inset-top) + 16px);width:46px;height:46px;border-radius:50%;background:rgba(20,18,17,.42);display:grid;place-items:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:8}
 .o1 .x svg{width:20px;height:20px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round}
 .o1.form .x{left:auto;right:16px}
-.o1.signed .x{display:none} /* screen 4 has only Done */
 /* captions (GUIDED style) */
 .o1 .cap{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 30px);z-index:4;display:flex;justify-content:center;padding:0 28px;pointer-events:none;opacity:0;transition:opacity .25s,transform .3s}
 .o1 .cap.on{opacity:1}
@@ -144,3 +143,5 @@
 /* Dec 23 (SOCIAL MEDIA 6:49 AM, Trey 6:48): room between the photo and the text. Photo min(44cqh, 100cqh - 124u); text starts 8u below it */
 .o1 .lay.e2{--ph:min(44cqh,calc(100cqh - 124*var(--u)));padding-top:calc(var(--ph) + 8*var(--u))}
 .o1 .lay.e2::before{height:var(--ph)}
+/* Dec 23 (Trey 7:00 AM, APP ROADMAP 7:03): the X shows on every end screen, clear over the photo */
+.o1.form .x{background:rgba(13,12,12,.55)}
