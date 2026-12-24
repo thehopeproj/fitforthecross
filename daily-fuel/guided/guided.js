@@ -501,9 +501,10 @@ function finishVideo(why) {
   draw();
   const here = n;
   clearTimeout(autoT);
-  autoT = setTimeout(() => { if (n === here) go(n + 1, 'auto'); }, 0);
+  // Hold the last frame 1.5 s before moving on, so the last word ("amen") always plays out (Dec 24: an iPhone on its speaker cut it off).
+  autoT = setTimeout(() => { if (n === here) go(n + 1, 'auto'); }, 1500);
 }
-V.addEventListener('ended', finishVideo);
+V.addEventListener('ended', () => finishVideo('ended'));
 
 /* ---------- captions: our own layer from .vtt files (ON by default, off in the menu) ---------- */
 // Files live at daily-fuel/captions/YYYY-MM/DD-warmup.vtt (copied in by build_guided_pages.py).
