@@ -501,8 +501,8 @@ function finishVideo(why) {
   draw();
   const here = n;
   clearTimeout(autoT);
-  // Hold the last frame 1.5 s before moving on, so the last word ("amen") always plays out (Dec 24: an iPhone on its speaker cut it off).
-  autoT = setTimeout(() => { if (n === here) go(n + 1, 'auto'); }, 1500);
+  // Hold the last frame 0.5 s before moving on, so the last word ("amen") always plays out (Dec 24: an iPhone on its speaker cut it off).
+  autoT = setTimeout(() => { if (n === here) go(n + 1, 'auto'); }, 500);
 }
 V.addEventListener('ended', () => finishVideo('ended'));
 
