@@ -38,3 +38,6 @@
 
 /daily-fuel/2027-01/*
   X-Robots-Tag: noindex
+
+/reels/*
+  X-Robots-Tag: noindex
