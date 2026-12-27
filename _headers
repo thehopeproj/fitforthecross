@@ -41,3 +41,6 @@
 
 /reels/*
   X-Robots-Tag: noindex
+
+/stories/*
+  X-Robots-Tag: noindex
