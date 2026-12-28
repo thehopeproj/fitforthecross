@@ -175,3 +175,14 @@ h1,h2,h3,.title,.tag,.verse p,.sign h2,.mdone h3{text-wrap:balance}
 
 .step .plabel{margin-top:16px;font-weight:700;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--red);text-wrap:balance}
 .step .plabel + .pass{margin-top:8px}
+/* Dec 28: the home page's sign-up steps (signup.js v2) on this page. Page fonts; the modal is light, the desktop panel dark. */
+.sform[hidden]{display:none}
+:is(.sign,.modal) .m-x :is(.m-q,.m-f input,.m-f button,.m-skip,.m-done,.m-ck){font-family:NH,"Helvetica Neue",Helvetica,Arial,sans-serif}
+:is(.sign,.modal) .m-x .m-eye{font-family:LS,NH,sans-serif}
+.ferr{margin-top:10px;font-weight:700;font-size:15px;line-height:1.35;color:var(--red)}.ferr[hidden]{display:none}
+.modal .m-x .m-eye,.modal .m-x .m-q,.modal .m-x .m-done,.modal .m-x .m-ck{color:var(--ink)}
+.modal .m-x .m-f input{border:1.5px solid rgba(41,39,39,.35);background:#fff;color:var(--ink)}
+.modal .m-x .m-f input::placeholder{color:rgba(41,39,39,.5)}
+.modal .m-x .m-skip{color:var(--muted)}.modal .m-x .m-skip:hover{color:var(--ink)}
+.m-send .cta{background:#B83A00}
+.sign .nx{margin-top:20px}.mbox2 .nx{margin-top:16px}

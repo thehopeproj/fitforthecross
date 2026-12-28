@@ -144,6 +144,14 @@
   .signup-modal__success h3{font-family:var(--head);font-weight:900;font-size:1.75rem;text-transform:uppercase;color:var(--ink);margin-bottom:.5rem}
   .signup-modal__success p{font-family:var(--body);font-size:.95rem;color:var(--mid);line-height:1.5}
   @media(max-width:480px){.signup-modal__box{padding:2.5rem 1.5rem}.signup-modal__row{grid-template-columns:1fr;gap:0}}
+  /* Dec 28: the home page's sign-up steps (signup.js v2) in this light modal */
+  .signup-modal .m-x .m-q,.signup-modal .m-x .m-f input,.signup-modal .m-x .m-f button,.signup-modal .m-x .m-skip,.signup-modal .m-x .m-done,.signup-modal .m-x .m-ck{font-family:inherit}
+  .signup-modal .m-x .m-eye{font-family:var(--head)}
+  .signup-modal .m-x .m-eye,.signup-modal .m-x .m-q,.signup-modal .m-x .m-done,.signup-modal .m-x .m-ck{color:var(--ink)}
+  .signup-modal .m-x .m-f input{border:1.5px solid rgba(41,39,39,.35);background:#fff;color:var(--ink)}
+  .signup-modal .m-x .m-f input::placeholder{color:rgba(41,39,39,.5)}
+  .signup-modal .m-x .m-skip{color:rgba(41,39,39,.65)}
+  .ferr{margin-top:10px;font-weight:700;font-size:15px;line-height:1.35;color:#FF5300}.ferr[hidden]{display:none}
 </style>
 <link rel="stylesheet" href="/site-footer.css?v=0a18cf2780">
 </head>
@@ -175,6 +183,7 @@
 
 
 
+<script src="/daily-fuel/one/signup.js?v=285a2bc181"></script>
 <div class="signup-modal" id="signup-modal" role="dialog" aria-modal="true" aria-labelledby="signup-modal-headline">
   <div class="signup-modal__box">
     <button class="signup-modal__close" id="signup-modal-close" aria-label="Close">✕</button>
@@ -182,26 +191,11 @@
       <p class="signup-modal__kicker">Join Fit for the Cross</p>
       <h2 class="signup-modal__headline" id="signup-modal-headline">Get Your First FUEL</h2>
       <p class="signup-modal__sub">Your soul was made to be fed by God. DAILY FUEL delivers the ancient spiritual disciplines to your inbox every morning at 5AM.</p>
-      <iframe name="mc-hidden-frame" style="display:none;" aria-hidden="true"></iframe>
-      <form action="https://hopeinatx.us20.list-manage.com/subscribe/post?u=08c28cafddc184dc979b74298&amp;id=6951e60d22&amp;f_id=007b59eef0" method="post" id="signup-modal-form" target="mc-hidden-frame" novalidate>
-        <div class="signup-modal__row">
-          <div class="signup-modal__field"><label for="mc-fname">First Name</label><input type="text" name="FNAME" id="mc-fname" autocomplete="given-name" required /></div>
-          <div class="signup-modal__field"><label for="mc-lname">Last Name</label><input type="text" name="LNAME" id="mc-lname" autocomplete="family-name" required /></div>
-        </div>
+      <form id="signup-modal-form" novalidate>
         <div class="signup-modal__field"><label for="mc-email">Email Address</label><input type="email" name="EMAIL" id="mc-email" autocomplete="email" required /></div>
-        <input type="hidden" name="tags" value="4217686,4217630,4217688,4217687" />
-        <input type="hidden" name="SOURCE" id="mc-source" value="" />
-        <div style="position:absolute;left:-5000px;" aria-hidden="true"><input type="text" name="b_08c28cafddc184dc979b74298_6951e60d22" tabindex="-1" value="" /></div>
-        <button type="submit" class="signup-modal__submit">
-          <span class="signup-modal__submit-text">Send My First FUEL →</span>
-          <span class="signup-modal__submit-dots"><span></span><span></span><span></span></span>
-        </button>
+        <button type="submit" class="signup-modal__submit"><span class="signup-modal__submit-text">Send My First FUEL →</span></button>
       </form>
-    </div>
-    <div class="signup-modal__success" id="signup-modal-success">
-      <div class="signup-modal__success-icon">✓</div>
-      <h3>You're In.</h3>
-      <p>Your first DAILY FUEL arrives tomorrow at 5AM. Welcome to Fit for the Cross.</p>
+      <p class="ferr" id="wp-err" hidden>That didn&rsquo;t go through. Please check your email address and try again.</p>
     </div>
   </div>
 </div>
@@ -211,13 +205,11 @@
   var modal = document.getElementById('signup-modal');
   var closeBtn = document.getElementById('signup-modal-close');
   var form = document.getElementById('signup-modal-form');
-  var formWrap = document.getElementById('signup-modal-form-wrap');
-  var success = document.getElementById('signup-modal-success');
 
   function openModal() {
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
-    var first = document.getElementById('mc-fname');
+    var first = modal.querySelector('input');
     if (first) setTimeout(function() { first.focus(); }, 50);
   }
   function closeModal() {
@@ -229,24 +221,8 @@
     btn.addEventListener('click', function(e) { e.preventDefault(); openModal(); });
   });
 
-  // Set SOURCE to identify pocket-fuel page signups, with UTM/referrer override
-  (function() {
-    var field = document.getElementById('mc-source');
-    if (!field) return;
-    var p = new URLSearchParams(location.search), src = '';
-    if (p.get('utm_source')) {
-      src = [p.get('utm_source'), p.get('utm_medium'), p.get('utm_campaign')].filter(Boolean).join(' / ');
-    } else if (p.has('gclid') || p.has('gbraid') || p.has('wbraid')) {
-      src = 'google / cpc';
-    } else if (document.referrer) {
-      try { var host = new URL(document.referrer).hostname.replace(/^www\./, ''); if (host && host !== location.hostname.replace(/^www\./, '')) src = host + ' / referral'; } catch(e) {}
-    }
-    var saved = ''; try { saved = localStorage.getItem('fftc_source') || ''; } catch(e) {}
-    if (!saved && src) { try { localStorage.setItem('fftc_source', src); } catch(e) {} }
-    field.value = (saved || src || 'pocket-fuel / wallpapers').slice(0, 250);
-    var act = form.getAttribute('action').replace(/&SOURCE=[^&]*/, '');
-    form.setAttribute('action', act + '&SOURCE=' + encodeURIComponent(field.value));
-  })();
+  // Dec 28 (APP ROADMAP 7:11 AM): the same sign-up as the home page (signup.js, /api/subscribe, Trey's Dec 22-23 steps).
+  FFTCSignup.mount(form, { method: 'wallpaper_page', suffix: ' / wallpapers', err: document.getElementById('wp-err'), v2: 'phone' });
 
   if (new URLSearchParams(location.search).has('join') || location.hash === '#join') openModal();
 
@@ -254,26 +230,6 @@
   modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
 
-  var frame = document.querySelector('iframe[name="mc-hidden-frame"]');
-  frame.addEventListener('load', function() {
-    if (!form.dataset.submitted) return;
-    if (typeof gtag === 'function') {
-      gtag('event', 'sign_up', { method: 'daily_fuel_modal' });
-      gtag('event', 'conversion', { 'send_to': 'AW-16954441745/ueitCMiawLEdEJGAwZQ_' });
-    }
-    formWrap.style.display = 'none';
-    success.style.display = 'block';
-  });
-
-  form.addEventListener('submit', function(e) {
-    var fname = document.getElementById('mc-fname').value.trim();
-    var email = document.getElementById('mc-email').value.trim();
-    if (!fname || !email) { e.preventDefault(); document.getElementById('mc-fname').focus(); return; }
-    form.dataset.submitted = 'true';
-    var submitBtn = form.querySelector('.signup-modal__submit');
-    submitBtn.classList.add('is-sending');
-    submitBtn.disabled = true;
-  });
 })();
 </script>
 

@@ -28,7 +28,7 @@ window.FFTCSignup = (() => {
   const gt = (n, p) => { if (typeof gtag === 'function') gtag('event', n, p); };
 
   // fallback: Mailchimp's form endpoint (JSONP), the way every form worked before Dec 14
-  function jsonp(email) {
+  function jsonp(email, sfx) {
     return new Promise(resolve => {
       const cb = 'fftcmc' + Date.now(), s = document.createElement('script');
       let t;
@@ -36,7 +36,7 @@ window.FFTCSignup = (() => {
       window[cb] = r => fin(!!r && (r.result === 'success' || /already subscribed/i.test(r.msg || '')));
       s.onerror = () => fin(false);
       t = setTimeout(() => fin(false), 15000);
-      s.src = MC + '&EMAIL=' + encodeURIComponent(email) + '&tags=' + TAGS + '&SOURCE=' + encodeURIComponent(source()) + '&c=' + cb;
+      s.src = MC + '&EMAIL=' + encodeURIComponent(email) + '&tags=' + TAGS + '&SOURCE=' + encodeURIComponent(source() + (sfx || '')) + '&c=' + cb;
       document.head.appendChild(s);
     });
   }
@@ -45,14 +45,14 @@ window.FFTCSignup = (() => {
   const fire = (n, d) => document.dispatchEvent(new CustomEvent('fftc:' + n, { detail: d }));
 
   // step 1: email. Resolves 'ok' | 'bad' (Mailchimp refused the address) | 'fail'
-  async function join(email, method) {
+  async function join(email, method, sfx) { // sfx: added to SOURCE (e.g. ' / today')
     let res = 'fail';
     try {
-      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ step: 'email', email, method, source: source() }) });
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ step: 'email', email, method, source: (source() + (sfx || '')).slice(0, 250) }) });
       const d = await r.json().catch(() => ({}));
       if (d.ok && d.t) { st.t = d.t; res = 'ok'; } else if (d.error === 'email') res = 'bad'; else if (d.why) console.warn('FFTC sign-up refused:', d.why);
     } catch (e) {}
-    if (res === 'fail' && await jsonp(email)) res = 'ok'; // site function unreachable: still sign them up
+    if (res === 'fail' && await jsonp(email, sfx)) res = 'ok'; // site function unreachable: still sign them up
     if (res === 'ok') {
       if (st.hold) { const h = st.hold; st.hold = null; await h(); } // the sending fill finishes first (MIN_FILL), then the next screen
       st.method = method;
@@ -296,7 +296,7 @@ window.FFTCSignup = (() => {
         await sending(box, true);
         st.hold = async () => { await wait(Math.max(0, MIN_FILL - (Date.now() - box.t0))); clearInterval(box.fill); box.form.style.setProperty('--p', '100%'); await wait(280); };
       }
-      const r = await join(v, o.method);
+      const r = await join(v, o.method, o.suffix);
       st.hold = null;
       busy = false; b.disabled = false;
       if (fl && r !== 'ok') sending(box, false, false);
