@@ -10,3 +10,5 @@
 # Home page swap (Dec 22): the preview is now the landing page at /. Its images stay in /home-preview/.
 /home-preview/  /  301
 /home-preview/index.html  /  301
+# YouTube Shorts (APP ROADMAP Dec 28): description + pinned comment link; tags here so sign-ups show SOURCE youtube / social / shorts.
+/shorts  /?utm_source=youtube&utm_medium=social&utm_campaign=shorts  302
